@@ -14,13 +14,13 @@ main {
 main .hero {
   align-content: center;
   align-items: center;
-  align-text: center;
+  justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
 .content {
   align-content: center;
   align-items: center;
-  align-text: center;
+  justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
 @media (max-width: 768px) {
