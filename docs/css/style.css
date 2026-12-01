@@ -9,6 +9,9 @@ h1 {
 
 main {
   display: flex;
+  align-content: center;
+  align-items: center;
+  align-text: center;
 }
 
 @media (max-width: 768px) {
