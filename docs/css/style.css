@@ -1,4 +1,7 @@
 body {
   background-color: #000033;
+}
+
+.main {
   display: flex;
 }
