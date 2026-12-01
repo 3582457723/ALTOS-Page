@@ -11,7 +11,13 @@ main {
   display: flex;
 }
 
-main .content {
+main .hero {
+  align-content: center;
+  align-items: center;
+  align-text: center;
+}
+
+.content {
   align-content: center;
   align-items: center;
   align-text: center;
