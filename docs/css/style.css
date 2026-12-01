@@ -5,3 +5,11 @@ body {
 main {
   display: flex;
 }
+
+@media (max-width: 768px) {
+  #desktop-nav { display: none !important; }
+  #desktop-cta { display: none !important; }
+  #mobile-menu-btn { display: block !important; }
+}
+
+
