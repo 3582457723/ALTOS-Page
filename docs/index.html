@@ -4,52 +4,28 @@
       <meta charset="UTF-8">
       <title>ALTOS 公式サイト</title>
       <link rel="stylesheet" href="css/style.css">
-      <style>
-        header {
-          border-radius: 12px;
-        }
-      </style>
     </head>
     <body>
       
-      <header style="background-color: #2f4360; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-family: system-ui, -apple-system, sans-serif; width: 100%;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px;">
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; flex-shrink: 0;">
-                  <span style="font-size: 20px; font-weight: 700; color: #ffffff;">ALTOS</span>
-            </div>
-            
-            <!-- Desktop Navigation -->
-            <nav id="desktop-nav" style="display: flex; align-items: center; gap: 32px;">
-              <a href="./" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; white-space: nowrap;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Home</a><a href="./about" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; white-space: nowrap;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">About</a><a href="./function" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; white-space: nowrap;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Function</a><a href="./contact" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; white-space: nowrap;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Contact</a>
-            </nav>
-
-            <div style="display: flex; align-items: center; gap: 16px;">
-              <a href="./get_started/" id="desktop-cta" style="background-color: #3b82f6; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: 500; transition: opacity 0.2s; white-space: nowrap; display: inline-block;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Get Started</a>
-              
-              <!-- Mobile Menu Button -->
-              <button id="mobile-menu-btn" onclick="toggleMobileMenu()" style="display: none; background: none; border: none; cursor: pointer; padding: 4px;" aria-label="Toggle menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Mobile Navigation -->
-          <nav id="mobile-nav" style="display: none; border-top: 1px solid rgba(0,0,0,0.1); margin: 16px 0;">
-                    <a href="./" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; display: block; padding: 8px 0; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Home</a>
-        <a href="./about" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; display: block; padding: 8px 0; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">About</a>
-        <a href="./function" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; display: block; padding: 8px 0; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Function</a>
-        <a href="./contact" style="color: #b4fee1; text-decoration: none; font-size: 14px; font-weight: 500; display: block; padding: 8px 0; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#b4fee1'">Contact</a>
-            <div style="margin-top: 8px;">  <div style="display: flex; align-items: center;">
-        <a href="./get_started/" style="background-color: #3b82f6; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-size: 16px; font-weight: 500; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">Get Started</a>
-    </div></div>
-          </nav>
+      <header class="header-container">
+        <!-- 左側：ロゴ部分 -->
+        <div class="logo-wrapper">
+            <a href="#" class="logo">ALTOS</a>
         </div>
-      </header>
+
+        <!-- 右側：ナビゲーションとボタン -->
+        <div class="nav-wrapper">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="download-btn" id="download-btn">Download</a>
+        </div>
+    </header>
 
       <main>
         <div style="height: 25px;"></div>
@@ -63,14 +39,6 @@
       </main>
       
     </body>
-    <script>
-    function toggleMobileMenu() {
-      const mobileNav = document.getElementById('mobile-nav');
-      if (mobileNav.style.display === 'none' || mobileNav.style.display === '') {
-        mobileNav.style.display = 'block';
-      } else {
-        mobileNav.style.display = 'none';
-      }
-    }
+    <script src="script/main.js">
     </script>
   </html>

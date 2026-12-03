@@ -23,10 +23,93 @@ main .hero {
   justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
-@media (max-width: 768px) {
-  #desktop-nav { display: none !important; }
-  #desktop-cta { display: none !important; }
-  #mobile-menu-btn { display: block !important; }
+/* 基本のリセット */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
 }
 
+body {
+    padding: 50px;
+    background-color: #ffffff;
+}
+
+/* ヘッダー全体（グレーのカプセル） */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #b5b5b5; /* グレー背景 */
+    padding: 8px 12px;
+    border-radius: 50px;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 2px solid #a3a3a3;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ロゴを囲む白いカプセル */
+.logo-wrapper {
+    background-color: #f2f2f2;
+    padding: 10px 35px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    text-decoration: none;
+    color: #000;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+/* ナビとボタンを囲む白いカプセル */
+.nav-wrapper {
+    background-color: #f2f2f2;
+    display: flex;
+    align-items: center;
+    border-radius: 30px;
+    padding: 4px; /* ボタンとの隙間を調整 */
+    padding-left: 25px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    margin-right: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #666;
+}
+
+/* オレンジ色のダウンロードボタン */
+.download-btn {
+    background-color: #ff9d3b; /* オレンジ */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.download-btn:hover {
+    background-color: #e68a2f;
+}
 
