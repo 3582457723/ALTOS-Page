@@ -17,9 +17,10 @@ main .hero {
   justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
-.content {
+.content-head {
   align-content: center;
   align-items: center;
+  text-align: center;
   justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
@@ -31,11 +32,6 @@ main .hero {
     font-family: 'Arial', sans-serif;
 }
 
-body {
-    padding: 50px;
-    background-color: #ffffff;
-}
-
 /* ヘッダー全体（グレーのカプセル） */
 .header-container {
     display: flex;
@@ -44,7 +40,6 @@ body {
     background-color: #b5b5b5; /* グレー背景 */
     padding: 8px 12px;
     border-radius: 50px;
-    max-width: 900px;
     margin: 0 auto;
     border: 2px solid #a3a3a3;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
