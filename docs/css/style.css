@@ -24,14 +24,6 @@ main .hero {
   justify-content: space-between; /* 両端に要素を分散配置 */
 }
 
-/* 基本のリセット */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
-}
-
 /* ヘッダー全体（グレーのカプセル） */
 .header-container {
     display: flex;
