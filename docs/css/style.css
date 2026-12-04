@@ -3,7 +3,6 @@ body {
   color: #FFFFFF;
 }
 
-
 /* ヘッダー全体（グレーのカプセル） */
 .header-container {
     display: flex;
@@ -80,3 +79,73 @@ body {
     background-color: #e68a2f;
 }
 
+.welcome-box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 220px;
+    margin: 0 auto;
+    background-color: #eeeeee; /* 薄いグレー背景 */
+    border: 1.5px solid #999999; /* 枠線 */
+    border-radius: 25px; /* 角丸 */
+    overflow: hidden; /* はみ出た文字を隠す */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 各言語テキストの共通設定 */
+.lang-item {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+    
+    /* スライドとズームを滑らかにするアニメーション設定 */
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.7s ease, 
+                color 0.7s ease;
+    
+    /* 初期状態（待機中）は透明にして下に配置 */
+    opacity: 0;
+    transform: translateY(110px) scale(0.4);
+    pointer-events: none;
+}
+
+/* 1つ前の言語（上部に小さく薄く表示） */
+.lang-item.prev {
+    opacity: 0.45;
+    color: #888888;
+    font-size: 36px;
+    /* 上へスライド(-68px) ＋ 縮小(scale 0.55) */
+    transform: translateY(-68px) scale(0.55);
+}
+
+/* 現在の言語（中央に大きく濃く表示） */
+.lang-item.active {
+    opacity: 1;
+    color: #4a4a4a;
+    font-size: 38px;
+    /* 中央(0px) ＋ 等倍ズーム(scale 1) */
+    transform: translateY(0) scale(1);
+    z-index: 2;
+}
+
+/* 次の言語（下部に小さく薄く表示） */
+.lang-item.next {
+    opacity: 0.45;
+    color: #888888;
+    font-size: 36px;
+    /* 下へスライド(68px) ＋ 縮小(scale 0.55) */
+    transform: translateY(68px) scale(0.55);
+}
+
+/* 画面上へ消えていく時の状態 */
+.lang-item.exit-top {
+    opacity: 0;
+    color: #888888;
+    font-size: 36px;
+    transform: translateY(-110px) scale(0.4);
+}
