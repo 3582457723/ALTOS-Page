@@ -1,0 +1,94 @@
+.altos-error {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #101114;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+}
+
+.altos-error > * {
+    animation: error-appear 0.8s ease both;
+}
+
+.altos-error-icon {
+    width: 48px;
+    height: 48px;
+    color: #a0a0a8;
+    margin-bottom: 16px;
+}
+
+.altos-error-code {
+    font-size: clamp(80px, 15vw, 150px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    margin: 0 0 16px;
+}
+
+.altos-error-title {
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 500;
+    margin: 0 0 16px;
+    animation-delay: 0.1s;
+}
+
+.altos-error-description {
+    color: #94949e;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 30px;
+    animation-delay: 0.2s;
+}
+
+.altos-error-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid #505058;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.25s, transform 0.25s;
+    animation-delay: 0.3s;
+}
+
+.altos-error-button:hover {
+    background: #25252b;
+    transform: translateY(-2px);
+}
+
+.altos-error-brand {
+    margin-top: 50px;
+    color: #777780;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    animation-delay: 0.4s;
+}
+
+@keyframes error-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .altos-error > * {
+        animation: none;
+    }
+}
