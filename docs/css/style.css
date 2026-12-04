@@ -633,3 +633,215 @@ body {
         font-size: 14px;
     }
 }
+
+.altos-personalization,
+.altos-personalization * {
+    box-sizing: border-box;
+}
+
+.altos-personalization {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 90px 8%;
+    background-color: #101114;
+    color: #f5f5f7;
+    text-align: left;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Hiragino Sans", sans-serif;
+}
+
+/* 内部コンテナ */
+.altos-personalization .personalization-inner {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* アイコン */
+.altos-personalization .personalization-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+.altos-personalization .personalization-icons svg {
+    display: block;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    max-width: 38px;
+    max-height: 38px;
+    margin: 0;
+    padding: 0;
+    color: #e4e6eb;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease,
+                color 0.3s ease;
+}
+
+.altos-personalization .personalization-icons svg:hover {
+    transform: translateY(-4px);
+    color: #80c8ff;
+}
+
+/* 小見出し */
+.altos-personalization .personalization-label {
+    display: block;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    color: #a1a1a6;
+}
+
+/* メインタイトル */
+.altos-personalization .personalization-title {
+    display: block;
+    margin: 0 0 30px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: clamp(26px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.025em;
+    color: #f5f5f7;
+    text-align: left;
+}
+
+/* 説明文 */
+.altos-personalization .personalization-description {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 0 22px;
+    padding: 0;
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 400;
+    line-height: 2.1;
+    letter-spacing: 0.025em;
+    color: #b0b0b8;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* アクセントカラー */
+.altos-personalization .personalization-colors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin: 30px 0;
+    padding: 0;
+}
+
+.altos-personalization .personalization-colors span {
+    display: block;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
+}
+
+.altos-personalization .personalization-colors span:hover {
+    transform: translateY(-3px) scale(1.12);
+}
+
+/* キャッチコピー */
+.altos-personalization .personalization-message {
+    display: block;
+    max-width: 850px;
+    margin: 35px 0 0;
+    padding: 0;
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: #f5f5f7;
+    text-align: left;
+}
+
+/* 注意事項 */
+.altos-personalization .personalization-notice {
+    display: block;
+    max-width: 850px;
+    margin: 28px 0 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #85858e;
+    text-align: left;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 600px) {
+    .altos-personalization {
+        padding: 55px 6%;
+    }
+
+    .altos-personalization .personalization-icons {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .altos-personalization .personalization-icons svg {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        max-width: 30px;
+        max-height: 30px;
+    }
+
+    .altos-personalization .personalization-title {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .altos-personalization .personalization-description {
+        font-size: 14px;
+    }
+
+    .altos-personalization .personalization-colors {
+        gap: 10px;
+    }
+
+    .altos-personalization .personalization-colors span {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* アニメーション軽減 */
+@media (prefers-reduced-motion: reduce) {
+    .altos-personalization .personalization-icons svg,
+    .altos-personalization .personalization-colors span {
+        transition: none;
+    }
+
+    .altos-personalization .personalization-icons svg:hover,
+    .altos-personalization .personalization-colors span:hover {
+        transform: none;
+    }
+}
