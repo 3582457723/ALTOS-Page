@@ -69,3 +69,66 @@ document.addEventListener("DOMContentLoaded", () => {
         updatePositions();
     }, 2500);
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const textElement = document.getElementById("typewriter-text");
+
+    // 表示する文章セット
+    const phrases = [
+        "これぞ、次世代のOS",
+        "型落ちさえも現役へ",
+        "あなたの個性をUIから",
+        "1文字さえも盗ませない",
+        "いつでも、どこでも、インターネット",
+        "タッチするだけを、もう一度",
+        "さぁ、行きましょう",
+        "あなただけの次世代へ",
+        "ALTOS"
+    ];
+
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    // 速度の設定（ミリ秒）
+    const typingSpeed = 100;   // 文字を打つ速さ
+    const deletingSpeed = 50;  // 文字を消す速さ
+    const pauseTime = 1500;    // 打ち終わった後の待機時間（1.5秒）
+
+    function typeEffect() {
+        const currentText = phrases[textIndex];
+
+        if (isDeleting) {
+            // 1文字ずつ消す
+            charIndex--;
+        } else {
+            // 1文字ずつ打つ
+            charIndex++;
+        }
+
+        textElement.textContent = currentText.substring(0, charIndex);
+
+        let nextDelay = isDeleting ? deletingSpeed : typingSpeed;
+
+        // すべて打ち終わった場合
+        if (!isDeleting && charIndex === currentText.length) {
+            // ★最後の文章（ALTOS）に到達したら、ここでアニメーションを完全に停止する
+            if (textIndex === phrases.length - 1) {
+                return; 
+            }
+            isDeleting = true;
+            nextDelay = pauseTime;
+        } 
+        // すべて消し終わった場合
+        else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            textIndex++; // 次の文章へ
+            nextDelay = 400; // 次の文字を打ち始める前のわずかな間
+        }
+
+        setTimeout(typeEffect, nextDelay);
+    }
+
+    // アニメーション開始
+    typeEffect();
+});
