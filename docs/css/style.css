@@ -16,7 +16,7 @@ body {
     border: 2px solid #a3a3a3;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     position: sticky; /* スクロールに追従させる */
-    top: 60px;        /* 画面上部から20pxの位置で固定 */
+    top: 5px;        /* 画面上部から20pxの位置で固定 */
     z-index: 1000;    /* タイプライターなどの他の要素より手前に表示 */
 }
 
