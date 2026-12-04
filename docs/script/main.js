@@ -78,9 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
     /* アニメーション設定 */
     const config = {
         keySpeed: 55,
-        kanaDelay: 25,
-        conversionDelay: 60,
-        beforeConversion: 115,
+        kanaDelay: 1,
+        conversionDelay: 30,
+        beforeConversion: 30,
         displayTime: 1800,
         eraseSpeed: 35,
         nextDelay: 250,
