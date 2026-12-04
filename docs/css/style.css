@@ -3,26 +3,6 @@ body {
   color: #FFFFFF;
 }
 
-h1 {
-  color: #00FFDD;
-}
-
-main {
-  display: flex;
-}
-
-main .hero {
-  align-content: center;
-  align-items: center;
-  justify-content: space-between; /* 両端に要素を分散配置 */
-}
-
-.content-head {
-  align-content: center;
-  align-items: center;
-  text-align: center;
-  justify-content: space-between; /* 両端に要素を分散配置 */
-}
 
 /* ヘッダー全体（グレーのカプセル） */
 .header-container {
