@@ -479,12 +479,12 @@ body {
     }
 }
 
-#altos-security,
-#altos-security * {
+.altos-security,
+.altos-security * {
     box-sizing: border-box;
 }
 
-#altos-security {
+.altos-security {
     display: block;
     position: relative;
     width: 100%;
@@ -498,7 +498,7 @@ body {
                  "Hiragino Sans", sans-serif;
 }
 
-#altos-security .security-inner {
+.altos-security .security-inner {
     display: block;
     width: 100%;
     max-width: 1100px;
@@ -507,7 +507,7 @@ body {
 }
 
 /* アイコン */
-#altos-security .security-icons {
+.altos-security .security-icons {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -517,7 +517,7 @@ body {
     padding: 0;
 }
 
-#altos-security .security-icons svg {
+.altos-security .security-icons svg {
     display: block;
     flex: 0 0 38px;
     width: 38px;
@@ -535,12 +535,12 @@ body {
     transition: transform 0.3s ease;
 }
 
-#altos-security .security-icons svg:hover {
+.altos-security .security-icons svg:hover {
     transform: translateY(-4px);
 }
 
 /* 小見出し */
-#altos-security .security-label {
+.altos-security .security-label {
     display: block;
     margin: 0 0 12px;
     padding: 0;
@@ -552,7 +552,7 @@ body {
 }
 
 /* メインタイトル */
-#altos-security .security-title {
+.altos-security .security-title {
     display: block;
     margin: 0 0 30px;
     padding: 0;
@@ -567,7 +567,7 @@ body {
 }
 
 /* 説明文 */
-#altos-security .security-description {
+.altos-security .security-description {
     display: block;
     width: 100%;
     max-width: 850px;
@@ -584,7 +584,7 @@ body {
 }
 
 /* キャッチコピー */
-#altos-security .security-message {
+.altos-security .security-message {
     display: block;
     margin: 35px 0 0;
     padding: 0;
@@ -596,7 +596,7 @@ body {
 }
 
 /* 注意事項 */
-#altos-security .security-notice {
+.altos-security .security-notice {
     display: block;
     max-width: 850px;
     margin: 28px 0 0;
@@ -610,26 +610,26 @@ body {
 
 /* スマートフォン */
 @media screen and (max-width: 600px) {
-    #altos-security {
+    .altos-security {
         padding: 55px 6%;
     }
 
-    #altos-security .security-icons {
+    .altos-security .security-icons {
         gap: 12px;
     }
 
-    #altos-security .security-icons svg {
+    .altos-security .security-icons svg {
         flex-basis: 30px;
         width: 30px;
         height: 30px;
     }
 
-    #altos-security .security-title {
+    .altos-security .security-title {
         margin-bottom: 20px;
         font-size: 26px;
     }
 
-    #altos-security .security-description {
+    .altos-security .security-description {
         font-size: 14px;
     }
 }
