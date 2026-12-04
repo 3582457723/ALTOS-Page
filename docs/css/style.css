@@ -633,3 +633,250 @@ body {
         font-size: 14px;
     }
 }
+
+
+/* =====================================
+   ALTOS その他の機能
+   ===================================== */
+
+.altos-features-section,
+.altos-features-section * {
+    box-sizing: border-box;
+}
+
+.altos-features-section {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 15px 0 0;
+    padding: 90px 8%;
+    background-color: #101114;
+    color: #f5f5f7;
+    text-align: left;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Hiragino Sans", sans-serif;
+}
+
+/* 小見出し */
+.altos-features-label {
+    display: block;
+    margin: 0 0 12px;
+    padding: 0;
+    color: #a1a1a6;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+/* セクションタイトル */
+.altos-features-title {
+    display: block;
+    margin: 0 0 24px;
+    padding: 0;
+    color: #f5f5f7;
+    font-size: clamp(26px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.025em;
+}
+
+/* セクション説明 */
+.altos-features-intro {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 0 40px;
+    padding: 0;
+    color: #b0b0b8;
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 400;
+    line-height: 2.1;
+}
+
+/* グリッド */
+.altos-features-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+}
+
+/* 機能カード */
+.altos-feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 28px;
+    margin: 0;
+
+    background-color: #1b1c21;
+    border: 1px solid #303138;
+    border-radius: 16px;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* カードホバー */
+.altos-feature-card:hover {
+    background-color: #22242b;
+    border-color: #505866;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* SVGアイコン */
+.altos-feature-icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+
+    color: #e4e6eb;
+    margin: 0 0 20px;
+    padding: 0;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.altos-feature-card:hover .altos-feature-icon {
+    color: #80c8ff;
+    transform: translateY(-2px);
+}
+
+/* 機能タイトル */
+.altos-feature-title {
+    display: block;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 0;
+
+    color: #f5f5f7;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* 機能説明文 */
+.altos-feature-description {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    color: #b0b0b8;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.02em;
+
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* 注意事項 */
+.altos-features-notice {
+    display: block;
+    max-width: 1100px;
+    margin: 30px 0 0;
+    padding: 0;
+
+    color: #85858e;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+/* タブレット：2列 */
+@media screen and (max-width: 1000px) {
+    .altos-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .altos-feature-card {
+        padding: 24px;
+    }
+}
+
+/* スマートフォン：1列 */
+@media screen and (max-width: 600px) {
+    .altos-features-section {
+        padding: 55px 6%;
+    }
+
+    .altos-features-title {
+        font-size: 26px;
+    }
+
+    .altos-features-intro {
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+    .altos-features-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        gap: 14px;
+    }
+
+    .altos-feature-card {
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    .altos-feature-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
+        max-width: 28px;
+        max-height: 28px;
+        margin-bottom: 14px;
+    }
+
+    .altos-feature-title {
+        font-size: 19px;
+    }
+
+    .altos-feature-description {
+        font-size: 14px;
+    }
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+    .altos-feature-card,
+    .altos-feature-icon {
+        transition: none;
+    }
+
+    .altos-feature-card:hover,
+    .altos-feature-card:hover .altos-feature-icon {
+        transform: none;
+    }
+}
