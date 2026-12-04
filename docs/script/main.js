@@ -79,8 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const config = {
         keySpeed: 55,
         kanaDelay: 1,
-        conversionDelay: 30,
-        beforeConversion: 30,
+        conversionDelay: 5,
+        beforeConversion: 5,
         displayTime: 1800,
         eraseSpeed: 35,
         nextDelay: 250,
