@@ -150,88 +150,133 @@ body {
     transform: translateY(-110px) scale(0.4);
 }
 
-/* メインボックス */
-.typewriter-box {
+#altos-hero {
     position: relative;
     width: 100%;
-    max-width: 900px;
-    height: 300px;
-    margin: 0 auto;
-    border-radius: 25px;
+    height: 500px;
     overflow: hidden;
+    isolation: isolate;
     display: flex;
-    justify-content: center;
     align-items: center;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    justify-content: center;
+    background: #102536;
 }
 
-/* 背景画像（ブラー12px適用） */
-.typewriter-box::before {
-    content: "";
+/* 背景画像 */
+#altos-hero .altos-background {
     position: absolute;
-    inset: 0;
-    background-image: url('https://3582457723.github.io/ALTOS-Page/image/sea.jpg');
+    inset: -24px;
+    background-image: url("https://3582457723.github.io/ALTOS-Page/image/sea.jpg");
     background-size: cover;
     background-position: center;
     filter: blur(12px);
-    transform: scale(1.08); /* ブラーで端が透けるのを防ぐ拡大 */
-    z-index: 0;
+    z-index: -2;
 }
 
-/* 文字を読みやすくするための暗いオーバーレイ */
-.typewriter-box::after {
-    content: "";
+/* 文字を見やすくするオーバーレイ */
+#altos-hero .altos-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
-    z-index: 1;
+    background: rgba(0, 15, 30, 0.25);
+    z-index: -1;
 }
 
-/* テキストとカーソルのコンテナ */
-.typewriter-content {
-    position: relative;
-    z-index: 2;
-    color: #ffffff;
-    font-size: 38px;
-    font-weight: 700;
+/* テキスト表示領域 */
+#altos-hero .altos-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90%;
+    color: white;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Hiragino Sans", sans-serif;
+    font-size: clamp(20px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: 0.05em;
     text-align: center;
-    padding: 0 20px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* IME変換中の未確定下線（リアルな変換演出） */
-.ime-unconverted {
-    border-bottom: 2px dotted rgba(255, 255, 255, 0.85);
-    padding-bottom: 2px;
+#altos-text {
+    display: inline;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-/* 変換候補選択中のハイライト風下線 */
-.ime-converting {
-    border-bottom: 3px solid #ffffff;
-    background-color: rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-    padding: 0 2px;
+/* IME未確定文字 */
+#altos-text .composing {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
 }
 
-/* 点滅カーソル */
-.cursor {
+/* 現在変換中の単語 */
+#altos-text .converting {
+    border-bottom: 2px solid white;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+}
+
+/* カーソル */
+#altos-cursor {
     display: inline-block;
-    margin-left: 4px;
-    font-weight: 400;
-    color: #ffffff;
-    animation: blink 0.8s infinite;
+    flex-shrink: 0;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 5px;
+    background: white;
+    animation: altos-blink 0.8s step-end infinite;
 }
 
-@keyframes blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
+@keyframes altos-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* 最終ロゴ表示 */
+#altos-hero.finished #altos-text {
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    animation: altos-finish 1s ease-out forwards;
+}
+
+#altos-hero.finished #altos-cursor {
+    display: none;
+    animation: none;
+}
+
+@keyframes altos-finish {
+    from {
+        opacity: 0.7;
+        transform: scale(0.95);
+        letter-spacing: 0.05em;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 0.15em;
+    }
+}
+
+/* スクリーンリーダー用 */
+#altos-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 @media (max-width: 600px) {
-    .typewriter-box {
-        height: 220px;
+    #altos-hero {
+        height: 350px;
     }
-    .typewriter-content {
-        font-size: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #altos-cursor,
+    #altos-hero.finished #altos-text {
+        animation: none;
     }
 }

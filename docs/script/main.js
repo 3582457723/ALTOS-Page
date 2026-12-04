@@ -70,135 +70,270 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2500);
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const textElement = document.getElementById("typewriter-text");
+(async function () {
+    const hero = document.getElementById("altos-hero");
+    const text = document.getElementById("altos-text");
+    const status = document.getElementById("altos-status");
 
-    // 各フレーズを「文節（単語）ごとのローマ字ステップと変換結果」で定義
-    const phrases = [
+    /* アニメーション設定 */
+    const config = {
+        keySpeed: 55,
+        kanaDelay: 45,
+        conversionDelay: 120,
+        beforeConversion: 350,
+        displayTime: 1800,
+        eraseSpeed: 35,
+        nextDelay: 250,
+        startDelay: 500
+    };
+
+    /*
+     * 文章データ
+     * ["変換後の文字", "変換前の読み"]
+     */
+    const sentences = [
         [
-            { steps: ["k", "こ", "こr", "これ", "これz", "これぞ", "これぞ、"], converted: "これぞ、" },
-            { steps: ["j", "じ", "じs", "じせ", "じせd", "じせだ", "じせだい"], converted: "次世代" },
-            { steps: ["n", "の"], converted: "の" },
-            { steps: ["O", "OS"], converted: "OS" }
+            ["これぞ、", "これぞ、"],
+            ["次世代", "じせだい"],
+            ["の", "の"],
+            ["OS", "OS"]
         ],
         [
-            { steps: ["k", "か", "かt", "かた", "かたお", "かたおt", "かたおち"], converted: "型落ち" },
-            { steps: ["s", "さ", "さえ", "さえm", "さえも"], converted: "さえも" },
-            { steps: ["g", "げ", "げn", "げん", "げんえ", "げんえk", "げんえき"], converted: "現役" },
-            { steps: ["h", "へ"], converted: "へ" }
+            ["型落ち", "かたおち"],
+            ["さえも", "さえも"],
+            ["現役", "げんえき"],
+            ["へ", "へ"]
         ],
         [
-            { steps: ["a", "あn", "あな", "あなt", "あなた", "あなたn", "あなたの"], converted: "あなたの" },
-            { steps: ["k", "こ", "こs", "こせ", "こせい"], converted: "個性" },
-            { steps: ["w", "を"], converted: "を" },
-            { steps: ["U", "UI"], converted: "UI" },
-            { steps: ["k", "か", "かr", "から"], converted: "から" }
+            ["あなたの", "あなたの"],
+            ["個性", "こせい"],
+            ["を", "を"],
+            ["UI", "UI"],
+            ["から", "から"]
         ],
         [
-            { steps: ["1"], converted: "1" },
-            { steps: ["m", "も", "もj", "もじ"], converted: "文字" },
-            { steps: ["s", "さ", "さえ", "さえm", "さえも"], converted: "さえも" },
-            { steps: ["n", "ぬ", "ぬs", "ぬす", "ぬすm", "ぬすま", "ぬすまs", "ぬすませ", "ぬすませn", "ぬすませな", "ぬすませない"], converted: "盗ませない" }
+            ["1文字", "いちもじ"],
+            ["さえも", "さえも"],
+            ["盗ませない", "ぬすませない"]
         ],
         [
-            { steps: ["i", "いt", "いつ", "いつd", "いつでも", "いつでも、"], converted: "いつでも、" },
-            { steps: ["d", "ど", "どk", "どこ", "どこd", "どこで", "どこでも", "どこでも、"], converted: "どこでも、" },
-            { steps: ["i", "いn", "いん", "いんt", "いんた", "いんたー", "いんたーn", "いんたーね", "いんたーねt", "いんたーねっ", "いんたーねっと"], converted: "インターネット" }
+            ["いつでも、", "いつでも、"],
+            ["どこでも、", "どこでも、"],
+            ["インターネット", "いんたーねっと"]
         ],
         [
-            { steps: ["t", "た", "たt", "たっ", "たっt", "たっち"], converted: "タッチ" },
-            { steps: ["s", "す", "すr", "する", "するd", "するだ", "するだけ", "するだけw", "するだけを", "するだけを、"], converted: "するだけを、" },
-            { steps: ["m", "も", "もう", "もうi", "もうい", "もういt", "もういっ", "もういっt", "もういっち", "もういっちょ", "もういっちど"], converted: "もう一度" }
+            ["タッチ", "たっち"],
+            ["するだけを、", "するだけを、"],
+            ["もう", "もう"],
+            ["一度", "いちど"]
         ],
         [
-            { steps: ["s", "さ", "さぁ", "さぁ、"], converted: "さぁ、" },
-            { steps: ["i", "い", "いk", "いき", "いきm", "いきま", "いきまs", "いきまし", "いきましょ", "いきましょう"], converted: "行きましょう" }
+            ["さぁ、", "さぁ、"],
+            ["行きましょう", "いきましょう"]
         ],
         [
-            { steps: ["a", "あn", "あな", "あなt", "あなた", "あなたd", "あなただけ", "あなただけn", "あなただけの"], converted: "あなただけの" },
-            { steps: ["j", "じ", "じs", "じせ", "じせd", "じせだ", "じせだい"], converted: "次世代" },
-            { steps: ["h", "へ"], converted: "へ" }
+            ["あなただけの", "あなただけの"],
+            ["次世代", "じせだい"],
+            ["へ", "へ"]
         ],
         [
-            { steps: ["A", "AL", "ALT", "ALTO", "ALTOS"], converted: "ALTOS" }
+            ["ALTOS", "ALTOS"]
         ]
     ];
 
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    /* ローマ字変換テーブル */
+    const romaji = {
+        "あ":"a",  "い":"i",  "う":"u",  "え":"e",  "お":"o",
+        "か":"ka", "き":"ki", "く":"ku", "け":"ke", "こ":"ko",
+        "さ":"sa", "し":"shi","す":"su", "せ":"se", "そ":"so",
+        "た":"ta", "ち":"chi","つ":"tsu","て":"te", "と":"to",
+        "な":"na", "に":"ni", "ぬ":"nu", "ね":"ne", "の":"no",
+        "は":"ha", "ひ":"hi", "ふ":"fu", "へ":"he", "ほ":"ho",
+        "ま":"ma", "み":"mi", "む":"mu", "め":"me", "も":"mo",
+        "や":"ya", "ゆ":"yu", "よ":"yo",
+        "ら":"ra", "り":"ri", "る":"ru", "れ":"re", "ろ":"ro",
+        "わ":"wa", "を":"wo", "ん":"nn",
 
-    async function runSequence() {
-        for (let pIdx = 0; pIdx < phrases.length; pIdx++) {
-            const segments = phrases[pIdx];
-            const isLastPhrase = (pIdx === phrases.length - 1);
+        "が":"ga", "ぎ":"gi", "ぐ":"gu", "げ":"ge", "ご":"go",
+        "ざ":"za", "じ":"ji", "ず":"zu", "ぜ":"ze", "ぞ":"zo",
+        "だ":"da", "ぢ":"di", "づ":"du", "で":"de", "ど":"do",
+        "ば":"ba", "び":"bi", "ぶ":"bu", "べ":"be", "ぼ":"bo",
+        "ぱ":"pa", "ぴ":"pi", "ぷ":"pu", "ぺ":"pe", "ぽ":"po",
 
-            // 1. ローマ字入力 → ひらがな化フェーズ
-            let typedHiragana = "";
-            for (let sIdx = 0; sIdx < segments.length; sIdx++) {
-                const seg = segments[sIdx];
-                for (let stepIdx = 0; stepIdx < seg.steps.length; stepIdx++) {
-                    const currentInput = typedHiragana + seg.steps[stepIdx];
-                    if (isLastPhrase) {
-                        textElement.textContent = currentInput;
-                    } else {
-                        textElement.innerHTML = `<span class="ime-unconverted">${currentInput}</span>`;
-                    }
-                    await sleep(65); // キータイピングの間隔
+        "きゃ":"kya", "きゅ":"kyu", "きょ":"kyo",
+        "しゃ":"sha", "しゅ":"shu", "しょ":"sho",
+        "ちゃ":"cha", "ちゅ":"chu", "ちょ":"cho",
+        "にゃ":"nya", "にゅ":"nyu", "にょ":"nyo",
+        "ひゃ":"hya", "ひゅ":"hyu", "ひょ":"hyo",
+        "みゃ":"mya", "みゅ":"myu", "みょ":"myo",
+        "りゃ":"rya", "りゅ":"ryu", "りょ":"ryo",
+        "ぎゃ":"gya", "ぎゅ":"gyu", "ぎょ":"gyo",
+        "じゃ":"ja",  "じゅ":"ju",  "じょ":"jo",
+        "びゃ":"bya", "びゅ":"byu", "びょ":"byo",
+        "ぴゃ":"pya", "ぴゅ":"pyu", "ぴょ":"pyo",
+
+        "ぁ":"xa", "ぃ":"xi", "ぅ":"xu",
+        "ぇ":"xe", "ぉ":"xo",
+        "ゃ":"xya", "ゅ":"xyu", "ょ":"xyo",
+        "っ":"xtu",
+        "ー":"-",
+        "、":",",
+        "。":"."
+    };
+
+    const sleep = ms => new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+
+    /* 入力速度にわずかな揺らぎを持たせる */
+    function keyDelay() {
+        return config.keySpeed * (0.7 + Math.random() * 0.6);
+    }
+
+    /* ひらがなを入力単位に分割 */
+    function tokenize(reading) {
+        const tokens = [];
+
+        for (let i = 0; i < reading.length; i++) {
+            const pair = reading.slice(i, i + 2);
+
+            if (pair.length === 2 && romaji[pair]) {
+                tokens.push(pair);
+                i++;
+            } else {
+                tokens.push(reading[i]);
+            }
+        }
+
+        return tokens;
+    }
+
+    /* ローマ字からひらがなへの入力演出 */
+    async function typeReading(reading, element) {
+        const tokens = tokenize(reading);
+        let confirmed = "";
+        let pending = "";
+
+        for (let i = 0; i < tokens.length; i++) {
+            const kana = tokens[i];
+
+            /* 小さい「っ」の入力 */
+            if (kana === "っ" && tokens[i + 1]) {
+                const next = romaji[tokens[i + 1]] || "";
+
+                if (/^[bcdfghjklmpqrstvwxyz]/.test(next)) {
+                    pending = next[0];
+                    element.textContent = confirmed + pending;
+                    await sleep(keyDelay());
+                    continue;
                 }
-                typedHiragana += seg.steps[seg.steps.length - 1];
             }
 
-            // 最後の「ALTOS」は変換不要なのでここで確定して終了
-            if (isLastPhrase) {
-                textElement.textContent = "ALTOS";
-                break;
+            const keys = romaji[kana] || kana;
+            let raw = pending;
+
+            for (const key of keys) {
+                raw += key;
+                element.textContent = confirmed + raw;
+                await sleep(keyDelay());
             }
 
-            await sleep(250); // 打ち終わってスペースキーを押すまでのわずかな間
-
-            // 2. 単語（文節）ごとに漢字・カタカナへ変換フェーズ
-            for (let sIdx = 0; sIdx < segments.length; sIdx++) {
-                // 変換済みの前半部分
-                const convertedPart = segments
-                    .slice(0, sIdx + 1)
-                    .map(s => s.converted)
-                    .join("");
-                // まだひらがなの後半部分
-                const remainingPart = segments
-                    .slice(sIdx + 1)
-                    .map(s => s.steps[s.steps.length - 1])
-                    .join("");
-
-                // 変換中の文節をハイライト表示
-                const highlightedCurrent = segments
-                    .slice(0, sIdx)
-                    .map(s => s.converted)
-                    .join("") + `<span class="ime-converting">${segments[sIdx].converted}</span>`;
-
-                textElement.innerHTML = remainingPart
-                    ? `${highlightedCurrent}<span class="ime-unconverted">${remainingPart}</span>`
-                    : highlightedCurrent;
-
-                // 変換が必要ない文節（「の」「を」「へ」など）はテンポよく通過
-                const rawHira = segments[sIdx].steps[segments[sIdx].steps.length - 1];
-                const needsConversion = (rawHira !== segments[sIdx].converted);
-                await sleep(needsConversion ? 240 : 70);
+            if (pending) {
+                confirmed += "っ";
+                pending = "";
             }
 
-            // 3. Enterキーで全確定（下線を消す）
-            const finalSentence = segments.map(s => s.converted).join("");
-            textElement.textContent = finalSentence;
+            await sleep(config.kanaDelay);
 
-            await sleep(1300); // 確定した文章を読ませる待機時間
-
-            // 4. バックスペースで消去フェーズ
-            for (let len = finalSentence.length; len >= 0; len--) {
-                textElement.textContent = finalSentence.substring(0, len);
-                await sleep(35);
-            }
-
-            await sleep(300); // 次の文章を打ち始める前の間
+            confirmed += kana;
+            element.textContent = confirmed;
         }
     }
 
-    runSequence();
-});
+    /* 文章全体を入力する */
+    async function typeSentence(sentence) {
+        const elements = [];
+
+        for (const [finalText, reading] of sentence) {
+            const element = document.createElement("span");
+
+            element.className = "composing";
+            text.appendChild(element);
+
+            await typeReading(reading, element);
+
+            elements.push({
+                element,
+                finalText,
+                reading
+            });
+        }
+
+        await sleep(config.beforeConversion);
+
+        /* 単語・文節ごとに変換 */
+        for (const item of elements) {
+            const {
+                element,
+                finalText,
+                reading
+            } = item;
+
+            element.className = "converting";
+
+            await sleep(config.conversionDelay);
+
+            if (finalText !== reading) {
+                element.textContent = finalText;
+                await sleep(config.conversionDelay);
+            }
+
+            element.className = "";
+        }
+
+        /* 完全確定 */
+        text.textContent = sentence
+            .map(item => item[0])
+            .join("");
+
+        status.textContent = text.textContent;
+    }
+
+    /* バックスペース風の削除 */
+    async function eraseSentence() {
+        const characters = Array.from(text.textContent);
+
+        while (characters.length > 0) {
+            characters.pop();
+            text.textContent = characters.join("");
+            await sleep(config.eraseSpeed);
+        }
+    }
+
+    /* 動きを減らす設定への対応 */
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) {
+        text.textContent = "ALTOS";
+        status.textContent = "ALTOS";
+        hero.classList.add("finished");
+        return;
+    }
+
+    /* メインアニメーション */
+    await sleep(config.startDelay);
+
+    for (let i = 0; i < sentences.length; i++) {
+        await typeSentence(sentences[i]);
+
+        /* 最後の文章で完全停止 */
+        if (i === sentences.length - 1) {
+            hero.classList.add("finished");
+            break;
+        }
+
+        await sleep(config.displayTime);
+        await eraseSentence();
+        await sleep(config.nextDelay);
+    }
+})();
