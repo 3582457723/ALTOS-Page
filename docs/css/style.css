@@ -479,8 +479,7 @@ body {
     }
 }
 
-.altos-security,
-.altos-security * {
+.altos-security, .altos-security * {
     box-sizing: border-box;
 }
 
