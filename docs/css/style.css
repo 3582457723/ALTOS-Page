@@ -1,6 +1,7 @@
 body {
   background-color: #000033;
   color: #FFFFFF;
+  padding-top: 60px;
 }
 
 /* ヘッダー全体（グレーのカプセル） */
@@ -14,6 +15,9 @@ body {
     margin: 0 auto;
     border: 2px solid #a3a3a3;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 /* ロゴを囲む白いカプセル */
