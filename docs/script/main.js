@@ -73,62 +73,132 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
     const textElement = document.getElementById("typewriter-text");
 
-    // 表示する文章セット
+    // 各フレーズを「文節（単語）ごとのローマ字ステップと変換結果」で定義
     const phrases = [
-        "これぞ、次世代のOS",
-        "型落ちさえも現役へ",
-        "あなたの個性をUIから",
-        "1文字さえも盗ませない",
-        "いつでも、どこでも、インターネット",
-        "タッチするだけを、もう一度",
-        "さぁ、行きましょう",
-        "あなただけの次世代へ",
-        "ALTOS"
+        [
+            { steps: ["k", "こ", "こr", "これ", "これz", "これぞ", "これぞ、"], converted: "これぞ、" },
+            { steps: ["j", "じ", "じs", "じせ", "じせd", "じせだ", "じせだい"], converted: "次世代" },
+            { steps: ["n", "の"], converted: "の" },
+            { steps: ["O", "OS"], converted: "OS" }
+        ],
+        [
+            { steps: ["k", "か", "かt", "かた", "かたお", "かたおt", "かたおち"], converted: "型落ち" },
+            { steps: ["s", "さ", "さえ", "さえm", "さえも"], converted: "さえも" },
+            { steps: ["g", "げ", "げn", "げん", "げんえ", "げんえk", "げんえき"], converted: "現役" },
+            { steps: ["h", "へ"], converted: "へ" }
+        ],
+        [
+            { steps: ["a", "あn", "あな", "あなt", "あなた", "あなたn", "あなたの"], converted: "あなたの" },
+            { steps: ["k", "こ", "こs", "こせ", "こせい"], converted: "個性" },
+            { steps: ["w", "を"], converted: "を" },
+            { steps: ["U", "UI"], converted: "UI" },
+            { steps: ["k", "か", "かr", "から"], converted: "から" }
+        ],
+        [
+            { steps: ["1"], converted: "1" },
+            { steps: ["m", "も", "もj", "もじ"], converted: "文字" },
+            { steps: ["s", "さ", "さえ", "さえm", "さえも"], converted: "さえも" },
+            { steps: ["n", "ぬ", "ぬs", "ぬす", "ぬすm", "ぬすま", "ぬすまs", "ぬすませ", "ぬすませn", "ぬすませな", "ぬすませない"], converted: "盗ませない" }
+        ],
+        [
+            { steps: ["i", "いt", "いつ", "いつd", "いつでも", "いつでも、"], converted: "いつでも、" },
+            { steps: ["d", "ど", "どk", "どこ", "どこd", "どこで", "どこでも", "どこでも、"], converted: "どこでも、" },
+            { steps: ["i", "いn", "いん", "いんt", "いんた", "いんたー", "いんたーn", "いんたーね", "いんたーねt", "いんたーねっ", "いんたーねっと"], converted: "インターネット" }
+        ],
+        [
+            { steps: ["t", "た", "たt", "たっ", "たっt", "たっち"], converted: "タッチ" },
+            { steps: ["s", "す", "すr", "する", "するd", "するだ", "するだけ", "するだけw", "するだけを", "するだけを、"], converted: "するだけを、" },
+            { steps: ["m", "も", "もう", "もうi", "もうい", "もういt", "もういっ", "もういっt", "もういっち", "もういっちょ", "もういっちど"], converted: "もう一度" }
+        ],
+        [
+            { steps: ["s", "さ", "さぁ", "さぁ、"], converted: "さぁ、" },
+            { steps: ["i", "い", "いk", "いき", "いきm", "いきま", "いきまs", "いきまし", "いきましょ", "いきましょう"], converted: "行きましょう" }
+        ],
+        [
+            { steps: ["a", "あn", "あな", "あなt", "あなた", "あなたd", "あなただけ", "あなただけn", "あなただけの"], converted: "あなただけの" },
+            { steps: ["j", "じ", "じs", "じせ", "じせd", "じせだ", "じせだい"], converted: "次世代" },
+            { steps: ["h", "へ"], converted: "へ" }
+        ],
+        [
+            { steps: ["A", "AL", "ALT", "ALTO", "ALTOS"], converted: "ALTOS" }
+        ]
     ];
 
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    // 速度の設定（ミリ秒）
-    const typingSpeed = 100;   // 文字を打つ速さ
-    const deletingSpeed = 50;  // 文字を消す速さ
-    const pauseTime = 1500;    // 打ち終わった後の待機時間（1.5秒）
+    async function runSequence() {
+        for (let pIdx = 0; pIdx < phrases.length; pIdx++) {
+            const segments = phrases[pIdx];
+            const isLastPhrase = (pIdx === phrases.length - 1);
 
-    function typeEffect() {
-        const currentText = phrases[textIndex];
-
-        if (isDeleting) {
-            // 1文字ずつ消す
-            charIndex--;
-        } else {
-            // 1文字ずつ打つ
-            charIndex++;
-        }
-
-        textElement.textContent = currentText.substring(0, charIndex);
-
-        let nextDelay = isDeleting ? deletingSpeed : typingSpeed;
-
-        // すべて打ち終わった場合
-        if (!isDeleting && charIndex === currentText.length) {
-            // ★最後の文章（ALTOS）に到達したら、ここでアニメーションを完全に停止する
-            if (textIndex === phrases.length - 1) {
-                return; 
+            // 1. ローマ字入力 → ひらがな化フェーズ
+            let typedHiragana = "";
+            for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+                const seg = segments[sIdx];
+                for (let stepIdx = 0; stepIdx < seg.steps.length; stepIdx++) {
+                    const currentInput = typedHiragana + seg.steps[stepIdx];
+                    if (isLastPhrase) {
+                        textElement.textContent = currentInput;
+                    } else {
+                        textElement.innerHTML = `<span class="ime-unconverted">${currentInput}</span>`;
+                    }
+                    await sleep(65); // キータイピングの間隔
+                }
+                typedHiragana += seg.steps[seg.steps.length - 1];
             }
-            isDeleting = true;
-            nextDelay = pauseTime;
-        } 
-        // すべて消し終わった場合
-        else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            textIndex++; // 次の文章へ
-            nextDelay = 400; // 次の文字を打ち始める前のわずかな間
-        }
 
-        setTimeout(typeEffect, nextDelay);
+            // 最後の「ALTOS」は変換不要なのでここで確定して終了
+            if (isLastPhrase) {
+                textElement.textContent = "ALTOS";
+                break;
+            }
+
+            await sleep(250); // 打ち終わってスペースキーを押すまでのわずかな間
+
+            // 2. 単語（文節）ごとに漢字・カタカナへ変換フェーズ
+            for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+                // 変換済みの前半部分
+                const convertedPart = segments
+                    .slice(0, sIdx + 1)
+                    .map(s => s.converted)
+                    .join("");
+                // まだひらがなの後半部分
+                const remainingPart = segments
+                    .slice(sIdx + 1)
+                    .map(s => s.steps[s.steps.length - 1])
+                    .join("");
+
+                // 変換中の文節をハイライト表示
+                const highlightedCurrent = segments
+                    .slice(0, sIdx)
+                    .map(s => s.converted)
+                    .join("") + `<span class="ime-converting">${segments[sIdx].converted}</span>`;
+
+                textElement.innerHTML = remainingPart
+                    ? `${highlightedCurrent}<span class="ime-unconverted">${remainingPart}</span>`
+                    : highlightedCurrent;
+
+                // 変換が必要ない文節（「の」「を」「へ」など）はテンポよく通過
+                const rawHira = segments[sIdx].steps[segments[sIdx].steps.length - 1];
+                const needsConversion = (rawHira !== segments[sIdx].converted);
+                await sleep(needsConversion ? 240 : 70);
+            }
+
+            // 3. Enterキーで全確定（下線を消す）
+            const finalSentence = segments.map(s => s.converted).join("");
+            textElement.textContent = finalSentence;
+
+            await sleep(1300); // 確定した文章を読ませる待機時間
+
+            // 4. バックスペースで消去フェーズ
+            for (let len = finalSentence.length; len >= 0; len--) {
+                textElement.textContent = finalSentence.substring(0, len);
+                await sleep(35);
+            }
+
+            await sleep(300); // 次の文章を打ち始める前の間
+        }
     }
 
-    // アニメーション開始
-    typeEffect();
+    runSequence();
 });
