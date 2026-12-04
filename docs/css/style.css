@@ -376,3 +376,106 @@ body {
         margin-bottom: 20px;
     }
 }
+
+.altos-nfc-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 90px max(8%, calc((100% - 1100px) / 2));
+    background: #101114;
+    color: #f5f5f7;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Hiragino Sans", sans-serif;
+}
+
+/* アイコン */
+.altos-nfc-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.altos-nfc-icons svg {
+    width: 38px;
+    height: 38px;
+    color: #e4e6eb;
+    transition: transform 0.3s ease,
+                color 0.3s ease;
+}
+
+.altos-nfc-icons svg:hover {
+    transform: translateY(-4px);
+    color: #80c8ff;
+}
+
+/* 小見出し */
+.altos-nfc-label {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #a1a1a6;
+    margin-bottom: 12px;
+}
+
+/* メインタイトル */
+.altos-nfc-title {
+    font-size: clamp(26px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.025em;
+    margin: 0 0 30px;
+}
+
+/* 説明文 */
+.altos-nfc-description {
+    max-width: 850px;
+    margin: 0;
+    color: #b0b0b8;
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 400;
+    line-height: 2.1;
+    letter-spacing: 0.025em;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+/* 注意事項 */
+.altos-nfc-notice {
+    max-width: 850px;
+    margin: 28px 0 0;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #85858e;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    .altos-nfc-section {
+        padding: 55px 6%;
+    }
+
+    .altos-nfc-icons {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .altos-nfc-icons svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .altos-nfc-title {
+        margin-bottom: 20px;
+    }
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+    .altos-nfc-icons svg {
+        transition: none;
+    }
+
+    .altos-nfc-icons svg:hover {
+        transform: none;
+    }
+}
