@@ -7,8 +7,9 @@
   <title>ALTOS Enterprise | 公式サイト</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/editions.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
+<body class="altos-page" id="page-top">
 <header class="header-container">
   <div class="logo-wrapper"><a href="../" class="logo">ALTOS</a></div>
   <div class="nav-wrapper">
@@ -68,7 +69,40 @@
   <noscript><p>相談メモの保存機能にはJavaScriptが必要です。</p></noscript>
 </section>
 </main>
-<footer class="altos-site-footer"><span>ALTOS</span><a href="../#editions">一般向けエディションに戻る</a><a href="#lineup">エディション一覧</a></footer>
+<footer class="altos-site-footer">
+  <div class="altos-footer-main">
+    <div>
+      <a class="altos-footer-brand" href="../">ALTOS</a>
+      <p class="altos-footer-tagline">あなただけの次世代へ。</p>
+    </div>
+    <nav aria-label="製品情報">
+      <h2 class="altos-footer-heading">製品情報</h2>
+      <ul class="altos-footer-links">
+        <li><a href="../#about">ALTOSについて</a></li>
+        <li><a href="../#features">機能紹介</a></li>
+        <li><a href="../#editions">エディションと価格</a></li>
+        <li><a href="../#requirements">システム要件</a></li>
+        <li><a href="../#download">ダウンロード</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="法人・教育機関向け">
+      <h2 class="altos-footer-heading">Enterprise</h2>
+      <ul class="altos-footer-links">
+        <li><a href="../enterprise/">Enterpriseについて</a></li>
+        <li><a href="../enterprise/#lineup">エディション一覧</a></li>
+        <li><a href="../enterprise/#licensing">契約形態</a></li>
+        <li><a href="../enterprise/#consultation">導入・契約相談</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="altos-footer-bottom">
+    <div class="altos-footer-copyright">
+      <p>&copy; Altice Works Co., Ltd. All rights reserved.</p>
+      <p>&copy; Altice. All rights reserved.</p>
+    </div>
+    <a class="altos-footer-top" href="#page-top">ページ上部へ &uarr;</a>
+  </div>
+</footer>
 <script>
 (() => {
   const select = document.getElementById("enterprise-edition");
