@@ -13,23 +13,15 @@
     <body class="altos-page" id="page-top">
       
       <header class="header-container">
-        <!-- 左側：ロゴ部分 -->
-        <div class="logo-wrapper">
-            <a href="./" class="logo">ALTOS</a>
-        </div>
-        <!-- 右側：ナビゲーションとボタン -->
-        <div class="nav-wrapper">
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="./" aria-current="page">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#editions">Editions</a></li>
-                    <li><a href="enterprise/">Enterprise</a></li>
-                </ul>
-            </nav>
-            <a href="#download" class="download-btn" id="download-btn">Download</a>
-        </div>
-    </header>
+  <div class="logo-wrapper"><a href="./" class="logo">ALTOS</a></div>
+  <div class="nav-wrapper">
+    <nav aria-label="メインナビゲーション"><ul class="nav-links">
+      <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="./#features">Features</a></li>
+    </ul></nav>
+    <a class="download-btn" id="download-btn" href="./download/">Download</a>
+  </div>
+</header>
 
       <main>
         <div class="page-spacer first" aria-hidden="true"></div>
@@ -604,9 +596,9 @@
   <h2>あなたに合ったALTOSを。</h2>
   <p class="edition-intro">日常の作業から、高度な利用、クリエイティブな活動まで。一般向けには3つの買い切りエディションをご用意する予定です。</p>
   <div class="edition-grid">
-    <article class="edition-card" id="edition-standard"><p class="edition-type">日常のPC利用向け</p><h3>ALTOS Standard</h3><p>日常の作業や学習に向けた基本エディション。</p><p class="edition-price">1,000<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
-    <article class="edition-card" id="edition-pro"><p class="edition-type">仕事・高度な利用向け</p><h3>ALTOS Pro</h3><p>仕事やより高度なPC利用を想定したエディション。</p><p class="edition-price">1,500<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
-    <article class="edition-card" id="edition-screator"><p class="edition-type">クリエイター向け</p><h3>ALTOS SCreator</h3><p>制作や創作活動を想定したエディション。</p><p class="edition-price">1,650<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
+    <article class="edition-card" id="edition-standard"><p class="edition-type">日常のPC利用向け</p><h3>ALTOS Standard</h3><p>日常の作業や学習に向けた基本エディション。</p><p class="edition-price">1,000<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="download/">提供情報を見る</a></article>
+    <article class="edition-card" id="edition-pro"><p class="edition-type">仕事・高度な利用向け</p><h3>ALTOS Pro</h3><p>仕事やより高度なPC利用を想定したエディション。</p><p class="edition-price">1,500<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="download/">提供情報を見る</a></article>
+    <article class="edition-card" id="edition-screator"><p class="edition-type">クリエイター向け</p><h3>ALTOS SCreator</h3><p>制作や創作活動を想定したエディション。</p><p class="edition-price">1,650<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="download/">提供情報を見る</a></article>
   </div>
   <p class="edition-note">※ 記載価格は予定価格です。税の取扱い、提供開始日、詳細な機能差、ライセンス条件は正式な案内をご確認ください。</p>
   <aside class="edition-callout"><div><p class="edition-eyebrow">ALTOS ENTERPRISE</p><h3>法人・教育機関・専用機器向け</h3><p>組織向けのエディションは専用ページでご案内します。契約相談型です。</p></div><a class="edition-button" href="enterprise/">Enterpriseの詳細</a></aside>
@@ -636,8 +628,8 @@
 <section class="altos-editions" id="download">
   <p class="edition-eyebrow">DOWNLOAD</p>
   <h2>ALTOSを手に入れる。</h2>
-  <p class="edition-intro">ALTOSの配布・購入手続きについては、正式な提供情報をご案内できる段階でこのページに掲載します。現在、このサイトには購入手続きやOSイメージのダウンロード先を掲載していません。</p>
-  <div class="edition-actions"><a class="edition-button" href="#editions">エディションと価格</a><a class="edition-button" href="#requirements">システム要件</a></div>
+  <p class="edition-intro">配布情報や利用目的に合ったエディションは、Downloadページからご確認いただけます。</p>
+  <div class="edition-actions"><a class="edition-button primary" href="download/">Downloadページへ</a><a class="edition-button" href="#requirements">システム要件</a></div>
 </section>
       </main>
       <footer class="altos-site-footer">
@@ -651,9 +643,9 @@
       <ul class="altos-footer-links">
         <li><a href="./#about">ALTOSについて</a></li>
         <li><a href="./#features">機能紹介</a></li>
-        <li><a href="./#editions">エディションと価格</a></li>
+        <li><a href="./editions/">エディションと価格</a></li>
         <li><a href="./#requirements">システム要件</a></li>
-        <li><a href="./#download">ダウンロード</a></li>
+        <li><a href="./download/">ダウンロード</a></li>
       </ul>
     </nav>
     <nav aria-label="法人・教育機関向け">
