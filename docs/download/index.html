@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/editions.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/dropdown.css">
+  <script src="../script/dropdown.js" defer></script>
 </head>
 <body class="altos-page" id="page-top">
 <header class="header-container">
@@ -15,7 +17,18 @@
   <div class="nav-wrapper">
     <nav aria-label="メインナビゲーション"><ul class="nav-links">
       <li><a href="../">Home</a></li>
-      <li><a href="../#features">Features</a></li>
+      <li class="altos-nav-feature-item"><a href="../#features">Features</a>
+        <div class="altos-dropdown altos-nav-dropdown" data-nav-dropdown hidden>
+          <button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="altos-dropdown-panel" id="features-dropdown">
+            <li><a class="altos-dropdown-option" href="../#features">SIM・eSIM</a></li>
+            <li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li>
+            <li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li>
+            <li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li>
+            <li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li>
+          </ul>
+        </div>
+      </li>
     </ul></nav>
     <a class="download-btn" id="download-btn" href="../download/" aria-current="page">Download</a>
   </div>
