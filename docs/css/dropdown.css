@@ -61,3 +61,26 @@
 .altos-nav-feature-item { display: flex; align-items: center; gap: 2px; }
 .altos-dropdown[hidden], .altos-select-error[hidden] { display: none; }
 .altos-dropdown-option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* Fit the Features disclosure in the compact header without clipping its popup. */
+.altos-page .header-container .altos-nav-dropdown > .altos-dropdown-trigger {
+  width: 22px; height: 22px; min-height: 22px;
+  padding: 3px; justify-content: center; border-radius: 7px;
+}
+.altos-page .header-container .altos-nav-dropdown .altos-dropdown-chevron {
+  width: 13px; height: 13px;
+}
+.altos-page .header-container .altos-nav-dropdown > .altos-dropdown-panel {
+  top: calc(100% + 6px); left: auto; right: 0;
+}
+.altos-page .header-container .altos-nav-dropdown.opens-up > .altos-dropdown-panel {
+  top: auto; bottom: calc(100% + 6px);
+}
+@media (max-width: 600px) {
+  .altos-page .header-container .altos-nav-dropdown > .altos-dropdown-panel {
+    width: min(200px, calc(100vw - 24px)); right: -8px;
+  }
+}
+@media (max-width: 420px) {
+  .altos-page .header-container .altos-nav-dropdown > .altos-dropdown-trigger { width: 19px; }
+}
