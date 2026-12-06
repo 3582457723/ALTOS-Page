@@ -160,3 +160,10 @@ body.altos-page {
 @media (prefers-reduced-motion: reduce) {
   .altos-page *, .altos-page *::before, .altos-page *::after { scroll-behavior: auto !important; }
 }
+
+/* Download landing page: two equally sized routes, stacked on narrow screens. */
+.download-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+.altos-editions .download-choice-grid h2 { font-size: clamp(26px, 3vw, 40px); margin: 0 0 14px; }
+.download-choice-list { color: var(--muted); padding-left: 1.3em; margin: 0 0 24px; }
+.download-choice-list li + li { margin-top: 5px; }
+@media (max-width: 600px) { .download-choice-grid { grid-template-columns: minmax(0, 1fr); } }
