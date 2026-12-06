@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/editions.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/dropdown.css">
+  <script src="../script/dropdown.js" defer></script>
 </head>
 <body class="altos-page" id="page-top">
 <header class="header-container">
@@ -15,7 +17,18 @@
   <div class="nav-wrapper">
     <nav aria-label="メインナビゲーション"><ul class="nav-links">
       <li><a href="../">Home</a></li>
-      <li><a href="../#features">Features</a></li>
+      <li class="altos-nav-feature-item"><a href="../#features">Features</a>
+        <div class="altos-dropdown altos-nav-dropdown" data-nav-dropdown hidden>
+          <button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="altos-dropdown-panel" id="features-dropdown">
+            <li><a class="altos-dropdown-option" href="../#features">SIM・eSIM</a></li>
+            <li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li>
+            <li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li>
+            <li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li>
+            <li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li>
+          </ul>
+        </div>
+      </li>
     </ul></nav>
     <a class="download-btn" id="download-btn" href="../download/">Download</a>
   </div>
@@ -59,7 +72,7 @@
   <p class="edition-eyebrow">CONTACT &amp; CONSULTATION</p><h2>導入のご相談</h2>
   <p class="edition-intro">正式な相談窓口は準備中です。下のフォームで導入予定を整理し、相談メモを端末に保存できます。ここで入力された内容は外部へ送信されません。</p>
   <form class="edition-form" id="consultation-form">
-    <label>ご希望のエディション<select id="enterprise-edition" required><option value="">選択してください</option><option value="Education">Education（買い切り）</option><option value="Pro Education">Pro Education（買い切り）</option><option value="Workspace">Workspace（買い切り）</option><option value="Pro Workspace">Pro Workspace（買い切り）</option><option value="IoT">IoT（買い切り）</option><option value="Smart">Smart（買い切り）</option><option value="Server">Server（月払いのみ）</option><option value="Pro Server">Pro Server（月払いのみ）</option><option value="SCreator Server">SCreator Server（月払いのみ）</option></select></label>
+    <div class="altos-select-field"><label for="enterprise-edition">ご希望のエディション</label><select id="enterprise-edition" name="edition" class="altos-select-native" data-altos-select required><option value="">選択してください</option><option value="Education">Education（買い切り）</option><option value="Pro Education">Pro Education（買い切り）</option><option value="Workspace">Workspace（買い切り）</option><option value="Pro Workspace">Pro Workspace（買い切り）</option><option value="IoT">IoT（買い切り）</option><option value="Smart">Smart（買い切り）</option><option value="Server">Server（月払いのみ）</option><option value="Pro Server">Pro Server（月払いのみ）</option><option value="SCreator Server">SCreator Server（月払いのみ）</option></select></div>
     <label>導入予定台数（任意）<input id="device-count" type="number" min="1" step="1" inputmode="numeric" placeholder="例：50"></label>
     <label>ご利用目的・ご要望（任意）<textarea id="requirements" rows="5" placeholder="利用環境や必要な機能など"></textarea></label>
     <div class="edition-actions"><button class="edition-button primary" type="submit">相談メモを保存</button></div>
@@ -105,7 +118,7 @@
 <script>
 (() => {
   const select = document.getElementById("enterprise-edition");
-  document.querySelectorAll("[data-edition]").forEach(link => link.addEventListener("click", () => { select.value = link.dataset.edition; }));
+  document.querySelectorAll("[data-edition]").forEach(link => link.addEventListener("click", () => { select.value = link.dataset.edition; select.dispatchEvent(new Event("change", {bubbles:true})); }));
   document.getElementById("consultation-form").addEventListener("submit", event => {
     event.preventDefault();
     const option = select.options[select.selectedIndex];
