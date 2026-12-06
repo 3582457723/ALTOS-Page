@@ -1,28 +1,32 @@
 <!DOCTYPE html>
-  <html lang = ja>
+  <html lang="ja">
     <head>
       <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="ブートローダーから独自開発するOS、ALTOSの公式サイト。エディション、開発構想、システム要件をご案内します。">
       <title>ALTOS 公式サイト</title>
       <link rel="stylesheet" href="css/style.css">
+      <link rel="stylesheet" href="css/style2.css">
+      <link rel="stylesheet" href="css/editions.css">
     </head>
     <body>
       
       <header class="header-container">
         <!-- 左側：ロゴ部分 -->
         <div class="logo-wrapper">
-            <a href="#" class="logo">ALTOS</a>
+            <a href="index.html" class="logo">ALTOS</a>
         </div>
         <!-- 右側：ナビゲーションとボタン -->
         <div class="nav-wrapper">
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Features</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Blog</a></li>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#editions">Editions</a></li>
+                    <li><a href="enterprise.html">Enterprise</a></li>
                 </ul>
             </nav>
-            <a href="#" class="download-btn" id="download-btn">Download</a>
+            <a href="#download" class="download-btn" id="download-btn">Download</a>
         </div>
     </header>
 
@@ -46,7 +50,14 @@
 
         <div style="height: 25px;"></div>
               
-        <div class="altos-network-section">
+        <section class="altos-editions" id="about">
+  <p class="edition-eyebrow">ABOUT ALTOS</p>
+  <h1>ブートローダーから、<br>新しいOSを。</h1>
+  <p class="edition-intro">ALTOSは、ブートローダーから独自開発を進めるフルオリジナルのオペレーティングシステムです。今あるコンピュータを長く活用できる軽量な設計と、自分らしく使える環境を目指しています。</p>
+  <div class="edition-actions"><a class="edition-button primary" href="#editions">エディションを見る</a><a class="edition-button" href="#features">機能を知る</a></div>
+</section>
+
+<div class="altos-network-section" id="features">
 
     <div class="altos-network-icons">
 
@@ -241,6 +252,24 @@
 <div style="height: 15px;"></div>
 
 
+<section class="altos-editions" id="security">
+  <p class="edition-eyebrow">SECURITY</p>
+  <h2>1文字さえも盗ませない。</h2>
+  <p class="edition-intro">大切な情報を守りながら、安心して使えるコンピューティング環境へ。データの暗号化、アクセス権限の管理、システムの保護などを組み合わせたセキュリティ設計を目指します。</p>
+  <p class="edition-note">※ 開発目標であり、情報漏えいを完全に防ぐことを保証するものではありません。</p>
+</section>
+<section class="altos-personalization" id="personalization">
+  <div class="personalization-inner">
+    <p class="personalization-label">Personalization</p>
+    <h2 class="personalization-title">自分の個性を、解き放て。</h2>
+    <p class="personalization-description">色、透明度、テーマ、タスクバーやウィンドウの見た目まで。あなたの好みに合わせてコンピュータの操作空間を作り変えられる環境を目指します。</p>
+    <div class="personalization-colors" aria-hidden="true">
+      <span style="background:#e6eaf2"></span><span style="background:#272b35"></span><span style="background:#83c9ff"></span><span style="background:#1683bc"></span><span style="background:#102c54"></span><span style="background:#675d50"></span><span style="background:#297854"></span><span style="background:#9b9daf"></span>
+    </div>
+    <p class="personalization-message">あなたのPCを、あなただけのPCへ。</p>
+    <p class="personalization-notice">※ テーマとカスタマイズ項目は開発構想を含みます。</p>
+  </div>
+</section>
 <div class="altos-features-section">
 
     <div class="altos-features-label">
@@ -569,9 +598,49 @@
       <div style="height: 15px;"></div>
 
 
+<section class="altos-editions" id="editions">
+  <p class="edition-eyebrow">EDITIONS &amp; PRICING</p>
+  <h2>あなたに合ったALTOSを。</h2>
+  <p class="edition-intro">日常の作業から、高度な利用、クリエイティブな活動まで。一般向けには3つの買い切りエディションをご用意する予定です。</p>
+  <div class="edition-grid">
+    <article class="edition-card" id="edition-standard"><p class="edition-type">日常のPC利用向け</p><h3>ALTOS Standard</h3><p>日常の作業や学習に向けた基本エディション。</p><p class="edition-price">1,000<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
+    <article class="edition-card" id="edition-pro"><p class="edition-type">仕事・高度な利用向け</p><h3>ALTOS Pro</h3><p>仕事やより高度なPC利用を想定したエディション。</p><p class="edition-price">1,500<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
+    <article class="edition-card" id="edition-screator"><p class="edition-type">クリエイター向け</p><h3>ALTOS SCreator</h3><p>制作や創作活動を想定したエディション。</p><p class="edition-price">1,650<small>円</small></p><p class="edition-license">買い切り</p><a class="edition-button" href="#download">提供情報を見る</a></article>
+  </div>
+  <p class="edition-note">※ 記載価格は予定価格です。税の取扱い、提供開始日、詳細な機能差、ライセンス条件は正式な案内をご確認ください。</p>
+  <aside class="edition-callout"><div><p class="edition-eyebrow">ALTOS ENTERPRISE</p><h3>法人・教育機関・専用機器向け</h3><p>組織向けのエディションは専用ページでご案内します。契約相談型です。</p></div><a class="edition-button" href="enterprise.html">Enterpriseの詳細</a></aside>
+</section>
+
+<section class="altos-editions" id="requirements">
+  <p class="edition-eyebrow">SYSTEM REQUIREMENTS</p>
+  <h2>型落ちさえも、現役へ。</h2>
+  <p class="edition-intro">一般向け3エディション共通の最低システム要件（開発目標）です。</p>
+  <div class="edition-table-wrap"><table class="edition-table">
+    <caption>最低要求スペック（目標）</caption>
+    <thead><tr><th scope="col">項目</th><th scope="col">最低要求スペック</th></tr></thead>
+    <tbody><tr><th scope="row">CPUクロック周波数</th><td>1 GHz</td></tr>
+<tr><th scope="row">CPUコア数</th><td>1コア</td></tr>
+<tr><th scope="row">RAM</th><td>2 GB</td></tr>
+<tr><th scope="row">ストレージ</th><td>8 GB</td></tr>
+<tr><th scope="row">GPU・VRAM</th><td>不要（専用GPU・専用VRAM）</td></tr>
+<tr><th scope="row">画面解像度</th><td>1280 × 720</td></tr>
+<tr><th scope="row">BIOS・UEFI</th><td>両方対応を目標</td></tr>
+<tr><th scope="row">TPM</th><td>不要</td></tr>
+<tr><th scope="row">Secure Boot</th><td>不要</td></tr>
+<tr><th scope="row">その他の要求条件</th><td>なし</td></tr></tbody>
+  </table></div>
+  <p class="edition-note">※ 実際の起動・動作可否はハードウェアやドライバの対応状況によって異なります。上記は動作保証ではありません。</p>
+</section>
+
+<section class="altos-editions" id="download">
+  <p class="edition-eyebrow">DOWNLOAD</p>
+  <h2>ALTOSを手に入れる。</h2>
+  <p class="edition-intro">ALTOSの配布・購入手続きについては、正式な提供情報をご案内できる段階でこのページに掲載します。現在、このサイトには購入手続きやOSイメージのダウンロード先を掲載していません。</p>
+  <div class="edition-actions"><a class="edition-button" href="#editions">エディションと価格</a><a class="edition-button" href="#requirements">システム要件</a></div>
+</section>
       </main>
+      <footer class="altos-site-footer"><span>ALTOS</span><a href="#features">機能</a><a href="#editions">エディション</a><a href="enterprise.html">Enterprise</a><a href="enterprise.html#consultation">契約相談</a></footer>
       
+    <script src="script/main.js"></script>
     </body>
-    <script src="script/main.js">
-    </script>
   </html>
