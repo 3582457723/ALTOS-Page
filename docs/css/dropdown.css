@@ -57,3 +57,7 @@
 @media (prefers-reduced-motion: reduce) {
   .altos-dropdown-panel, .altos-dropdown-chevron, .altos-dropdown-trigger, .altos-dropdown-option { transition: none !important; }
 }
+
+.altos-nav-feature-item { display: flex; align-items: center; gap: 2px; }
+.altos-dropdown[hidden], .altos-select-error[hidden] { display: none; }
+.altos-dropdown-option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
