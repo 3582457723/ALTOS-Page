@@ -23,13 +23,50 @@ body.altos-page {
   font-family: "Segoe UI", "Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif;
 }
 .altos-page main { flex: 1 0 auto; min-width: 0; }
+/* Compact 30px full-bleed header; page content retains its own gutters. */
 .altos-page .header-container {
-  width: 100%; max-width: 1800px; top: 8px; flex-shrink: 0;
+  box-sizing: border-box;
+  position: sticky; top: 0; z-index: 1000;
+  width: calc(100% + 2 * var(--site-gutter));
+  max-width: none; height: 30px; min-height: 30px; max-height: 30px;
+  flex: 0 0 30px; flex-wrap: nowrap; gap: 6px;
+  margin: calc(-1 * var(--site-gutter)) calc(-1 * var(--site-gutter)) 0;
+  padding: 2px clamp(6px, 1.2vw, 20px);
+  border: 0; border-bottom: 1px solid #a3a3a3; border-radius: 0;
+  overflow: visible;
 }
-.altos-page .nav-wrapper { justify-content: flex-end; }
-.altos-page .logo-wrapper { flex-shrink: 0; }
-.altos-page .nav-links { margin-block: 8px; }
-.altos-page .download-btn { white-space: nowrap; }
+.altos-page .header-container .logo-wrapper {
+  flex: 0 0 auto; height: 24px; padding: 0 12px; border-radius: 12px;
+}
+.altos-page .header-container .logo {
+  font-size: 16px; line-height: 22px; white-space: nowrap;
+}
+.altos-page .header-container .nav-wrapper {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: nowrap; width: auto; min-width: 0; height: 24px;
+  gap: 4px; padding: 0 2px 0 10px; border-radius: 12px;
+}
+.altos-page .header-container .nav-links {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 12px;
+  margin: 0; padding: 0; list-style: none;
+}
+.altos-page .header-container .nav-links > li > a {
+  display: inline-flex; align-items: center; min-height: 22px;
+  font-size: 12px; line-height: 16px; white-space: nowrap;
+}
+.altos-page .header-container .download-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; height: 20px; padding: 0 12px;
+  font-size: 12px; line-height: 20px; border-radius: 10px; white-space: nowrap;
+}
+.altos-page [id] { scroll-margin-top: 44px; }
+@media (max-width: 420px) {
+  .altos-page .header-container { gap: 4px; padding-inline: 5px; }
+  .altos-page .header-container .logo-wrapper { padding-inline: 7px; }
+  .altos-page .header-container .nav-wrapper { padding-left: 5px; gap: 2px; }
+  .altos-page .header-container .nav-links { gap: 5px; }
+  .altos-page .header-container .download-btn { padding-inline: 7px; }
+}
 .altos-page .header-container a:focus-visible,
 .altos-site-footer a:focus-visible { outline: 3px solid #80c8ff; outline-offset: 4px; }
 .altos-page .page-spacer { height: var(--section-gap); }
@@ -108,13 +145,6 @@ body.altos-page {
     --card-gap: 14px;
     --card-padding: 22px;
   }
-  .altos-page .header-container { padding: 6px 10px; }
-  .altos-page .logo-wrapper { padding: 8px 24px; }
-  .altos-page .logo { font-size: 23px; }
-  .altos-page .nav-wrapper { padding-left: 16px; }
-  .altos-page .nav-links { gap: 14px; margin-right: 16px; }
-  .altos-page .nav-links a { font-size: 14px; }
-  .altos-page .download-btn { font-size: 15px; padding: 9px 19px; }
   .altos-page .lang-item.active { font-size: 30px; }
   .altos-page .lang-item.prev { transform: translateY(-50px) scale(.55); }
   .altos-page .lang-item.next { transform: translateY(50px) scale(.55); }
@@ -144,15 +174,12 @@ body.altos-page {
 }
 @media (max-width: 1000px) {
   :root { --section-padding: 48px; --section-gap: 12px; --section-inset: 6%; }
-  .altos-page .nav-wrapper { justify-content: flex-start; }
   .altos-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .altos-footer-main > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   :root { --site-gutter: 8px; --hero-height: 350px; --welcome-height: 190px; --section-padding: 40px; --card-padding: 20px; }
   .altos-page .welcome-box { max-width: 100%; }
-  .altos-page .header-container { top: auto; }
-  .altos-page .nav-wrapper { width: 100%; }
   .altos-page #altos-hero { border-radius: 16px; }
   .altos-footer-main { grid-template-columns: minmax(0, 1fr); }
   .altos-footer-main > :first-child { grid-column: auto; }
