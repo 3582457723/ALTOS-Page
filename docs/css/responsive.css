@@ -23,16 +23,16 @@ body.altos-page {
   font-family: "Segoe UI", "Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif;
 }
 .altos-page main { flex: 1 0 auto; min-width: 0; }
-/* Compact 30px full-bleed header; page content retains its own gutters. */
+/* Compact 30px centered header: 80% of the viewport on desktop. */
 .altos-page .header-container {
   box-sizing: border-box;
-  position: sticky; top: 0; z-index: 1000;
-  width: calc(100% + 2 * var(--site-gutter));
+  position: sticky; top: 6px; z-index: 1000;
+  width: calc(80% + 1.6 * var(--site-gutter));
   max-width: none; height: 30px; min-height: 30px; max-height: 30px;
   flex: 0 0 30px; flex-wrap: nowrap; gap: 6px;
-  margin: calc(-1 * var(--site-gutter)) calc(-1 * var(--site-gutter)) 0;
+  margin: calc(6px - var(--site-gutter)) auto 0;
   padding: 2px clamp(6px, 1.2vw, 20px);
-  border: 0; border-bottom: 1px solid #a3a3a3; border-radius: 0;
+  border: 1px solid #a3a3a3; border-radius: 15px;
   overflow: visible;
 }
 .altos-page .header-container .logo-wrapper {
@@ -59,7 +59,7 @@ body.altos-page {
   flex-shrink: 0; height: 20px; padding: 0 12px;
   font-size: 12px; line-height: 20px; border-radius: 10px; white-space: nowrap;
 }
-.altos-page [id] { scroll-margin-top: 44px; }
+.altos-page [id] { scroll-margin-top: 50px; }
 @media (max-width: 420px) {
   .altos-page .header-container { gap: 4px; padding-inline: 5px; }
   .altos-page .header-container .logo-wrapper { padding-inline: 7px; }
@@ -194,3 +194,39 @@ body.altos-page {
 .download-choice-list { color: var(--muted); padding-left: 1.3em; margin: 0 0 24px; }
 .download-choice-list li + li { margin-top: 5px; }
 @media (max-width: 600px) { .download-choice-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Mobile navigation is collapsed only after the shared script initializes. */
+.altos-page .header-container .altos-mobile-dropdown { display: none; }
+.altos-page .header-container .altos-download-dropdown:not([hidden]) + .altos-download-fallback { display: none; }
+@media (max-width: 650px) {
+  .altos-page .header-container { width: 100%; padding-inline: 6px; }
+  .altos-page .header-container.is-nav-enhanced .altos-desktop-nav { display: none; }
+  .altos-page .header-container .altos-mobile-dropdown:not([hidden]) { display: flex; }
+  .altos-page .header-container:not(.is-nav-enhanced) {
+    height: auto; min-height: 30px; max-height: none; flex-basis: auto; flex-wrap: wrap;
+  }
+  .altos-page .header-container:not(.is-nav-enhanced) .nav-wrapper { height: auto; flex-wrap: wrap; }
+  .altos-page .header-container:not(.is-nav-enhanced) .nav-links { flex-wrap: wrap; }
+}
+
+/* Compact feature summary, news and FAQ. */
+.altos-page .altos-feature-overview { padding-block: clamp(30px, 3.4vw, 60px); }
+.altos-page .altos-feature-overview .altos-features-intro { margin-bottom: 24px; }
+.altos-page .altos-feature-overview .altos-feature-card { padding: clamp(16px, 1.5vw, 24px); }
+.altos-page .altos-feature-overview .altos-feature-icon { width: 28px; height: 28px; min-width: 28px; min-height: 28px; margin-bottom: 12px; }
+.altos-page .altos-feature-overview .altos-feature-title { font-size: clamp(17px, 1.4vw, 22px); margin-bottom: 8px; }
+.altos-page .altos-feature-overview .altos-feature-description { line-height: 1.7; }
+.altos-news-list, .altos-faq-list { display: grid; gap: 14px; }
+.altos-news-list .edition-card h2 { font-size: clamp(20px, 2.3vw, 30px); margin-bottom: 10px; }
+.altos-faq-item { border: 1px solid #383c49; background: #1b1c21; border-radius: 14px; overflow: hidden; }
+.altos-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; padding: 16px 20px; font-weight: 700; list-style: none; }
+.altos-faq-item summary::-webkit-details-marker { display: none; }
+.altos-faq-item summary::after { content: "+"; font-size: 20px; flex-shrink: 0; color: #a0d7ff; transition: transform .24s ease; }
+.altos-faq-item[open] summary::after { transform: rotate(45deg); }
+.altos-faq-item summary:focus-visible { outline: 2px solid #80c8ff; outline-offset: -3px; }
+.altos-faq-answer { padding: 0 20px 16px; color: #b9bbc5; }
+.altos-faq-answer p { margin: 0; }
+.altos-faq-answer a { color: #a0d7ff; }
+.altos-faq-item[open] .altos-faq-answer { animation: altos-faq-reveal .24s ease both; }
+@keyframes altos-faq-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .altos-faq-item summary::after { transition: none; } .altos-faq-item[open] .altos-faq-answer { animation: none; } }
