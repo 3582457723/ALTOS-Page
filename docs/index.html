@@ -11,8 +11,9 @@
       <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/dropdown.css">
   <script src="script/dropdown.js" defer></script>
+<link rel="stylesheet" href="css/corporate.css">
 </head>
-    <body class="altos-page" id="page-top">
+    <body class="altos-page corp-home" id="page-top"><a class="corp-skip" href="#main-content">本文へ移動</a>
       
       <header class="header-container">
   <div class="logo-wrapper"><a href="./" class="logo">ALTOS</a></div>
@@ -29,29 +30,21 @@
   </div>
 </header>
 
-      <main>
-        <div class="page-spacer first" aria-hidden="true"></div>
-        <div class="welcome-box" id="welcome-box">
-          <!-- JavaScriptでここに言語アイテムが動的に配置されます -->
-        </div>
-        <div class="page-spacer" aria-hidden="true"></div>
-        <div id="altos-hero">
+      <main id="main-content">
+        <section class="corp-home-hero" aria-labelledby="corp-home-title"><div class="corp-home-copy"><p class="corp-kicker">ALTOS OPERATING SYSTEM</p><h1 id="corp-home-title">あなただけの<br>次世代へ。</h1><p class="corp-lead">ブートローダーから独自開発するオペレーティングシステム。今あるコンピューターの可能性を広げ、自分らしいデジタル環境を目指します。</p><div class="edition-actions"><a class="edition-button primary" href="editions/">エディションを見る</a><a class="edition-button" href="functions/">機能と比較</a></div><p class="corp-release-note">開発中の製品です。正式な配布・購入情報はDownloadでご案内します。</p></div><div id="altos-hero">
           <div class="altos-background"></div>
           <div class="altos-overlay"></div>
 
           <div class="altos-content">
-            <div id="altos-text" aria-hidden="true"></div>
+            <div id="altos-text" aria-hidden="true">ALTOS</div>
             <span id="altos-cursor"></span>
           </div>
 
           <span id="altos-status" aria-live="polite"></span>
-        </div>
-
-        <div class="page-spacer" aria-hidden="true"></div>
-              
-        <section class="altos-editions" id="about">
+        </div></section><div class="corp-facts" aria-label="ALTOSの製品概要"><a href="functions/#os-comparison"><strong>87項目</strong><span>機能・対応状況の比較</span></a><a href="functions/#edition-comparison"><strong>12種類</strong><span>一般向け・Enterprise</span></a><a href="functions/#ososp"><strong>最大30年</strong><span>25年＋追加購入5年</span></a></div>
+<section class="altos-editions" id="about">
   <p class="edition-eyebrow">ABOUT ALTOS</p>
-  <h1>ブートローダーから、<br>新しいOSを。</h1>
+  <h2>ブートローダーから、<br>新しいOSを。</h2>
   <p class="edition-intro">ALTOSは、ブートローダーから独自開発を進めるフルオリジナルのオペレーティングシステムです。今あるコンピュータを長く活用できる軽量な設計と、自分らしく使える環境を目指しています。</p>
   <div class="edition-actions"><a class="edition-button primary" href="#editions">エディションを見る</a><a class="edition-button" href="#features">機能を知る</a></div>
 </section>
@@ -104,18 +97,19 @@
   <p class="edition-note">※ 実際の起動・動作可否はハードウェアやドライバの対応状況によって異なります。上記は動作保証ではありません。</p>
 </section>
 
-<section class="altos-editions" id="download">
+<section class="altos-editions corp-support-band" aria-labelledby="home-support-title"><div><p class="edition-eyebrow">SUPPORT LIFECYCLE</p><h2 id="home-support-title">長く使える環境を。</h2><p class="edition-intro">25年間のメインサポートと、追加購入による5年間のサポート。最大30年間の正式サポート制度です。</p><p class="corp-support-price">追加購入サポート：一律500円（5年間）</p><a class="edition-button" href="functions/#ososp">サポート制度の詳細</a></div><div class="corp-support-visual"><div class="corp-support-meter"><div><strong>25年</strong><span>メインサポート</span></div><div><strong>5年</strong><span>追加購入</span></div></div><p>25年時：OSOSP Update ／ 30年時：OASSP Update</p></div></section><section class="altos-editions" id="download">
   <p class="edition-eyebrow">DOWNLOAD</p>
   <h2>ALTOSを手に入れる。</h2>
   <p class="edition-intro">配布情報や利用目的に合ったエディションは、Downloadページからご確認いただけます。</p>
   <div class="edition-actions"><a class="edition-button primary" href="download/">Downloadページへ</a><a class="edition-button" href="#requirements">システム要件</a></div>
 </section>
-      </main>
+      <section class="altos-editions"><p class="edition-eyebrow">RESOURCES</p><h2>ご利用に向けた情報</h2><div class="corp-resource-grid"><a href="whats-new/"><strong>お知らせ</strong><span>公式サイトと開発・提供情報</span></a><a href="faq/"><strong>FAQ</strong><span>全58問のよくある質問</span></a><a href="enterprise/"><strong>Enterprise</strong><span>法人・教育機関・専用機器向け</span></a></div></section><section class="corp-welcome" aria-label="多言語のウェルカムメッセージ"><div class="welcome-box" id="welcome-box" aria-hidden="true"></div><button id="welcome-toggle" type="button" hidden>アニメーションを停止</button><noscript>ようこそ、ALTOSへ</noscript></section>
+</main>
       <footer class="altos-site-footer">
   <div class="altos-footer-main">
     <div>
       <a class="altos-footer-brand" href="./">ALTOS</a>
-      <p class="altos-footer-tagline">あなただけの次世代へ。</p>
+      <p class="altos-footer-tagline">あなただけの次世代へ。</p><p class="altos-footer-company">Altice Works Co., Ltd.</p>
     </div>
     <nav aria-label="製品情報">
       <h2 class="altos-footer-heading">製品情報</h2>
@@ -138,6 +132,7 @@
         <li><a href="./enterprise/#consultation">導入・契約相談</a></li>
       </ul>
     </nav>
+<nav aria-label="サポート・セキュリティ"><h2 class="altos-footer-heading">サポート・セキュリティ</h2><ul class="altos-footer-links"><li><a href="./functions/#ososp">サポートライフサイクル</a></li><li><a href="./faq/">よくある質問</a></li><li><a href="./whats-new/">お知らせ</a></li><li><a href="https://github.com/3582457723/ALTOS-Page/security">セキュリティ情報</a></li><li><a href="https://github.com/3582457723/ALTOS-Page/security/advisories/new">脆弱性の非公開報告（サイト）</a></li></ul></nav>
   </div>
   <div class="altos-footer-bottom">
     <div class="altos-footer-copyright">
