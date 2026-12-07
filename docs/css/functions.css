@@ -73,3 +73,17 @@
 .ososp-details dd {margin:0;overflow-wrap:anywhere;}
 .ososp-details .edition-note {margin-bottom:0;}
 @media(max-width:480px){.ososp-details dl{grid-template-columns:1fr;gap:4px;}.ososp-details dd{margin-bottom:8px;}}
+
+/* 25-year main + 5-year purchased support lifecycle */
+.support-duration {display:flex;gap:4px;margin:18px 0;min-height:64px;}
+.support-duration>div {display:flex;flex-direction:column;justify-content:center;padding:10px 12px;border-radius:10px;min-width:0;color:#eaf4ff;}
+.support-main-duration {flex:25;background:#285b79;}
+.support-extension-duration {flex:5;background:#43496c;min-width:76px!important;}
+.support-duration strong {font-size:24px;line-height:1.2;}
+.support-duration span {font-size:12px;}
+.support-timeline {list-style:none;margin:20px 0;padding:0 0 0 14px;border-left:2px solid #537b9c;display:grid;gap:18px;}
+.support-timeline li {position:relative;padding:0 0 0 8px;}
+.support-timeline li::before {content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:#79cfff;}
+.support-year {font-size:12px;color:#9ed7ff;font-weight:700;}
+.altos-editions .support-timeline h3 {font-size:17px;margin:4px 0;}
+.support-timeline p {font-size:13px;line-height:1.65;margin:4px 0;color:#c9d4e0;}
