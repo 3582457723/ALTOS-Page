@@ -15,22 +15,15 @@
 <header class="header-container">
   <div class="logo-wrapper"><a href="../" class="logo">ALTOS</a></div>
   <div class="nav-wrapper">
-    <nav aria-label="メインナビゲーション"><ul class="nav-links">
+    <nav aria-label="メインナビゲーション" class="altos-desktop-nav"><ul class="nav-links">
       <li><a href="../">Home</a></li>
-      <li class="altos-nav-feature-item"><a href="../#features">Features</a>
-        <div class="altos-dropdown altos-nav-dropdown" data-nav-dropdown hidden>
-          <button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <ul class="altos-dropdown-panel" id="features-dropdown">
-            <li><a class="altos-dropdown-option" href="../#features">SIM・eSIM</a></li>
-            <li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li>
-            <li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li>
-            <li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li>
-            <li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li>
-          </ul>
-        </div>
-      </li>
+      <li class="altos-nav-feature-item"><a href="../#features">Features</a><div class="altos-dropdown altos-nav-dropdown altos-feature-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="features-dropdown"><li><a class="altos-dropdown-option" href="../#features">機能一覧</a></li><li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li><li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li><li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li><li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li></ul></div></li>
+      <li><a href="../whats-new/">What's new</a></li>
+      <li><a href="../faq/">FAQ</a></li>
     </ul></nav>
-    <a class="download-btn" id="download-btn" href="../download/">Download</a>
+    <div class="altos-dropdown altos-nav-dropdown altos-mobile-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-expanded="false" aria-controls="mobile-dropdown">Menu<svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="mobile-dropdown"><li><a class="altos-dropdown-option" href="../">Home</a></li><li><a class="altos-dropdown-option" href="../#features">Features</a></li><li><a class="altos-dropdown-option" href="../whats-new/">What's new</a></li><li><a class="altos-dropdown-option" href="../faq/">FAQ</a></li></ul></div>
+    <div class="altos-dropdown altos-nav-dropdown altos-download-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-expanded="false" aria-controls="download-dropdown">Download<svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="download-dropdown"><li><a class="altos-dropdown-option" href="../download/">Download — 配布情報</a></li><li><a class="altos-dropdown-option" href="../editions/">Editions</a></li><li><a class="altos-dropdown-option" href="../enterprise/">Enterprise</a></li></ul></div>
+    <a class="download-btn altos-download-fallback" href="../download/">Download</a>
   </div>
 </header>
 <main>
@@ -95,6 +88,8 @@
         <li><a href="../editions/">エディションと価格</a></li>
         <li><a href="../#requirements">システム要件</a></li>
         <li><a href="../download/">ダウンロード</a></li>
+        <li><a href="../whats-new/">What's new</a></li>
+        <li><a href="../faq/">FAQ</a></li>
       </ul>
     </nav>
     <nav aria-label="法人・教育機関向け">

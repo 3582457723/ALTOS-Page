@@ -54,6 +54,7 @@
     panel.addEventListener("click", e => { if (e.target.closest("a")) api.hide(true); });
     root.hidden = false;
   });
+  document.querySelectorAll(".header-container").forEach(header => header.classList.add("is-nav-enhanced"));
   document.querySelectorAll("select[data-altos-select]").forEach(select => {
     const root = document.createElement("div");
     root.className = "altos-dropdown altos-select-dropdown";
