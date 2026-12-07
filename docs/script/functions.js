@@ -26,6 +26,14 @@ const table=document.createElement("table");table.className="edition-table compa
 const head=table.createTHead().insertRow();["項目","ALTOS "+name+"（目標）","Windows 11","macOS Tahoe 26","Ubuntu Desktop 26.04 LTS"].forEach(v=>{const th=document.createElement("th");th.scope="col";th.textContent=v;head.append(th);});
 const body=table.createTBody();rows.forEach(([label,...values])=>{const tr=body.insertRow(),th=document.createElement("th");th.scope="row";th.textContent=label;tr.append(th);values.forEach(v=>tr.insertCell().textContent=v);});
 wrap.append(table);result.replaceChildren(wrap);
+const original=document.getElementById("os-feature-matrix");
+const featureResult=document.getElementById("edition-feature-result");
+const clone=original.parentElement.cloneNode(true);
+const featureTable=clone.querySelector("table");featureTable.id="selected-edition-feature-matrix";
+const title=name+"と他OSの機能比較";clone.setAttribute("aria-label",title);featureTable.caption.textContent=title;
+featureTable.tHead.rows[0].cells[1].textContent="ALTOS "+name+"（目標）";
+if(i>=3)for(const row of featureTable.tBodies[0].rows){row.cells[1].querySelector(".status-detail").textContent="個別仕様未確定";}
+featureResult.replaceChildren(clone);
 }
 select.addEventListener("change",render);render();
 })();
