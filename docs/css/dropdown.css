@@ -84,3 +84,20 @@
 @media (max-width: 420px) {
   .altos-page .header-container .altos-nav-dropdown > .altos-dropdown-trigger { width: 19px; }
 }
+
+/* Full-label Download and mobile disclosure buttons. */
+.altos-page .header-container .altos-download-dropdown > .altos-dropdown-trigger,
+.altos-page .header-container .altos-mobile-dropdown > .altos-dropdown-trigger {
+  width: auto; height: 22px; min-height: 22px; padding: 0 9px;
+  gap: 5px; border-radius: 11px; font-size: 12px; line-height: 16px;
+  font-weight: 700; white-space: nowrap;
+}
+.altos-page .header-container .altos-download-dropdown > .altos-dropdown-trigger { background: #ff9d3b; color: #21160b; }
+.altos-page .header-container .altos-download-dropdown > .altos-dropdown-trigger:hover,
+.altos-page .header-container .altos-download-dropdown.is-open > .altos-dropdown-trigger { background: #ffb76f; }
+.altos-page .header-container .altos-download-dropdown > .altos-dropdown-panel,
+.altos-page .header-container .altos-mobile-dropdown > .altos-dropdown-panel { right: 0; left: auto; width: min(220px, calc(100vw - 24px)); }
+@media (max-width: 420px) {
+  .altos-page .header-container .altos-download-dropdown > .altos-dropdown-trigger,
+  .altos-page .header-container .altos-mobile-dropdown > .altos-dropdown-trigger { width: auto; padding-inline: 6px; }
+}
