@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/dropdown.css">
   <script src="../script/dropdown.js" defer></script>
+  <link rel="stylesheet" href="../css/functions.css">
 </head>
 <body class="altos-page" id="page-top">
 <header class="header-container">
@@ -17,11 +18,11 @@
   <div class="nav-wrapper">
     <nav aria-label="メインナビゲーション" class="altos-desktop-nav"><ul class="nav-links">
       <li><a href="../">Home</a></li>
-      <li class="altos-nav-feature-item"><a href="../#features">Features</a><div class="altos-dropdown altos-nav-dropdown altos-feature-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="features-dropdown"><li><a class="altos-dropdown-option" href="../#features">機能一覧</a></li><li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li><li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li><li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li><li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li></ul></div></li>
+      <li class="altos-nav-feature-item"><a href="../functions/">Functions</a><div class="altos-dropdown altos-nav-dropdown altos-feature-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-label="機能紹介メニュー" aria-expanded="false" aria-controls="features-dropdown"><svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="features-dropdown"><li><a class="altos-dropdown-option" href="../functions/">機能一覧・比較</a></li><li><a class="altos-dropdown-option" href="../#nfc">NFC</a></li><li><a class="altos-dropdown-option" href="../#security">セキュリティ</a></li><li><a class="altos-dropdown-option" href="../#personalization">UIカスタマイズ</a></li><li><a class="altos-dropdown-option" href="../#more-features">その他の機能</a></li></ul></div></li>
       <li><a href="../whats-new/">What's new</a></li>
       <li><a href="../faq/">FAQ</a></li>
     </ul></nav>
-    <div class="altos-dropdown altos-nav-dropdown altos-mobile-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-expanded="false" aria-controls="mobile-dropdown">Menu<svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="mobile-dropdown"><li><a class="altos-dropdown-option" href="../">Home</a></li><li><a class="altos-dropdown-option" href="../#features">Features</a></li><li><a class="altos-dropdown-option" href="../whats-new/">What's new</a></li><li><a class="altos-dropdown-option" href="../faq/">FAQ</a></li></ul></div>
+    <div class="altos-dropdown altos-nav-dropdown altos-mobile-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-expanded="false" aria-controls="mobile-dropdown">Menu<svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="mobile-dropdown"><li><a class="altos-dropdown-option" href="../">Home</a></li><li><a class="altos-dropdown-option" href="../functions/">Functions</a></li><li><a class="altos-dropdown-option" href="../whats-new/">What's new</a></li><li><a class="altos-dropdown-option" href="../faq/">FAQ</a></li></ul></div>
     <div class="altos-dropdown altos-nav-dropdown altos-download-dropdown" data-nav-dropdown hidden><button type="button" class="altos-dropdown-trigger" aria-expanded="false" aria-controls="download-dropdown">Download<svg class="altos-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="altos-dropdown-panel" id="download-dropdown"><li><a class="altos-dropdown-option" href="../download/">Download — 配布情報</a></li><li><a class="altos-dropdown-option" href="../editions/">Editions</a></li><li><a class="altos-dropdown-option" href="../enterprise/">Enterprise</a></li></ul></div>
     <a class="download-btn altos-download-fallback" href="../download/">Download</a>
   </div>
@@ -33,34 +34,18 @@
   <p class="edition-intro">教育機関、企業、組み込み機器、サーバー。それぞれの利用環境に合わせた9種類のエディションをご案内します。Enterpriseはすべて契約相談型です。料金・提供条件は個別にご相談いただく方式です。</p>
   <div class="edition-actions"><a class="edition-button primary" href="#lineup">エディションを見る</a><a class="edition-button" href="#consultation">契約相談の準備</a></div>
 </section>
-<section class="altos-editions" id="lineup" aria-label="Enterpriseエディション一覧">
-  <p class="edition-eyebrow">ENTERPRISE LINEUP</p>
-  <div class="edition-group"><h2>教育機関向け</h2><div class="edition-grid"><article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS Education</h3><p>学校・教育機関での学習環境向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Education">Educationの相談準備</a></article>
-<article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS Pro Education</h3><p>より高度な教育・研究用途向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Pro Education">Pro Educationの相談準備</a></article></div></div>
-<div class="edition-group"><h2>法人・組織向け</h2><div class="edition-grid"><article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS Workspace</h3><p>業務用コンピュータの導入向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Workspace">Workspaceの相談準備</a></article>
-<article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS Pro Workspace</h3><p>より高度な業務環境向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Pro Workspace">Pro Workspaceの相談準備</a></article></div></div>
-<div class="edition-group"><h2>組み込み・専用機器向け</h2><div class="edition-grid"><article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS IoT</h3><p>IoT機器や組み込みシステム向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="IoT">IoTの相談準備</a></article>
-<article class="edition-card"><p class="edition-type">買い切り</p><h3>ALTOS Smart</h3><p>スマート機器や専用端末向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Smart">Smartの相談準備</a></article></div></div>
-<div class="edition-group"><h2>サーバー向け</h2><div class="edition-grid"><article class="edition-card"><p class="edition-type">月払いのみ</p><h3>ALTOS Server</h3><p>サーバー運用向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Server">Serverの相談準備</a></article>
-<article class="edition-card"><p class="edition-type">月払いのみ</p><h3>ALTOS Pro Server</h3><p>より高度なサーバー運用向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="Pro Server">Pro Serverの相談準備</a></article>
-<article class="edition-card"><p class="edition-type">月払いのみ</p><h3>ALTOS SCreator Server</h3><p>制作関連のサーバー環境向け。</p><p class="edition-price">要相談</p><p class="edition-license">個別契約</p><a class="edition-button" href="#consultation" data-edition="SCreator Server">SCreator Serverの相談準備</a></article></div></div>
-  <p class="edition-note">※ 各エディションの用途は想定です。詳細な機能差、提供開始時期、契約条件は未確定です。</p>
-</section>
-<section class="altos-editions" id="licensing">
-  <p class="edition-eyebrow">LICENSING</p><h2>契約形態について</h2>
-  <div class="edition-table-wrap"><table class="edition-table"><caption>Enterprise エディション別契約形態</caption><thead><tr><th scope="col">エディション</th><th scope="col">支払い方式</th><th scope="col">料金</th></tr></thead><tbody>
-  <tr><th scope="row">Education</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">Pro Education</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">Workspace</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">Pro Workspace</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">IoT</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">Smart</th><td>買い切り</td><td>個別相談</td></tr>
-<tr><th scope="row">Server</th><td>月払いのみ</td><td>個別相談</td></tr>
-<tr><th scope="row">Pro Server</th><td>月払いのみ</td><td>個別相談</td></tr>
-<tr><th scope="row">SCreator Server</th><td>月払いのみ</td><td>個別相談</td></tr>
-  </tbody></table></div>
-  <p class="edition-note">買い切りエディションと月払い専用エディションは別契約です。Server、Pro Server、SCreator Serverは買い切りには対応しません。</p>
-</section>
+<section class="altos-editions enterprise-compact" id="lineup" aria-label="Enterpriseエディション一覧">
+<p class="edition-eyebrow">ENTERPRISE LINEUP</p><h2>9つのエディション</h2><p class="edition-intro">全エディション個別契約・料金要相談。</p>
+<div class="enterprise-compact-grid"><div class="enterprise-compact-group"><h3>教育機関向け</h3><article class="enterprise-compact-card"><div><h4>ALTOS Education</h4><p>学習環境 ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="Education" aria-label="Educationの契約相談準備">相談準備</a></article>
+<article class="enterprise-compact-card"><div><h4>ALTOS Pro Education</h4><p>教育・研究 ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="Pro Education" aria-label="Pro Educationの契約相談準備">相談準備</a></article></div>
+<div class="enterprise-compact-group"><h3>法人・組織向け</h3><article class="enterprise-compact-card"><div><h4>ALTOS Workspace</h4><p>業務用PC ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="Workspace" aria-label="Workspaceの契約相談準備">相談準備</a></article>
+<article class="enterprise-compact-card"><div><h4>ALTOS Pro Workspace</h4><p>高度な業務環境 ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="Pro Workspace" aria-label="Pro Workspaceの契約相談準備">相談準備</a></article></div>
+<div class="enterprise-compact-group"><h3>組み込み・専用機器向け</h3><article class="enterprise-compact-card"><div><h4>ALTOS IoT</h4><p>組み込み・IoT機器 ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="IoT" aria-label="IoTの契約相談準備">相談準備</a></article>
+<article class="enterprise-compact-card"><div><h4>ALTOS Smart</h4><p>スマート機器 ・ 買い切り</p></div><a class="edition-button" href="#consultation" data-edition="Smart" aria-label="Smartの契約相談準備">相談準備</a></article></div>
+<div class="enterprise-compact-group"><h3>サーバー向け</h3><article class="enterprise-compact-card"><div><h4>ALTOS Server</h4><p>サーバー運用 ・ 月払いのみ</p></div><a class="edition-button" href="#consultation" data-edition="Server" aria-label="Serverの契約相談準備">相談準備</a></article>
+<article class="enterprise-compact-card"><div><h4>ALTOS Pro Server</h4><p>高度なサーバー運用 ・ 月払いのみ</p></div><a class="edition-button" href="#consultation" data-edition="Pro Server" aria-label="Pro Serverの契約相談準備">相談準備</a></article>
+<article class="enterprise-compact-card"><div><h4>ALTOS SCreator Server</h4><p>制作関連サーバー ・ 月払いのみ</p></div><a class="edition-button" href="#consultation" data-edition="SCreator Server" aria-label="SCreator Serverの契約相談準備">相談準備</a></article></div></div><p class="edition-note">※ 用途は想定です。機能差・提供時期・詳細契約条件は未確定です。</p></section>
+<section class="altos-editions enterprise-compact" id="licensing"><p class="edition-eyebrow">LICENSING</p><h2>契約形態</h2><p class="edition-intro">買い切り6種類・月払い専用3種類。Server系は買い切り非対応です。</p><a class="edition-button" href="../functions/#edition-comparison">全エディションの比較</a></section>
 <section class="altos-editions" id="consultation">
   <p class="edition-eyebrow">CONTACT &amp; CONSULTATION</p><h2>導入のご相談</h2>
   <p class="edition-intro">正式な相談窓口は準備中です。下のフォームで導入予定を整理し、相談メモを端末に保存できます。ここで入力された内容は外部へ送信されません。</p>
@@ -84,7 +69,7 @@
       <h2 class="altos-footer-heading">製品情報</h2>
       <ul class="altos-footer-links">
         <li><a href="../#about">ALTOSについて</a></li>
-        <li><a href="../#features">機能紹介</a></li>
+        <li><a href="../functions/">機能紹介・比較</a></li>
         <li><a href="../editions/">エディションと価格</a></li>
         <li><a href="../#requirements">システム要件</a></li>
         <li><a href="../download/">ダウンロード</a></li>
