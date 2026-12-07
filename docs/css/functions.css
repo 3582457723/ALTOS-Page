@@ -63,3 +63,13 @@
 .functions-panel .comparison-table thead th {vertical-align:middle;}
 .functions-panel .status-matrix .comparison-table tbody th {font-weight:600;}
 .functions-panel .status-matrix .comparison-table td {padding:8px 10px;}
+
+/* OSOSP support-end policy */
+.ososp-details {margin:22px 0 12px;padding:clamp(14px,2vw,24px);border:1px solid #38546b;border-radius:14px;background:#171f2a;scroll-margin-top:52px;}
+.altos-editions .ososp-details h2 {font-size:clamp(22px,2.5vw,32px);margin:0 0 6px;color:#e7f3ff;}
+.ososp-details > p {line-height:1.7;}
+.ososp-details dl {display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:8px 12px;margin:16px 0;font-size:14px;line-height:1.6;}
+.ososp-details dt {font-weight:700;color:#9ed7ff;}
+.ososp-details dd {margin:0;overflow-wrap:anywhere;}
+.ososp-details .edition-note {margin-bottom:0;}
+@media(max-width:480px){.ososp-details dl{grid-template-columns:1fr;gap:4px;}.ososp-details dd{margin-bottom:8px;}}
