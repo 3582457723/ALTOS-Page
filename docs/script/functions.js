@@ -11,7 +11,15 @@ tabs.forEach((t,n)=>{t.setAttribute("aria-selected",String(n===i));t.tabIndex=n=
 if(focus)tabs[i].focus();
 if(update)history.replaceState(null,"",tabs[i].hash);
 }
-function fromHash(){const i=tabs.findIndex(t=>t.hash===location.hash);activate(i<0?0:i);}
+function fromHash(){
+const i=tabs.findIndex(t=>t.hash===location.hash);
+if(i>=0){activate(i);return;}
+let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{activate(0);return;}
+const target=document.getElementById(id);
+const owner=target?panels.findIndex(p=>p.contains(target)):-1;
+activate(owner<0?0:owner);
+if(owner>=0)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+}
 tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.preventDefault();activate(i,true,true);});t.addEventListener("keydown",e=>{let n;if(e.key==="ArrowRight")n=(i+1)%tabs.length;else if(e.key==="ArrowLeft")n=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;else return;e.preventDefault();activate(n,true,true);});});
 window.addEventListener("hashchange",fromHash);fromHash();
 const editions=[["Standard","一般向け","買い切り","1,000円"],["Pro","仕事・高度な利用","買い切り","1,500円"],["SCreator","制作・創作","買い切り","1,650円"],["Education","学習環境","買い切り","要相談"],["Pro Education","教育・研究","買い切り","要相談"],["Workspace","業務用PC","買い切り","要相談"],["Pro Workspace","高度な業務環境","買い切り","要相談"],["IoT","組み込み・IoT機器","買い切り","要相談"],["Smart","スマート機器","買い切り","要相談"],["Server","サーバー運用","月払いのみ","要相談"],["Pro Server","高度なサーバー運用","月払いのみ","要相談"],["SCreator Server","制作関連サーバー","月払いのみ","要相談"]];
