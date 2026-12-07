@@ -1,0 +1,40 @@
+/* Compact Enterprise lineup */
+.altos-page .enterprise-compact { padding-block: clamp(18px, 2.2vw, 36px); }
+.altos-page .enterprise-compact > h2 { font-size: clamp(22px, 2.4vw, 34px); margin-bottom: 8px; }
+.altos-page .enterprise-compact .edition-intro { margin-bottom: 14px; }
+.enterprise-compact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+.enterprise-compact-group { min-width:0; background:#17191f; border:1px solid #303138; border-radius:14px; padding:12px; display:grid; gap:6px; }
+.altos-editions .enterprise-compact-group h3 { font-size:15px; margin:0 0 3px; }
+.enterprise-compact-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; padding:9px 10px; background:#22242b; border-radius:9px; border:1px solid #383c49; }
+.enterprise-compact-card h4 { font-size:14px; margin:0; line-height:1.4; overflow-wrap:anywhere; }
+.enterprise-compact-card p { margin:3px 0 0; font-size:12px; color:#b9bbc5; line-height:1.5; overflow-wrap:anywhere; }
+.enterprise-compact-card .edition-button { min-height:32px; padding:5px 10px; font-size:12px; white-space:nowrap; }
+.altos-page .enterprise-compact .edition-note { margin-top:12px; }
+@media(max-width:760px){.enterprise-compact-grid{grid-template-columns:1fr;}}
+
+/* Functions tabs: accessible native anchors without JS, tab navigation with JS. */
+.altos-page .functions-shell { padding-block:clamp(24px,3vw,50px); }
+.functions-tablist { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:5px; background:#1b1c21; border:1px solid #383c49; border-radius:14px; margin-bottom:20px; }
+.functions-tab { display:flex; align-items:center; justify-content:center; padding:10px 8px; min-height:42px; border-radius:10px; text-decoration:none; color:#cbd1db; font-size:clamp(12px,1.1vw,16px); font-weight:700; line-height:1.4; text-align:center; transition:background .18s ease,color .18s ease,box-shadow .18s ease; overflow-wrap:anywhere; }
+.functions-tab:hover { background:#283444; color:#fff; }
+.functions-tab[aria-selected="true"] { background:#344b63; color:#fff; box-shadow:inset 0 0 0 1px #6f9ac0; }
+.functions-tab:focus-visible,.comparison-scroll:focus-visible { outline:2px solid #80c8ff; outline-offset:2px; }
+.functions-panel { min-width:0; padding:4px 0 20px; }
+.functions-panel[hidden] { display:none; }
+.functions-panel[role="tabpanel"]:not([hidden]) { animation:altos-tab-in .22s ease both; }
+@keyframes altos-tab-in { from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);} }
+.altos-editions .functions-panel > h2 { font-size:clamp(20px,2.1vw,30px); margin:16px 0 8px; }
+.functions-panel > p { color:#b9bbc5; }
+.functions-panel a:not(.edition-button) { color:#a0d7ff; }
+.altos-page .functions-panel .altos-feature-overview { padding:0; margin:0; background:transparent; }
+.comparison-scroll { overflow-x:auto; margin:14px 0 24px; scrollbar-color:#596b82 #191b20; }
+.comparison-table { min-width:660px; font-size:13px; }
+.comparison-table th,.comparison-table td { padding:10px 12px; vertical-align:top; }
+.comparison-table thead th { background:#252d38; }
+.comparison-table tbody th { background:#1b1c21; }
+.comparison-table tbody tr:nth-child(even) td { background:#17191f; }
+.comparison-sources { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; margin:12px 0; }
+.comparison-picker { max-width:420px; margin:16px 0; }
+.comparison-picker select { padding:10px 12px; background:#1b1c21; color:#fff; border:1px solid #606575; border-radius:12px; font:inherit; }
+@media(max-width:720px){.functions-tablist{grid-template-columns:repeat(2,minmax(0,1fr));}.comparison-table{min-width:620px;}}
+@media(prefers-reduced-motion:reduce){.functions-tab{transition:none;}.functions-panel[role="tabpanel"]:not([hidden]){animation:none;}}
