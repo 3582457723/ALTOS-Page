@@ -38,3 +38,20 @@
 .comparison-picker select { padding:10px 12px; background:#1b1c21; color:#fff; border:1px solid #606575; border-radius:12px; font:inherit; }
 @media(max-width:720px){.functions-tablist{grid-template-columns:repeat(2,minmax(0,1fr));}.comparison-table{min-width:620px;}}
 @media(prefers-reduced-motion:reduce){.functions-tab{transition:none;}.functions-panel[role="tabpanel"]:not([hidden]){animation:none;}}
+
+/* Three-state status markers: symbol plus textual reason, not color alone. */
+.functions-legend {display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0;align-items:center;}
+.function-status {display:inline-flex;align-items:center;gap:7px;max-width:100%;line-height:1.4;}
+.status-symbol {font-weight:800;font-size:22px;line-height:1;flex-shrink:0;}
+.status-detail {font-size:12px;color:#c5cad4;overflow-wrap:anywhere;}
+.status-yes .status-symbol {color:#70d9a0;}
+.status-partial .status-symbol {color:#ffd17a;}
+.status-no .status-symbol {color:#ff8e96;}
+.status-matrix .comparison-table th:not(:first-child){min-width:120px;}
+.status-matrix .comparison-table th:first-child{min-width:150px;}
+.status-matrix .comparison-table td{vertical-align:middle;}
+.altos-page .functions-panel .altos-feature-overview .altos-feature-card{grid-template-rows:auto auto 1fr;}
+.altos-page .functions-panel .altos-feature-overview .altos-feature-icon{grid-row:1/4;}
+.feature-status{grid-column:2;}
+.feature-status .status-symbol{font-size:16px;}
+.feature-status .status-detail{font-size:11px;}
