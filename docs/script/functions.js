@@ -31,8 +31,8 @@ const featureResult=document.getElementById("edition-feature-result");
 const clone=original.parentElement.cloneNode(true);
 const featureTable=clone.querySelector("table");featureTable.id="selected-edition-feature-matrix";
 const title=name+"と他OSの機能比較";clone.setAttribute("aria-label",title);featureTable.caption.textContent=title;
-featureTable.tHead.rows[0].cells[1].textContent="ALTOS "+name+"（目標）";
-if(i>=3)for(const row of featureTable.tBodies[0].rows){row.cells[1].querySelector(".status-detail").textContent="個別仕様未確定";}
+featureTable.tHead.rows[0].cells[1].textContent="ALTOS（全体判定）";
+// Do not infer edition-specific availability from the product-level status.
 featureResult.replaceChildren(clone);
 }
 select.addEventListener("change",render);render();
