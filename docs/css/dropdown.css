@@ -101,3 +101,8 @@
   .altos-page .header-container .altos-download-dropdown > .altos-dropdown-trigger,
   .altos-page .header-container .altos-mobile-dropdown > .altos-dropdown-trigger { width: auto; padding-inline: 6px; }
 }
+
+@media (max-width: 650px) {
+  /* Anchor the mobile menu to the right-hand navigation area, not the narrow Menu button. */
+  .altos-page .header-container .altos-mobile-dropdown > .altos-dropdown-panel { right: -72px; width: min(200px, calc(100vw - 24px)); }
+}
