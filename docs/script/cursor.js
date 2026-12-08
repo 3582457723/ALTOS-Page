@@ -107,8 +107,8 @@
   document.addEventListener("pointerout", event => { if (!event.relatedTarget || (event.relatedTarget instanceof Element && event.relatedTarget.closest(nativeSelector))) hide(); }, { passive: true });
   document.addEventListener("pointerover", event => { if (event.target instanceof Element && event.target.closest(nativeSelector)) hide(); }, { passive: true });
   window.addEventListener("pointercancel", hide, { passive: true });
-  window.addEventListener("blur", hide);
-  window.addEventListener("pagehide", hide);
+  window.addEventListener("blur", () => { dragging = false; hide(); });
+  window.addEventListener("pagehide", () => { dragging = false; hide(); });
   document.addEventListener("visibilitychange", hide);
   document.addEventListener("fullscreenchange", hide);
   document.addEventListener("pointerlockchange", hide);
