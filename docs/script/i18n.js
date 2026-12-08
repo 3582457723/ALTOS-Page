@@ -63,7 +63,7 @@
       "読み込み中…":"loading","ようこそ、ALTOSへ":"welcome"
     };
     // Translate isolated text nodes only. Preserve SVG icons, links, attributes and handlers.
-    const roots=document.querySelectorAll(".header-container,.altos-site-footer,.corp-breadcrumb,main,.altos-loading-screen,.altos-error");
+    const roots=document.querySelectorAll(".header-container,.altos-site-footer,main,.altos-loading-screen,.altos-error");
     for(const root of roots){
       const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
       const nodes=[];let node;
