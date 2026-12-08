@@ -31,6 +31,36 @@
   let x = 0, y = 0, vx = 0, vy = 0, targetVX = 0, targetVY = 0;
   const REST_PATH = "M 0 0 L -20 -7.5 L -16.5 0 L -20 7.5 Z";
   let heading = REST_ANGLE, angle = REST_ANGLE, middleAngle = REST_ANGLE, tailAngle = REST_ANGLE, lastMove = 0, lastFrame = 0;
+  // Distance delay: the middle and tail follow the path already traveled by the tip.
+  const MIDDLE_DISTANCE = 14, TAIL_DISTANCE = 30;
+  let travel = 0, pendingX = 0, pendingY = 0;
+  let directionTrail = [{ distance: -64, angle: heading }, { distance: 0, angle: heading }];
+  function resetTrail() {
+    travel = pendingX = pendingY = 0;
+    directionTrail = [{ distance: -64, angle: heading }, { distance: 0, angle: heading }];
+  }
+  function recordDirection(dx, dy) {
+    pendingX += dx; pendingY += dy;
+    const distance = Math.hypot(pendingX, pendingY);
+    if (distance < .5) return false;
+    heading += shortestArc(heading, Math.atan2(pendingY, pendingX));
+    travel += distance;
+    directionTrail.push({ distance: travel, angle: heading });
+    pendingX = pendingY = 0;
+    while (directionTrail.length > 2 && directionTrail[1].distance < travel - 80) directionTrail.shift();
+    return true;
+  }
+  function directionAt(distance) {
+    if (distance <= directionTrail[0].distance) return directionTrail[0].angle;
+    for (let i = directionTrail.length - 1; i > 0; i--) {
+      const a = directionTrail[i-1], b = directionTrail[i];
+      if (distance >= a.distance) {
+        const fraction = clamp((distance-a.distance)/(b.distance-a.distance),0,1);
+        return a.angle + (b.angle-a.angle)*fraction;
+      }
+    }
+    return heading;
+  }
   const length = { value: 1, velocity: 0 };
   const squash = { value: 1, velocity: 0 };
 
@@ -105,11 +135,18 @@
     vx += (targetVX * decay - vx) * blend;
     vy += (targetVY * decay - vy) * blend;
     const speed = Math.hypot(vx, vy); // CSS pixels per millisecond
-    // The heading is changed only by real mouse displacement, never by an idle timeout.
-    // Each part turns at a different rate, so a reversal folds and unfurls the arrow.
-    angle += (heading - angle) * (1 - Math.exp(-dt / 105));
-    middleAngle += (heading - middleAngle) * (1 - Math.exp(-dt / 205));
-    tailAngle += (heading - tailAngle) * (1 - Math.exp(-dt / 340));
+    // Tip follows the new heading immediately with a short viscous ease.
+    // Middle and tail do not start the same turn until the corresponding distance has passed.
+    // On stopping, relax the bent body toward the LAST heading, never the initial angle.
+    const relax = clamp((idle - 100) / 320, 0, 1);
+    const easedRelax = relax * relax * (3 - 2 * relax);
+    const midTarget = directionAt(travel - MIDDLE_DISTANCE);
+    const tailTarget = directionAt(travel - TAIL_DISTANCE);
+    const midGoal = midTarget + (heading-midTarget)*easedRelax;
+    const tailGoal = tailTarget + (heading-tailTarget)*easedRelax;
+    angle += (heading - angle) * (1 - Math.exp(-dt / 36));
+    middleAngle += (midGoal - middleAngle) * (1 - Math.exp(-dt / 78));
+    tailAngle += (tailGoal - tailAngle) * (1 - Math.exp(-dt / 125));
     const turn = heading - angle;
     const midLag = middleAngle - angle;
     const tailLag = tailAngle - angle;
@@ -124,7 +161,7 @@
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
     shape.setAttribute("d", deformPath(midLag, tailLag));
     svg.style.transform = "rotate(" + angle + "rad) scale(" + along + "," + across + ")";
-    if (idle < 260 || speed > .015 || Math.abs(length.value - 1) > .001 ||
+    if (idle < 420 || speed > .015 || Math.abs(length.value - 1) > .001 ||
         Math.abs(length.velocity) > .008 || Math.abs(squash.value - (pressed ? .87 : 1)) > .001 ||
         Math.abs(squash.velocity) > .008 || Math.abs(turn) > .002 ||
         Math.abs(heading - middleAngle) > .002 || Math.abs(heading - tailAngle) > .002) {
@@ -135,6 +172,7 @@
       // Restore only the shape. Keep the final movement direction indefinitely.
       heading = Math.atan2(Math.sin(heading), Math.cos(heading));
       angle = middleAngle = tailAngle = heading;
+      resetTrail();
       shape.setAttribute("d", REST_PATH);
       const scale = squash.value * hoverScale;
       svg.style.transform = "rotate(" + heading + "rad) scale(" + scale + "," + scale + ")";
@@ -151,6 +189,7 @@
     raf = 0; lastFrame = 0; vx = vy = targetVX = targetVY = 0;
     heading = Math.atan2(Math.sin(heading), Math.cos(heading));
     angle = middleAngle = tailAngle = heading;
+    resetTrail();
     length.value = squash.value = 1;
     length.velocity = squash.velocity = 0;
     shape.setAttribute("d", REST_PATH);
@@ -174,10 +213,8 @@
       const dx = event.clientX - x, dy = event.clientY - y;
       targetVX = clamp(dx / dt, -8, 8);
       targetVY = clamp(dy / dt, -8, 8);
-      if (Math.hypot(dx, dy) >= .5) {
-        heading += shortestArc(heading, Math.atan2(dy, dx));
-      }
-      x = event.clientX; y = event.clientY; lastMove = now;
+      if (recordDirection(dx, dy)) lastMove = now;
+      x = event.clientX; y = event.clientY;
     }
     overAction = !!target.closest(actionSelector);
     pressed = (event.buttons & 1) !== 0;
