@@ -96,7 +96,7 @@
   function draw(now) {
     raf = 0;
     if (!active) return;
-    const dt = clamp(lastFrame ? now - lastFrame : 16.67, 1, 50);
+    const dt = clamp(lastFrame && now - lastFrame < 100 ? now - lastFrame : 12, 1, 33);
     lastFrame = now;
     const idle = Math.max(0, now - lastMove);
     // Momentum gradually dissipates instead of stopping in a single frame.
@@ -107,9 +107,9 @@
     const speed = Math.hypot(vx, vy); // CSS pixels per millisecond
     // The heading is changed only by real mouse displacement, never by an idle timeout.
     // Each part turns at a different rate, so a reversal folds and unfurls the arrow.
-    angle += (heading - angle) * (1 - Math.exp(-dt / 78));
-    middleAngle += (heading - middleAngle) * (1 - Math.exp(-dt / 170));
-    tailAngle += (heading - tailAngle) * (1 - Math.exp(-dt / 295));
+    angle += (heading - angle) * (1 - Math.exp(-dt / 105));
+    middleAngle += (heading - middleAngle) * (1 - Math.exp(-dt / 205));
+    tailAngle += (heading - tailAngle) * (1 - Math.exp(-dt / 340));
     const turn = heading - angle;
     const midLag = middleAngle - angle;
     const tailLag = tailAngle - angle;
@@ -138,6 +138,7 @@
       shape.setAttribute("d", REST_PATH);
       const scale = squash.value * hoverScale;
       svg.style.transform = "rotate(" + heading + "rad) scale(" + scale + "," + scale + ")";
+      lastFrame = 0;
     }
   }
   function schedule() { if (active && !raf) raf = requestAnimationFrame(draw); }
