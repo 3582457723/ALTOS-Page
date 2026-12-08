@@ -33,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const div = document.createElement("div");
         div.className = "lang-item";
         div.textContent = text;
-        container.appendChild(div);
         return div;
     });
 
@@ -61,28 +60,63 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 初回表示を実行
+    container.replaceChildren(...elements);
     updatePositions();
 
-    // 2.5秒（2500ミリ秒）ごとに次の言語へ切り替え
-    const toggle = document.getElementById("welcome-toggle");
+    const intro = document.getElementById("scroll-intro");
+    const stage = intro?.querySelector(".intro-stage");
+    if (!intro || !stage) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer = null;
-    let paused = motion.matches;
-    function syncAnimation() {
-        if (timer !== null) { clearInterval(timer); timer = null; }
-        if (!paused) timer = setInterval(() => {
-            currentIndex = (currentIndex + 1) % elements.length;
+    const clamp = n => Math.max(0, Math.min(1, n));
+    const ease = n => { n = clamp(n); return n * n * (3 - 2 * n); };
+    let frame = 0;
+    function render() {
+        frame = 0;
+        if (motion.matches) return;
+        const rect = intro.getBoundingClientRect();
+        const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+        const distance = Math.max(1, rect.height - stage.offsetHeight);
+        const progress = clamp((stickyTop - rect.top) / distance);
+        const greetingProgress = clamp(progress / .56);
+        const index = (1 + Math.round(greetingProgress * (elements.length - 1))) % elements.length;
+        if (index !== currentIndex) {
+            currentIndex = index;
             updatePositions();
-        }, 2500);
-        if (toggle) {
-            toggle.hidden = false;
-            toggle.textContent = paused ? "アニメーションを再生" : "アニメーションを停止";
+        }
+        const fade = ease((progress - .52) / .24);
+        const brand = ease((progress - .60) / .30);
+        const values = {
+            "--intro-progress": progress,
+            "--greeting-opacity": 1 - fade,
+            "--greeting-scale": 1 - .14 * fade,
+            "--greeting-y": (-38 * fade) + "px",
+            "--brand-opacity": brand,
+            "--brand-scale": .88 + .12 * brand,
+            "--brand-y": (26 * (1 - brand)) + "px",
+            "--glow-scale": 1 + .25 * progress
+        };
+        Object.entries(values).forEach(([key, value]) => intro.style.setProperty(key, value));
+    }
+    function requestRender() {
+        if (!frame && !motion.matches) frame = requestAnimationFrame(render);
+    }
+    function syncMotion() {
+        intro.classList.toggle("is-scroll-enhanced", !motion.matches);
+        if (motion.matches) {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            currentIndex = 1;
+            updatePositions();
+        } else {
+            requestRender();
         }
     }
-    if (toggle) toggle.addEventListener("click", () => { paused = !paused; syncAnimation(); });
-    if (motion.addEventListener) motion.addEventListener("change", e => { paused = e.matches; syncAnimation(); });
-    syncAnimation();
+    window.addEventListener("scroll", requestRender, { passive: true });
+    window.addEventListener("resize", requestRender, { passive: true });
+    window.addEventListener("pageshow", requestRender);
+    if (motion.addEventListener) motion.addEventListener("change", syncMotion);
+    else if (motion.addListener) motion.addListener(syncMotion);
+    syncMotion();
 });
 
 (async function () {
@@ -337,6 +371,24 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    /* Start the original typewriter only when its hero enters the viewport. */
+    if ("IntersectionObserver" in window) {
+        await new Promise(resolve => {
+            const observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    resolve();
+                }
+            }, { threshold: .15 });
+            observer.observe(hero);
+        });
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        text.textContent = "ALTOS";
+        status.textContent = "ALTOS";
+        hero.classList.add("finished");
+        return;
+    }
     /* メインアニメーション */
     await sleep(config.startDelay);
     text.textContent = "";
