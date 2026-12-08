@@ -1,0 +1,29 @@
+/* Scroll-linked opening sequence. Non-enhanced browsers retain a compact static welcome. */
+.corp-home main{overflow:visible;}
+.corp-home .scroll-intro{padding:0;margin:10px 0 0;border:0;background:#0a111d;--intro-progress:0;--greeting-opacity:1;--greeting-scale:1;--greeting-y:0px;--brand-opacity:0;--brand-scale:.88;--brand-y:26px;--glow-scale:1;}
+.corp-home .intro-stage{position:relative;min-height:240px;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#213b54 0%,#132337 40%,#0a111d 78%);padding:28px var(--corp-inset) 58px;}
+.intro-stage-glow{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 50%,#80bcf018 0%,transparent 58%);transform:scale(var(--glow-scale));pointer-events:none;}
+.intro-stage-content{width:100%;max-width:1100px;position:relative;display:grid;justify-items:center;text-align:center;}
+.intro-eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:#a7c9e8;margin:0 0 15px;}
+.altos-page .scroll-intro .welcome-box{height:clamp(115px,22vh,205px);max-width:100%;overflow:hidden;opacity:var(--greeting-opacity);transform:translateY(var(--greeting-y)) scale(var(--greeting-scale));}
+.scroll-intro .lang-item{white-space:normal;overflow-wrap:anywhere;transition:transform .45s ease,opacity .45s ease,color .45s ease;padding:0 8px;}
+.scroll-intro .lang-item.active{font-size:clamp(25px,4.4vw,70px);font-weight:650;line-height:1.25;color:#f2f7ff;}
+.scroll-intro .lang-item.prev,.scroll-intro .lang-item.next{font-size:clamp(17px,2.4vw,34px);color:#b6cee6;}
+.scroll-intro .lang-item.prev{transform:translateY(clamp(-72px,-8vh,-43px)) scale(.72);}
+.scroll-intro .lang-item.next{transform:translateY(clamp(43px,8vh,72px)) scale(.72);}
+.intro-brand{display:none;position:absolute;inset:0;align-content:center;justify-items:center;opacity:var(--brand-opacity);transform:translateY(var(--brand-y)) scale(var(--brand-scale));pointer-events:none;}
+.intro-brand>span{font-size:clamp(65px,15vw,190px);font-weight:750;line-height:1;letter-spacing:.14em;padding-left:.14em;color:#f2f7ff;}
+.intro-brand p{margin:16px 0 0;font-size:clamp(15px,2vw,24px);letter-spacing:.08em;color:#c2d9ef;}
+.corp-home .intro-scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:3px;color:#c7ddef;text-decoration:none;font-size:12px;white-space:nowrap;padding:8px;}
+.corp-home .intro-scroll-cue:hover{color:#fff;}
+.intro-progress{display:none;position:absolute;bottom:0;inset-inline:0;height:3px;background:#253a4e;}
+.intro-progress>span{display:block;width:100%;height:100%;background:#91caff;transform-origin:left;transform:scaleX(var(--intro-progress));}
+.scroll-intro.is-scroll-enhanced{height:210vh;height:210svh;}
+.scroll-intro.is-scroll-enhanced .intro-stage{position:sticky;top:42px;height:calc(100vh - 42px);height:calc(100svh - 42px);min-height:0;}
+.scroll-intro.is-scroll-enhanced .intro-brand{display:grid;}
+.scroll-intro.is-scroll-enhanced .intro-progress{display:block;}
+.scroll-intro.is-scroll-enhanced .intro-eyebrow{opacity:var(--greeting-opacity);}
+.scroll-intro.is-scroll-enhanced .intro-stage-content{will-change:auto;}
+@media(max-width:600px){.altos-page .scroll-intro .welcome-box{height:150px;}.scroll-intro .lang-item.active{font-size:clamp(24px,6vw,38px);}.scroll-intro .lang-item.prev,.scroll-intro .lang-item.next{font-size:20px;}.scroll-intro.is-scroll-enhanced{height:190vh;height:190svh;}}
+@media(max-height:420px){.scroll-intro.is-scroll-enhanced .intro-stage{min-height:240px;}.intro-brand>span{font-size:clamp(48px,10vw,100px);}}
+@media(prefers-reduced-motion:reduce){.corp-home .scroll-intro.is-scroll-enhanced{height:auto;}.scroll-intro.is-scroll-enhanced .intro-stage{position:relative;top:auto;height:auto;min-height:240px;}.scroll-intro.is-scroll-enhanced .intro-brand,.scroll-intro.is-scroll-enhanced .intro-progress{display:none;}.scroll-intro .welcome-box,.scroll-intro .intro-eyebrow{opacity:1!important;transform:none!important;}.scroll-intro .lang-item{transition:none!important;}}
