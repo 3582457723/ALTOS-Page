@@ -92,11 +92,12 @@ document.addEventListener("DOMContentLoaded", () => {
     syncGreetings();
 });
 
-// Independent brand animation: scroll controls only the ALTOS logo and brand message.
+// Only the product introduction is driven by scroll. Greetings and typewriter remain independent.
 document.addEventListener("DOMContentLoaded", () => {
     const intro = document.getElementById("scroll-intro");
     const stage = intro?.querySelector(".intro-stage");
-    if (!intro || !stage) return;
+    const points = intro ? Array.from(intro.querySelectorAll(".intro-product-point")) : [];
+    if (!intro || !stage || !points.length) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = n => Math.max(0, Math.min(1, n));
     const ease = n => { n = clamp(n); return n * n * (3 - 2 * n); };
@@ -105,19 +106,25 @@ document.addEventListener("DOMContentLoaded", () => {
         frame = 0;
         if (motion.matches) return;
         const rect = intro.getBoundingClientRect();
-        const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-        const distance = Math.max(1, rect.height - stage.offsetHeight);
-        const progress = clamp((stickyTop - rect.top) / distance);
-        const reveal = ease((progress - .15) / .65);
-        const values = {
-            "--intro-progress": progress,
-            "--brand-scale": .86 + .19 * ease(progress),
-            "--brand-y": (-20 * reveal) + "px",
-            "--message-opacity": reveal,
-            "--message-y": (25 * (1 - reveal)) + "px",
-            "--glow-scale": 1 + .35 * progress
-        };
-        Object.entries(values).forEach(([key, value]) => intro.style.setProperty(key, value));
+        const sticky = getComputedStyle(stage).position === "sticky";
+        const vh = window.innerHeight;
+        let progress;
+        if (sticky) {
+            const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+            progress = clamp((stickyTop - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
+        } else {
+            // Short or mobile viewports use normal scrolling and viewport-linked reveals.
+            progress = clamp((vh - rect.top) / Math.max(1, rect.height));
+        }
+        intro.style.setProperty("--intro-progress", progress);
+        points.forEach((point, index) => {
+            const reveal = sticky
+                ? ease((progress - index * .20) / .50)
+                : ease((vh * .92 - (point.getBoundingClientRect().top - (parseFloat(point.style.getPropertyValue("--point-y")) || 0))) / Math.max(1, vh * .20));
+            // Keep text readable even before its reveal.
+            point.style.setProperty("--point-opacity", .78 + .22 * reveal);
+            point.style.setProperty("--point-y", (14 * (1 - reveal)) + "px");
+        });
     }
     function requestRender() {
         if (!frame && !motion.matches) frame = requestAnimationFrame(render);
@@ -127,7 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (motion.matches) {
             if (frame) cancelAnimationFrame(frame);
             frame = 0;
-            ["--intro-progress","--brand-scale","--brand-y","--message-opacity","--message-y","--glow-scale"].forEach(key=>intro.style.removeProperty(key));
+            intro.style.removeProperty("--intro-progress");
+            points.forEach(point => {point.style.removeProperty("--point-opacity");point.style.removeProperty("--point-y");});
         } else requestRender();
     }
     window.addEventListener("scroll", requestRender, { passive: true });

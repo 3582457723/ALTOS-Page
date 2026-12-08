@@ -1,4 +1,4 @@
-/* Independent automatic welcome + scroll-linked ALTOS brand sequence. */
+/* Independent time-based multilingual hero. */
 .corp-home main{overflow:visible;}
 .corp-home #welcome-hero{padding:18px var(--corp-inset) 22px;margin:10px 0 0;border:0;background:#101b29;}
 .altos-page #welcome-hero .welcome-box{height:clamp(130px,20vh,200px);max-width:1100px;overflow:hidden;}
@@ -7,22 +7,28 @@
 #welcome-hero .lang-item.prev,#welcome-hero .lang-item.next{font-size:clamp(16px,2vw,27px);}
 #welcome-hero .lang-item.prev{transform:translateY(-48px) scale(.65);}
 #welcome-hero .lang-item.next{transform:translateY(48px) scale(.65);}
-.corp-home .scroll-intro{padding:0;margin:0;background:#0a111d;--intro-progress:0;--brand-scale:1;--brand-y:0px;--message-opacity:1;--message-y:0px;--glow-scale:1;}
-.corp-home .intro-stage{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#213b54 0%,#132337 40%,#0a111d 78%);padding:28px var(--corp-inset) 76px;}
-.intro-stage-glow{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 50%,#80bcf024 0%,transparent 58%);transform:scale(var(--glow-scale));pointer-events:none;}
-.intro-stage-content{width:100%;max-width:1100px;position:relative;display:grid;justify-items:center;text-align:center;}
-.intro-eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:#a7c9e8;margin:0 0 18px;}
-.intro-brand{display:grid;align-content:center;justify-items:center;transform:translateY(var(--brand-y)) scale(var(--brand-scale));}
-.intro-brand>span{font-size:clamp(60px,14vw,180px);font-weight:750;line-height:1;letter-spacing:.14em;padding-left:.14em;color:#f2f7ff;}
-.intro-brand p{margin:16px 0 0;font-size:clamp(15px,2vw,24px);letter-spacing:.08em;color:#c2d9ef;}
-.intro-message{font-size:clamp(14px,1.6vw,22px);margin:30px 0 0;color:#bbcfe2;opacity:var(--message-opacity);transform:translateY(var(--message-y));}
-.corp-home .intro-scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:3px;color:#c7ddef;text-decoration:none;font-size:12px;white-space:nowrap;padding:8px;}
+/* A short scroll-linked product introduction, no logo-only sequence. */
+.corp-home .product-intro{position:relative;margin:0;background:#0a111d;--intro-progress:0;}
+.corp-home .intro-stage{position:relative;display:grid;place-items:center;min-height:360px;padding:clamp(24px,4vw,56px) var(--corp-inset) 76px;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#14283c,#101b29 58%,#0a111d);}
+.intro-stage-content{width:100%;max-width:1100px;min-width:0;}
+.intro-eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#a7c9e8;margin:0 0 12px;}
+#scroll-product-title{font-size:clamp(29px,4vw,55px);line-height:1.25;letter-spacing:-.035em;margin:0 0 10px;color:#f2f6fc;}
+.intro-message{font-size:clamp(14px,1.25vw,17px);line-height:1.8;color:#c4d5e6;max-width:680px;margin:0 0 22px;}
+.intro-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.intro-product-point{min-width:0;opacity:var(--point-opacity,1);transform:translateY(var(--point-y,0px));padding:clamp(14px,2vw,24px);border:1px solid #41566e;border-radius:12px;background:#142235;}
+.intro-point-number{color:#9ccbf5;font-size:11px;font-weight:700;letter-spacing:.1em;}
+.intro-product-point h3{font-size:clamp(19px,2.2vw,28px);line-height:1.3;margin:7px 0;color:#fff;}
+.intro-product-point p{font-size:13px;line-height:1.6;color:#d5e2f0;margin:0;}
+.corp-home .intro-scroll-cue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;color:#c7ddef;text-decoration:none;font-size:12px;white-space:nowrap;padding:6px;}
 .corp-home .intro-scroll-cue:hover{color:#fff;}
 .intro-progress{display:none;position:absolute;bottom:0;inset-inline:0;height:3px;background:#253a4e;}
 .intro-progress>span{display:block;width:100%;height:100%;background:#91caff;transform-origin:left;transform:scaleX(var(--intro-progress));}
-.scroll-intro.is-scroll-enhanced{height:160vh;height:160svh;--brand-scale:.86;--message-opacity:0;--message-y:25px;}
-.scroll-intro.is-scroll-enhanced .intro-stage{position:sticky;top:42px;height:calc(100vh - 42px);height:calc(100svh - 42px);min-height:0;}
-.scroll-intro.is-scroll-enhanced .intro-progress{display:block;}
-@media(max-width:600px){.altos-page #welcome-hero .welcome-box{height:145px;}#welcome-hero .lang-item.active{font-size:clamp(22px,6vw,36px);}#welcome-hero .lang-item.prev,#welcome-hero .lang-item.next{font-size:19px;}.scroll-intro.is-scroll-enhanced{height:150vh;height:150svh;}}
-@media(max-height:420px){.scroll-intro.is-scroll-enhanced .intro-stage{min-height:245px;}.intro-brand>span{font-size:clamp(48px,10vw,90px);}.intro-message{margin-top:12px;}}
-@media(prefers-reduced-motion:reduce){.corp-home .scroll-intro.is-scroll-enhanced{height:auto;}.scroll-intro.is-scroll-enhanced .intro-stage{position:relative;top:auto;height:auto;min-height:280px;}.intro-progress{display:none!important;}.intro-brand,.intro-message{opacity:1!important;transform:none!important;}#welcome-hero .lang-item{transition:none!important;}}
+.product-intro.is-scroll-enhanced .intro-progress{display:block;}
+/* Sticky presentation is only used where all text fits at the viewport size. */
+@media(min-width:761px) and (min-height:600px){
+  .product-intro.is-scroll-enhanced{height:135vh;height:135svh;}
+  .product-intro.is-scroll-enhanced .intro-stage{position:sticky;top:42px;height:calc(100vh - 42px);height:calc(100svh - 42px);min-height:0;}
+}
+@media(max-width:760px){.intro-product-grid{grid-template-columns:1fr;gap:8px;}.intro-product-point{padding:12px 15px;}.intro-product-point h3{margin:4px 0;font-size:20px;}.corp-home .intro-stage{padding-block:28px 64px;}}
+@media(max-width:600px){.altos-page #welcome-hero .welcome-box{height:145px;}#welcome-hero .lang-item.active{font-size:clamp(22px,6vw,36px);}#welcome-hero .lang-item.prev,#welcome-hero .lang-item.next{font-size:19px;}}
+@media(prefers-reduced-motion:reduce){.corp-home .product-intro.is-scroll-enhanced{height:auto;}.product-intro.is-scroll-enhanced .intro-stage{position:relative;top:auto;height:auto;min-height:360px;}.intro-progress{display:none!important;}.intro-product-point{opacity:1!important;transform:none!important;}#welcome-hero .lang-item{transition:none!important;}}
