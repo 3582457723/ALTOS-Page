@@ -170,7 +170,7 @@
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
     shape.setAttribute("d", deformPath(midLag, tailLag));
     svg.style.transform = "rotate(" + angle + "rad) scale(" + along + "," + across + ")";
-    if (idle < 260 || speed > .015 || Math.abs(length.value - 1) > .001 ||
+    if (idle < 420 || speed > .015 || Math.abs(length.value - 1) > .001 ||
         Math.abs(length.velocity) > .008 || Math.abs(squash.value - (pressed ? .87 : 1)) > .001 ||
         Math.abs(squash.velocity) > .008 || pendingTravel > .001 ||
         Math.abs(midLag) > .002 || Math.abs(tailLag) > .002 ||
