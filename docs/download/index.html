@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ALTOSのダウンロード案内。一般向けとEnterpriseのエディションを選択できます。">
   <title>Download | ALTOS 公式サイト</title>
-  <link rel="stylesheet" href="../css/loading.css">
+  <script src="../script/locales.js"></script>
+<link rel="stylesheet" href="../css/loading.css">
 <script src="../script/loading.js"></script>
 <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/editions.css">
@@ -15,8 +16,10 @@
 <link rel="stylesheet" href="../css/corporate.css">
 <link rel="stylesheet" href="../css/cursor.css">
 <script src="../script/cursor.js" defer></script>
+<link rel="stylesheet" href="../css/i18n.css">
+<script src="../script/i18n.js" defer></script>
 </head>
-<body class="altos-page" id="page-top">
+<body class="altos-page" id="page-top" data-altos-page="download">
 <div class="altos-loading-screen" id="altos-loading-screen" role="status" aria-live="polite" aria-label="ALTOSのページを読み込み中" hidden>
   <div class="altos-loading-inner"><div class="altos-loading-wordmark" aria-hidden="true">ALTOS</div><p class="altos-loading-caption" aria-hidden="true">OPERATING SYSTEM</p><div class="altos-loading-track" aria-hidden="true"><span></span></div><p class="altos-loading-status">読み込み中…</p></div>
 </div>
@@ -35,6 +38,7 @@
     <a class="download-btn altos-download-fallback" href="../download/">Download</a>
   </div>
 </header>
+<div class="altos-language-bar" id="altos-language-bar" hidden><label for="altos-language-picker"><span id="altos-language-label">言語</span><select id="altos-language-picker" aria-label="言語"></select></label><p class="altos-language-notice" id="altos-language-notice" hidden>一部翻訳。詳細情報は日本語です。</p></div>
 <main id="main-content"><nav class="corp-breadcrumb" aria-label="現在の位置"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">ダウンロード</span></nav>
 <section class="altos-editions" id="download">
   <p class="edition-eyebrow">DOWNLOAD ALTOS</p>

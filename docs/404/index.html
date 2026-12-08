@@ -4,7 +4,8 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>ALTOS | Not Found</title>
-      <link rel="stylesheet" href="/ALTOS-Page/css/loading.css">
+      <script src="/ALTOS-Page/script/locales.js"></script>
+<link rel="stylesheet" href="/ALTOS-Page/css/loading.css">
 <script src="/ALTOS-Page/script/loading.js"></script>
 <link rel="stylesheet" href="/ALTOS-Page/css/style.css">
       <link rel="stylesheet" href="/ALTOS-Page/css/404.css">
@@ -12,13 +13,16 @@
 <link rel="stylesheet" href="/ALTOS-Page/css/corporate.css">
 <link rel="stylesheet" href="/ALTOS-Page/css/cursor.css">
 <script src="/ALTOS-Page/script/cursor.js" defer></script>
+<link rel="stylesheet" href="/ALTOS-Page/css/i18n.css">
+<script src="/ALTOS-Page/script/i18n.js" defer></script>
 </head>
-    <body class="altos-page" id="page-top">
+    <body class="altos-page" id="page-top" data-altos-page="404">
 <div class="altos-loading-screen" id="altos-loading-screen" role="status" aria-live="polite" aria-label="ALTOSのページを読み込み中" hidden>
   <div class="altos-loading-inner"><div class="altos-loading-wordmark" aria-hidden="true">ALTOS</div><p class="altos-loading-caption" aria-hidden="true">OPERATING SYSTEM</p><div class="altos-loading-track" aria-hidden="true"><span></span></div><p class="altos-loading-status">読み込み中…</p></div>
 </div>
 
-    <div class="altos-error">
+    <div class="altos-language-bar" id="altos-language-bar" hidden><label for="altos-language-picker"><span id="altos-language-label">言語</span><select id="altos-language-picker" aria-label="言語"></select></label><p class="altos-language-notice" id="altos-language-notice" hidden>一部翻訳。詳細情報は日本語です。</p></div>
+<div class="altos-error">
 
     <svg class="altos-error-icon"
          viewBox="0 0 48 48"

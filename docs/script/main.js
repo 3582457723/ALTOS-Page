@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!container) return;
 
     // 表示する多言語リスト
-    const greetings = [
+    const originalGreetings = [
         "Welcome to ALTOS",                  // 英語
         "ようこそ、ALTOSへ",                  // 日本語
         "Добро пожаловать в ALTOS",          // ロシア語
@@ -25,14 +25,20 @@ document.addEventListener("DOMContentLoaded", () => {
         "欢迎来到 ALTOS"                      // 中国語（簡体字）
     ];
 
-    // 最初は画像と同じ「ようこそ、ALTOSへ（インデックス1）」を中央にする
-    let currentIndex = 1;
-
-    // 配列から要素を生成してHTMLに追加
-    const elements = greetings.map((text) => {
-        const div = document.createElement("div");
-        div.className = "lang-item";
-        div.textContent = text;
+    // Keep all legacy greetings, and add the full locale dictionary.
+    const locales=window.ALTOS_LOCALES||{};
+    const selected=window.ALTOS_ACTIVE_LOCALE||"ja";
+    const legacyCodes=["en","ja","ru","yue","zh-Hant","de","fr","pl","lt","ar","hi","ar-EG","el","pt","pt-BR","pau","es","ko","zh-Hans"];
+    const greetings=Object.entries(locales).map(([code,value])=>({code,text:value.welcome}));
+    const seen=new Set(greetings.map(g=>g.text));
+    originalGreetings.forEach((text,i)=>{if(!seen.has(text)){greetings.push({code:legacyCodes[i]||"und",text});seen.add(text);}});
+    const initialIndex=Math.max(0,greetings.findIndex(g=>g.code===selected));
+    let currentIndex=initialIndex;
+    const elements=greetings.map(g=>{
+        const div=document.createElement("div");
+        div.className="lang-item";
+        div.textContent=g.text;
+        div.lang=g.code;div.dir="auto";
         return div;
     });
 
@@ -70,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function syncGreetings() {
         if (timer !== null) { clearInterval(timer); timer = null; }
         if (motion.matches) {
-            currentIndex = 1;
+            currentIndex = initialIndex;
             updatePositions();
         } else if (visible && !document.hidden) {
             timer = setInterval(() => {

@@ -1,0 +1,11 @@
+/* Compact language selector, independent of the 30px site header. */
+.altos-language-bar[hidden],.altos-language-notice[hidden]{display:none!important;}
+.altos-language-bar{width:80%;margin:8px auto 0;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--corp-muted,#bbc7d7);}
+.altos-language-bar label{display:flex;align-items:center;gap:7px;}
+.altos-language-bar select{max-width:215px;width:auto;min-width:115px;min-height:30px;border:1px solid #40526a;border-radius:6px;padding:3px 7px;background:#152234;color:#f2f6fc;font:inherit;color-scheme:dark;}
+.altos-language-bar select:focus-visible{outline:2px solid #91caff;outline-offset:2px;}
+.altos-language-notice{margin:0;max-width:100%;font-size:11px;color:#bbc7d7;direction:ltr;}
+.altos-localized-heading{display:block;margin:0 0 8px;font-size:13px;font-weight:650;color:#91caff;}
+.altos-page .header-container .nav-links>li>a{max-width:clamp(60px,10vw,145px);overflow:hidden;text-overflow:ellipsis;display:block;line-height:22px;}
+.altos-page .header-container .altos-dropdown-trigger>span[lang]{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media(max-width:650px){.altos-language-bar{width:calc(100% - 24px);justify-content:flex-end;}.altos-language-notice{flex-basis:100%;text-align:end;}}
