@@ -1,0 +1,44 @@
+/* ALTOS loading screen: no script = no overlay, no artificial progress. */
+:root { --altos-loader-bg:#0a111d; --altos-loader-fg:#f2f6fc; }
+.altos-loading-screen[hidden] { display:none; }
+.altos-loading-screen {
+  position:fixed; inset:0; z-index:2147483646; display:none;
+  box-sizing:border-box; place-items:center; padding:24px;
+  color:var(--altos-loader-fg); background:var(--altos-loader-bg);
+  font-family:"Segoe UI","Noto Sans JP",sans-serif; text-align:center;
+  user-select:none; isolation:isolate;
+}
+:root.altos-loading .altos-loading-screen,
+:root.altos-loading-exit .altos-loading-screen { display:grid; }
+:root.altos-loading .altos-loading-screen { opacity:1; pointer-events:auto; }
+:root.altos-loading body > :not(.altos-loading-screen):not(.altos-inertial-cursor) { visibility:hidden; }
+:root.altos-loading-exit .altos-loading-screen {
+  opacity:0; pointer-events:none; transition:opacity 300ms ease-out;
+}
+.altos-loading-inner { display:grid; justify-items:center; gap:18px; width:min(320px,90vw); }
+.altos-loading-wordmark {
+  font-size:clamp(42px,9vw,88px); line-height:1.15; font-weight:750;
+  letter-spacing:.18em; padding-left:.18em;
+  text-shadow:0 0 16px #91caff66,0 0 40px #5796cc44;
+}
+.altos-loading-caption { margin:0; font-size:12px; letter-spacing:.17em; color:#bbd4ee; }
+.altos-loading-track { width:min(190px,70vw); height:3px; overflow:hidden; border-radius:8px; background:#25394f; }
+.altos-loading-track span {
+  display:block; width:38%; height:100%; border-radius:8px;
+  background:linear-gradient(90deg,transparent,#91caff,#f0f7ff);
+  box-shadow:0 0 9px #91caff;
+  animation:altos-load-sweep 1.25s cubic-bezier(.5,0,.5,1) infinite;
+}
+.altos-loading-status { font-size:12px; letter-spacing:.08em; color:#bbc7d7; margin:0; }
+@keyframes altos-load-sweep { from{transform:translateX(-110%);} to{transform:translateX(370%);} }
+@media(prefers-reduced-motion:reduce) {
+  .altos-loading-track span { animation:none; transform:translateX(82%); }
+  :root.altos-loading-exit .altos-loading-screen { transition:none; }
+}
+@media(forced-colors:active) {
+  .altos-loading-screen { background:Canvas; color:CanvasText; }
+  .altos-loading-caption,.altos-loading-status { color:CanvasText; }
+  .altos-loading-wordmark { text-shadow:none; }
+  .altos-loading-track { background:Canvas; border:1px solid CanvasText; }
+  .altos-loading-track span { background:Highlight; box-shadow:none; }
+}
