@@ -26,6 +26,125 @@
   const bar=document.getElementById("altos-language-bar");
   const label=document.getElementById("altos-language-label");
   const notice=document.getElementById("altos-language-notice");
+  // Native select popups are painted outside the DOM and cannot use the liquid cursor.
+  // Enhance only the language picker; retain the native control as a fallback.
+  function enhanceLanguagePicker(){
+    const originalLabel=picker.closest("label");
+    if(!originalLabel||!label)return;
+    const wrapper=document.createElement("div");
+    wrapper.className="altos-language-dropdown";
+    const trigger=document.createElement("button");
+    trigger.type="button";
+    trigger.id="altos-language-trigger";
+    trigger.className="altos-language-trigger";
+    trigger.setAttribute("aria-haspopup","listbox");
+    trigger.setAttribute("aria-expanded","false");
+    trigger.setAttribute("aria-controls","altos-language-options");
+    const selected=document.createElement("span");
+    selected.id="altos-language-selected";
+    selected.lang=locale;selected.dir="auto";selected.textContent=dict.name;
+    trigger.setAttribute("aria-labelledby",label.id+" "+selected.id);
+    const chevron=document.createElement("span");
+    chevron.className="altos-language-chevron";
+    chevron.setAttribute("aria-hidden","true");
+    trigger.append(selected,chevron);
+    const list=document.createElement("div");
+    list.id="altos-language-options";
+    list.className="altos-language-options";
+    list.setAttribute("role","listbox");
+    list.setAttribute("aria-labelledby",label.id);
+    list.hidden=true;
+    const options=Object.entries(locales).map(([code,entry])=>{
+      const button=document.createElement("button");
+      button.type="button";button.className="altos-language-option";
+      button.setAttribute("role","option");
+      button.setAttribute("aria-selected",String(code===locale));
+      button.tabIndex=-1;button.lang=code;button.dir="auto";
+      const name=document.createElement("span");name.textContent=entry.name;
+      const check=document.createElement("span");check.className="altos-language-check";
+      check.setAttribute("aria-hidden","true");check.textContent=code===locale?"✓":"";
+      button.append(name,check);
+      button.addEventListener("click",()=>choose(code));
+      list.append(button);
+      return button;
+    });
+    let index=Math.max(0,Object.keys(locales).indexOf(locale));
+    let search="",lastType=0;
+    function position(){
+      if(list.hidden)return;
+      const rect=trigger.getBoundingClientRect();
+      const below=window.innerHeight-rect.bottom-12,above=rect.top-12;
+      const upward=below<220&&above>below;
+      wrapper.classList.toggle("opens-up",upward);
+      list.style.maxHeight=Math.max(44,Math.min(360,upward?above:below))+"px";
+    }
+    function focusOption(i){
+      index=(i+options.length)%options.length;
+      options[index].focus({preventScroll:true});
+      options[index].scrollIntoView({block:"nearest",inline:"nearest"});
+    }
+    function open(focus=false){
+      index=Math.max(0,Object.keys(locales).indexOf(picker.value));
+      search="";list.hidden=false;
+      trigger.setAttribute("aria-expanded","true");
+      position();
+      if(focus)focusOption(index);
+      else list.scrollTop=Math.max(0,options[index].offsetTop-list.clientHeight/2+options[index].offsetHeight/2);
+    }
+    function close(restore=false){
+      list.hidden=true;trigger.setAttribute("aria-expanded","false");
+      search="";
+      if(restore)trigger.focus({preventScroll:true});
+    }
+    function choose(code){
+      close(true);
+      if(code===picker.value)return;
+      picker.value=code;
+      picker.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    trigger.addEventListener("click",event=>{
+      if(list.hidden)open(event.detail===0);
+      else close(true);
+    });
+    wrapper.addEventListener("keydown",event=>{
+      const key=event.key;
+      if(list.hidden){
+        if(key==="ArrowDown"||key==="ArrowUp"){
+          event.preventDefault();open(true);
+        }
+        return;
+      }
+      if(key==="Escape"){event.preventDefault();close(true);return;}
+      if(key==="Tab"){close(true);return;}
+      if(key==="ArrowDown"||key==="ArrowUp"||key==="Home"||key==="End"){
+        event.preventDefault();
+        focusOption(key==="Home"?0:key==="End"?options.length-1:index+(key==="ArrowDown"?1:-1));
+      }else if(key==="Enter"||key===" "){
+        event.preventDefault();choose(Object.keys(locales)[index]);
+      }else if(key.length===1&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+        const now=performance.now();
+        search=(now-lastType>700?"":search)+key.toLocaleLowerCase();
+        lastType=now;
+        const matchIndex=Object.values(locales).findIndex(entry=>entry.name.toLocaleLowerCase().startsWith(search));
+        if(matchIndex!==-1){event.preventDefault();focusOption(matchIndex);}
+      }
+    });
+    wrapper.addEventListener("focusout",event=>{
+      if(!wrapper.contains(event.relatedTarget))close();
+    });
+    document.addEventListener("pointerdown",event=>{
+      if(!wrapper.contains(event.target))close();
+    },true);
+    window.addEventListener("resize",position,{passive:true});
+    window.addEventListener("scroll",position,{passive:true});
+    // Keep the native select as the value/change source but not as a visible hit target.
+    wrapper.append(trigger,list);
+    originalLabel.insertAdjacentElement("afterend",wrapper);
+    wrapper.append(picker);
+    picker.hidden=true;picker.tabIndex=-1;
+    originalLabel.htmlFor=trigger.id;
+    wrapper.classList.add("is-enhanced");
+  }
   if(picker&&bar){
     Object.entries(locales).forEach(([code,entry])=>{
       const opt=document.createElement("option");
@@ -41,6 +160,7 @@
       const next=new URL(location.href);next.searchParams.set("lang",picker.value);
       location.assign(next.href);
     });
+    enhanceLanguagePicker();
     bar.hidden=false;
   }
   const scriptBase=document.currentScript?new URL("../",document.currentScript.src):null;
