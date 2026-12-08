@@ -3,19 +3,25 @@
   position: fixed; inset: 0 auto auto 0; width: 0; height: 0;
   z-index: 2147483647; pointer-events: none !important;
   visibility: hidden; user-select: none; contain: layout style;
+  --cursor-glow-near:rgba(145,202,255,.74); --cursor-glow-far:rgba(87,150,204,.38);
 }
 .altos-inertial-cursor[hidden] { display: none !important; }
 .altos-inertial-cursor.is-visible { visibility: visible; }
 .altos-inertial-cursor svg {
   position: absolute; left: -28px; top: -12px; width: 36px; height: 24px;
   overflow: visible; transform-origin: 28px 12px;
-  pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+  pointer-events: none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 3px var(--cursor-glow-near)) drop-shadow(0 0 6px var(--cursor-glow-far));
+  transition:filter 180ms ease-out;
 }
 .altos-inertial-cursor path {
   fill: #f4f8ff; stroke: #162335; stroke-width: 1.35;
   stroke-linejoin: round; vector-effect: non-scaling-stroke;
   transition: fill 140ms ease-out;
 }
+.altos-inertial-cursor.is-link { --cursor-glow-near:rgba(145,202,255,.95); --cursor-glow-far:rgba(78,153,238,.55); }
+.altos-inertial-cursor.is-text { --cursor-glow-near:rgba(199,226,255,.78); --cursor-glow-far:rgba(87,150,204,.36); }
+.altos-inertial-cursor.is-pressed { --cursor-glow-near:rgba(195,228,255,.98); --cursor-glow-far:rgba(114,188,255,.64); }
 .altos-inertial-cursor.is-link path { fill: #91caff; }
 .altos-inertial-cursor.is-pressed path { fill: #c2dcf6; }
 @media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) {
