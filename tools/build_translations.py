@@ -154,7 +154,9 @@ def main():
                 dst = dst.strip()
                 # Never silently publish empty output or lose/alter numeric values.
                 numbers = lambda t: Counter(re.findall(r"\d+(?:[.,]\d+)*", t))
-                if dst and numbers(src) == numbers(dst) and ("{n}" not in src or "{n}" in dst):
+                if (dst and numbers(src) == numbers(dst)
+                        and Counter(c for c in src if c in "◯△✕◎") == Counter(c for c in dst if c in "◯△✕◎")
+                        and ("{n}" not in src or "{n}" in dst)):
                     translations[src] = dst
             save(code, translations)
         missing = [s for s in strings if s not in translations]
