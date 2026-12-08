@@ -35,6 +35,9 @@
   // A traveling wave follows distance, rather than three concurrent time-based rotations.
   const MIDDLE_DELAY = 12, TAIL_DELAY = 27, TURN_BLEND = 7;
   let flowDistance = 0, pendingTravel = 0;
+  let desiredHeading=heading, anchorX=0, anchorY=0;
+  const DIRECTION_DEAD_ZONE=2.5;
+  let directionIntent=0;
   let directionTrail = [{ at: -100, from: heading, to: heading }];
   const smooth = t => { t = clamp(t, 0, 1); return t*t*(3-2*t); };
   function directionAt(distance) {
@@ -50,14 +53,15 @@
     const delta = shortestArc(heading, next);
     if (Math.abs(delta) < .001) return;
     const previous = directionAt(flowDistance);
-    if (Math.abs(delta) > .25) pendingTravel = 0;
+    // Keep queued travel during continuous turns; resetting it every frame starves the tail.
     heading += delta;
     if (directionTrail[directionTrail.length-1].at === flowDistance) directionTrail.pop();
     directionTrail.push({at:flowDistance,from:previous,to:heading});
   }
   function resetWave() {
     heading = Math.atan2(Math.sin(heading), Math.cos(heading));
-    angle = middleAngle = tailAngle = heading;
+    angle = middleAngle = tailAngle = desiredHeading = heading;
+    directionIntent=0;
     flowDistance = pendingTravel = 0;
     directionTrail = [{at:-100,from:heading,to:heading}];
   }
@@ -287,14 +291,29 @@
       if(!node||node.nodeType!==3||!node.parentElement||!target.contains(node)&&!node.parentElement.contains(target))return false;
       const r=document.createRange();
       r.setStart(node,Math.max(0,offset-1));r.setEnd(node,Math.min(node.length,offset+1));
-      return Array.from(r.getClientRects()).some(b=>px>=b.left&&px<=b.right&&py>=b.top&&py<=b.bottom);
+      const margin=mode==="text"?2.5:0;
+      return Array.from(r.getClientRects()).some(b=>px>=b.left-margin&&px<=b.right+margin&&py>=b.top-margin&&py<=b.bottom+margin);
     }catch{return false;}
   }
+  // Hysteresis prevents rapid arrow/text/hand switching at glyph and button edges.
+  let modeTarget=null, modeDirty=false, candidateMode="arrow", candidateSince=0;
   function setMode(target,px,py) {
-    const next=target.closest(actionSelector)?"hand":isTextAt(target,px,py)?"text":"arrow";
-    mode=next;overAction=next==="hand";
+    modeTarget=target;modeDirty=true;
+  }
+  function updateMode(now) {
+    if(modeDirty){
+      modeDirty=false;
+      const target=modeTarget;
+      const next=target&&target.closest(actionSelector)?"hand":target&&isTextAt(target,x,y)?"text":"arrow";
+      if(next!==candidateMode){candidateMode=next;candidateSince=now;}
+    }
+    if(candidateMode===mode)return false;
+    const hold=candidateMode==="hand"?34:65;
+    if(now-candidateSince<hold)return true;
+    mode=candidateMode;overAction=mode==="hand";
     cursor.classList.toggle("is-link",overAction);
-    cursor.classList.toggle("is-text",next==="text");
+    cursor.classList.toggle("is-text",mode==="text");
+    return false;
   }
   let active = false, pressed = false, overAction = false, dragging = false, raf = 0;
 
@@ -304,6 +323,7 @@
     const dt = clamp(lastFrame && now - lastFrame < 100 ? now - lastFrame : 12, .25, 50);
     lastFrame = now;
     const idle = Math.max(0, now - lastMove);
+    const modePending=updateMode(now);
     // Momentum gradually dissipates instead of stopping in a single frame.
     const decay = Math.exp(-Math.max(0, idle - 35) / 65);
     const blend = 1 - Math.exp(-dt / 36);
@@ -312,6 +332,11 @@
     const speed = Math.hypot(vx, vy); // CSS pixels per millisecond
     // The tip takes the new heading immediately. The bend then travels backward
     // with actual mouse travel, keeping the middle and tail in their old orientation.
+    // Commit at most one bounded directional change per animation frame.
+    // Keep the last intended heading after stopping; never restore the initial angle.
+    const headingError=desiredHeading-heading;
+    const maxStep=dt*.016;
+    if(Math.abs(headingError)>.001) recordTurn(heading+clamp(headingError,-maxStep,maxStep));
     const latest = directionTrail[directionTrail.length-1];
     const remaining = Math.max(0, latest.at + TAIL_DELAY + TURN_BLEND - flowDistance);
     // Bound propagation per frame so even a single fast pointer event shows the wave.
@@ -323,8 +348,9 @@
     middleAngle = directionAt(flowDistance-MIDDLE_DELAY);
     tailAngle = directionAt(flowDistance-TAIL_DELAY);
     while (directionTrail.length > 1 && directionTrail[1].at + TURN_BLEND < flowDistance-TAIL_DELAY) directionTrail.shift();
-    const midLag = shortestArc(angle,middleAngle);
-    const tailLag = shortestArc(angle,tailAngle);
+    // Unwrapped history avoids a +pi/-pi sign flip near a 180-degree turn.
+    const midLag = clamp(middleAngle-angle,-Math.PI,Math.PI);
+    const tailLag = clamp(tailAngle-angle,-Math.PI,Math.PI);
     const curvature = Math.max(Math.abs(midLag), Math.abs(tailLag));
     const wanted = 1 + Math.min(1.25, speed * .48 + Math.min(.28, curvature * .22));
     spring(length, wanted, dt, 150, 16, .86, 2.25);
@@ -339,7 +365,7 @@
     // Never delay translation or move the tip: all deformation is behind the true hotspot.
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
     renderShape(midLag,tailLag,along,across);
-    if (idle < 420 || speed > .015 || Math.abs(length.value - 1) > .001 ||
+    if (modePending || modeDirty || Math.abs(desiredHeading-heading)>.002 || idle < 420 || speed > .015 || Math.abs(length.value - 1) > .001 ||
         Math.abs(length.velocity) > .008 || Math.abs(squash.value - (pressed ? .87 : 1)) > .001 ||
         Math.abs(squash.velocity) > .008 || pendingTravel > .001 ||
         Math.abs(midLag) > .002 || Math.abs(tailLag) > .002 ||
@@ -369,7 +395,8 @@
     if (raf) cancelAnimationFrame(raf);
     raf = 0; lastFrame = 0; vx = vy = targetVX = targetVY = 0;
     resetWave();
-    mode="arrow";overAction=false;handMix.value=textMix.value=handMix.velocity=textMix.velocity=0;
+    mode=candidateMode="arrow";candidateSince=0;modeTarget=null;modeDirty=false;
+    overAction=false;handMix.value=textMix.value=handMix.velocity=textMix.velocity=0;
     resetTextEnds();
     length.value = squash.value = 1;
     length.velocity = squash.velocity = 0;
@@ -382,7 +409,7 @@
     if (!(target instanceof Element) || target.closest(nativeSelector)) { hide(); return; }
     const now = performance.now();
     if (!active) {
-      x = event.clientX; y = event.clientY; lastMove = now;
+      x = anchorX = event.clientX; y = anchorY = event.clientY; lastMove = now;
       cursor.hidden = false;
       // If the stylesheet is missing, do not suppress the native cursor.
       if (getComputedStyle(cursor).position !== "fixed" || getComputedStyle(cursor).display === "none") { hide(); return; }
@@ -392,12 +419,23 @@
     } else {
       const dt = clamp(now - lastMove, 4, 100);
       const dx = event.clientX - x, dy = event.clientY - y;
-      targetVX = clamp(dx / dt, -8, 8);
-      targetVY = clamp(dy / dt, -8, 8);
-      const distance = Math.hypot(dx,dy);
-      if (distance >= .5) {
-        recordTurn(Math.atan2(dy,dx));
-        pendingTravel = Math.min(48,pendingTravel+distance);
+      const weight=1-Math.exp(-dt/22);
+      targetVX += (clamp(dx / dt,-8,8)-targetVX)*weight;
+      targetVY += (clamp(dy / dt,-8,8)-targetVY)*weight;
+      // Small involuntary movements still move the hotspot, but not the orientation.
+      const ax=event.clientX-anchorX,ay=event.clientY-anchorY;
+      if(Math.hypot(ax,ay)>=DIRECTION_DEAD_ZONE){
+        const next=Math.atan2(ay,ax);
+        let delta=shortestArc(desiredHeading,next);
+        if(Math.abs(Math.abs(delta)-Math.PI)<.04)delta=(directionIntent<0?-1:1)*Math.PI;
+        if(Math.abs(delta)>.018){
+          directionIntent=delta;
+          // Rebase around the rendered heading instead of accumulating multiple full turns.
+          desiredHeading=heading+shortestArc(heading,desiredHeading)+delta;
+          desiredHeading=heading+clamp(desiredHeading-heading,-Math.PI,Math.PI);
+        }
+        anchorX=event.clientX;anchorY=event.clientY;
+        pendingTravel=Math.min(48,pendingTravel+Math.hypot(ax,ay));
       }
       x = event.clientX; y = event.clientY; lastMove = now;
     }
