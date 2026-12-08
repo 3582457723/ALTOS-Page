@@ -20,7 +20,7 @@
 @media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) {
   body.altos-cursor-active, body.altos-cursor-active * { cursor: none !important; }
 }
-@media (prefers-reduced-motion: reduce), (any-pointer: coarse) and (not (any-pointer: fine)) {
+@media (prefers-reduced-motion: reduce) {
   .altos-inertial-cursor { display: none !important; }
 }
 @media (forced-colors: active) {
