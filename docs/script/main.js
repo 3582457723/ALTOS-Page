@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("welcome-box");
+    if (!container) return;
 
     // 表示する多言語リスト
     const greetings = [
@@ -64,16 +65,32 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePositions();
 
     // 2.5秒（2500ミリ秒）ごとに次の言語へ切り替え
-    setInterval(() => {
-        currentIndex = (currentIndex + 1) % elements.length;
-        updatePositions();
-    }, 2500);
+    const toggle = document.getElementById("welcome-toggle");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = null;
+    let paused = motion.matches;
+    function syncAnimation() {
+        if (timer !== null) { clearInterval(timer); timer = null; }
+        if (!paused) timer = setInterval(() => {
+            currentIndex = (currentIndex + 1) % elements.length;
+            updatePositions();
+        }, 2500);
+        if (toggle) {
+            toggle.hidden = false;
+            toggle.textContent = paused ? "アニメーションを再生" : "アニメーションを停止";
+        }
+    }
+    if (toggle) toggle.addEventListener("click", () => { paused = !paused; syncAnimation(); });
+    if (motion.addEventListener) motion.addEventListener("change", e => { paused = e.matches; syncAnimation(); });
+    syncAnimation();
 });
 
 (async function () {
     const hero = document.getElementById("altos-hero");
     const text = document.getElementById("altos-text");
     const status = document.getElementById("altos-status");
+
+    if (!hero || !text || !status) return;
 
     /* アニメーション設定 */
     const config = {
@@ -322,6 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* メインアニメーション */
     await sleep(config.startDelay);
+    text.textContent = "";
 
     for (let i = 0; i < sentences.length; i++) {
         await typeSentence(sentences[i]);
