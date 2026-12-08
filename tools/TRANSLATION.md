@@ -1,16 +1,12 @@
-# ALTOS content localization
+# ALTOS 静的翻訳ファイル / Static translations
 
-The previous UI dictionary is not a full website translation. The content engine now applies same-origin JSON dictionaries to actual body text, headings, FAQ, table cells, accessibility labels and newly generated comparison rows. Japanese remains the source of truth, and missing strings are explicitly counted instead of claiming full translation.
+公開サイトの翻訳データは `docs/i18n/<locale>.json` に直接収録します。66ロケール分のJSONが存在します。GitHub Pagesは通常どおり静的ファイルを公開するだけで、翻訳モデル・外部翻訳API・翻訳生成用GitHub Actionsは必要ありません。
 
-## Generate translations
+- JSONのキーは原文（日本語または英語）と一致させ、値には対象言語の翻訳を記載してください。
+- `ja.json` は日本語原文の参照用辞書です。実際の日本語表示はHTMLの原文を利用します。
+- `en.json` は主要製品ページ、FAQ全59問の質問・回答、機能比較87項目の名称を含みます。
+- その他64ロケールの本文ファイルは、主要な製品紹介などの初期翻訳を収録した部分辞書です。全ページの全文翻訳は未完了です。
+- 未翻訳のキーは元の文章を表示します。本文の未翻訳箇所数が画面に表示されます。
+- 価格・機能判定・サポート期間・契約条件を翻訳時に変更しないでください。
 
-1. Merge the implementation PR. The first merge of the workflow file to main automatically starts the full translation build. This launches 65 CPU-intensive locale jobs (at most 6 in parallel).
-2. For updates, open GitHub Actions → **Build website translations** → **Run workflow** and choose a locale such as en, or all.
-3. Successful jobs are bundled into **altos-translation-dictionaries**. The workflow attempts to push a separate translation review branch and create a pull request. If repository permissions prevent this, download the artifact and commit the JSON files under `docs/i18n/` manually. Failed jobs can be rerun. Each locale is independently loadable; visitors do not download a model.
-4. Review the translations and merge the generated dictionary changes to publish them through the existing Pages setup.
-
-Alternatively, install the Python dependencies listed in the workflow and run `python tools/build_translations.py --locale en` from the repository root. The `--extract-only` flag lists the source strings without loading the models.
-
-The generator uses facebook/m2m100_418M (MIT) for supported languages and google/madlad400-3b-mt (Apache-2.0) for additional languages/regional variants. The model weights are downloaded for local inference on the build machine; page visitors' text, form inputs, cookies and personal information are not sent to an external translator. Existing curated entries are preserved. Numeric-value checks reject translations that change digit sequences; review all remaining text, product names, support dates and legal terminology before publication.
-
-The initial en.json contains curated translations of major product pages, all 59 FAQ question/answer pairs, and all 87 comparison row labels, not the complete site. Chinese (simplified/traditional), Korean, French, German and Spanish contain initial translations of 13 key product sentences. Other language content files are not generated yet. Missing translations remain Japanese, with the language notice visible.
+翻訳の追加・修正は対象JSONを直接編集してコミットし、Pull Requestで確認します。従来の自動翻訳生成ワークフローは削除しました。以前の補助スクリプトは任意の開発用として残していますが、サイトの表示や公開には利用しません。
