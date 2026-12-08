@@ -63,6 +63,37 @@ document.addEventListener("DOMContentLoaded", () => {
     container.replaceChildren(...elements);
     updatePositions();
 
+    // Multilingual carousel: automatic time-based animation, independent of scrolling.
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = null;
+    let visible = true;
+    function syncGreetings() {
+        if (timer !== null) { clearInterval(timer); timer = null; }
+        if (motion.matches) {
+            currentIndex = 1;
+            updatePositions();
+        } else if (visible && !document.hidden) {
+            timer = setInterval(() => {
+                currentIndex = (currentIndex + 1) % elements.length;
+                updatePositions();
+            }, 2500);
+        }
+    }
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            syncGreetings();
+        });
+        observer.observe(container);
+    }
+    document.addEventListener("visibilitychange", syncGreetings);
+    if (motion.addEventListener) motion.addEventListener("change", syncGreetings);
+    else if (motion.addListener) motion.addListener(syncGreetings);
+    syncGreetings();
+});
+
+// Independent brand animation: scroll controls only the ALTOS logo and brand message.
+document.addEventListener("DOMContentLoaded", () => {
     const intro = document.getElementById("scroll-intro");
     const stage = intro?.querySelector(".intro-stage");
     if (!intro || !stage) return;
@@ -77,23 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
         const distance = Math.max(1, rect.height - stage.offsetHeight);
         const progress = clamp((stickyTop - rect.top) / distance);
-        const greetingProgress = clamp(progress / .56);
-        const index = (1 + Math.round(greetingProgress * (elements.length - 1))) % elements.length;
-        if (index !== currentIndex) {
-            currentIndex = index;
-            updatePositions();
-        }
-        const fade = ease((progress - .52) / .24);
-        const brand = ease((progress - .60) / .30);
+        const reveal = ease((progress - .15) / .65);
         const values = {
             "--intro-progress": progress,
-            "--greeting-opacity": 1 - fade,
-            "--greeting-scale": 1 - .14 * fade,
-            "--greeting-y": (-38 * fade) + "px",
-            "--brand-opacity": brand,
-            "--brand-scale": .88 + .12 * brand,
-            "--brand-y": (26 * (1 - brand)) + "px",
-            "--glow-scale": 1 + .25 * progress
+            "--brand-scale": .86 + .19 * ease(progress),
+            "--brand-y": (-20 * reveal) + "px",
+            "--message-opacity": reveal,
+            "--message-y": (25 * (1 - reveal)) + "px",
+            "--glow-scale": 1 + .35 * progress
         };
         Object.entries(values).forEach(([key, value]) => intro.style.setProperty(key, value));
     }
@@ -105,11 +127,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (motion.matches) {
             if (frame) cancelAnimationFrame(frame);
             frame = 0;
-            currentIndex = 1;
-            updatePositions();
-        } else {
-            requestRender();
-        }
+            ["--intro-progress","--brand-scale","--brand-y","--message-opacity","--message-y","--glow-scale"].forEach(key=>intro.style.removeProperty(key));
+        } else requestRender();
     }
     window.addEventListener("scroll", requestRender, { passive: true });
     window.addEventListener("resize", requestRender, { passive: true });
