@@ -1,4 +1,4 @@
-/* Velocity-based elastic cursor. No pointer interception, canvas or external dependencies. */
+/* Liquid-like viscoelastic cursor. Original arrow silhouette and exact pointer hotspot. */
 (() => {
   "use strict";
   if (!window.PointerEvent || !window.requestAnimationFrame || !window.matchMedia) return;
@@ -29,7 +29,38 @@
   const shortestArc = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
   const REST_ANGLE = -3 * Math.PI / 4;
   let x = 0, y = 0, vx = 0, vy = 0, targetVX = 0, targetVY = 0;
-  let angle = REST_ANGLE, stretch = 1, lastMove = 0, lastFrame = 0;
+  const REST_PATH = "M 0 0 L -20 -7.5 L -16.5 0 L -20 7.5 Z";
+  let angle = REST_ANGLE, tailAngle = REST_ANGLE, lastMove = 0, lastFrame = 0;
+  const length = { value: 1, velocity: 0 };
+  const bend = { value: 0, velocity: 0 };
+  const squash = { value: 1, velocity: 0 };
+
+  // A damped spring, integrated in small substeps for stable motion at different refresh rates.
+  function spring(state, target, dt, stiffness, damping, lo, hi) {
+    const steps = Math.max(1, Math.ceil(dt / 6));
+    const step = dt / steps / 1000;
+    for (let i = 0; i < steps; i++) {
+      state.velocity += (stiffness * (target - state.value) - damping * state.velocity) * step;
+      state.value += state.velocity * step;
+      if (state.value < lo || state.value > hi) {
+        state.value = clamp(state.value, lo, hi);
+        state.velocity = 0;
+      }
+    }
+    if (Math.abs(state.value - target) < .001 && Math.abs(state.velocity) < .008) {
+      state.value = target;
+      state.velocity = 0;
+    }
+  }
+  function deformPath(b) {
+    if (Math.abs(b) < .015) return REST_PATH;
+    const n = v => Number(v.toFixed(3));
+    // Both edges flow into the same bent tail. The original corners, notch and tip remain.
+    return "M 0 0 C -5.6 " + n(-2.1 + .08*b) +
+      " -13.6 " + n(-5.1 + .48*b) + " -20 " + n(-7.5+b) +
+      " L -16.5 " + n(.72*b) + " L -20 " + n(7.5+b) +
+      " C -13.6 " + n(5.1+.48*b) + " -5.6 " + n(2.1+.08*b) + " 0 0 Z";
+  }
   let active = false, pressed = false, overAction = false, dragging = false, raf = 0;
 
   function draw(now) {
@@ -47,16 +78,38 @@
     const desiredAngle = speed > .075 ? Math.atan2(vy, vx) : (idle > 220 ? REST_ANGLE : angle);
     const turn = shortestArc(angle, desiredAngle);
     angle += turn * (1 - Math.exp(-dt / 42));
+    // The head turns first; the tail retains its previous direction a little longer.
+    tailAngle += shortestArc(tailAngle, angle) * (1 - Math.exp(-dt / 115));
     const wanted = 1 + Math.min(1.25, speed * .48);
-    stretch += (wanted - stretch) * (1 - Math.exp(-dt / 48));
-    const pressScale = pressed ? .87 : 1;
+    const tailLag = shortestArc(angle, tailAngle);
+    const wantedBend = clamp(-Math.sin(tailLag) * 11 * Math.min(1, speed / .65), -9, 9);
+    // Slightly underdamped length and curvature produce a soft liquid-like recoil.
+    spring(length, wanted, dt, 150, 16, .86, 2.25);
+    spring(bend, wantedBend, dt, 185, 19, -10, 10);
+    spring(squash, pressed ? .87 : 1, dt, 240, 24, .80, 1.04);
     const hoverScale = overAction ? 1.08 : 1;
-    const along = stretch * pressScale * hoverScale;
-    const across = Math.max(.62, 1 / Math.sqrt(stretch)) * pressScale * hoverScale;
-    // Translation is never eased: the arrow's point stays on the true pointer.
+    const along = length.value * squash.value * hoverScale;
+    const across = Math.max(.62, 1 / Math.sqrt(length.value)) * squash.value * hoverScale;
+    // Never delay translation or move the tip: all deformation is behind the true hotspot.
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    shape.setAttribute("d", deformPath(bend.value));
     svg.style.transform = "rotate(" + angle + "rad) scale(" + along + "," + across + ")";
-    if (idle < 260 || speed > .015 || Math.abs(stretch - 1) > .005 || Math.abs(turn) > .008) schedule();
+    if (idle < 260 || speed > .015 || Math.abs(length.value - 1) > .001 ||
+        Math.abs(length.velocity) > .008 || Math.abs(bend.value) > .015 ||
+        Math.abs(bend.velocity) > .008 || Math.abs(squash.value - (pressed ? .87 : 1)) > .001 ||
+        Math.abs(squash.velocity) > .008 || Math.abs(turn) > .008 ||
+        Math.abs(shortestArc(tailAngle, angle)) > .008) {
+      schedule();
+    } else {
+      // Snap only subpixel residuals so the resting silhouette is exactly the original.
+      length.value = 1; length.velocity = 0;
+      bend.value = 0; bend.velocity = 0;
+      squash.value = pressed ? .87 : 1; squash.velocity = 0;
+      angle = tailAngle = REST_ANGLE;
+      shape.setAttribute("d", REST_PATH);
+      const scale = squash.value * hoverScale;
+      svg.style.transform = "rotate(" + REST_ANGLE + "rad) scale(" + scale + "," + scale + ")";
+    }
   }
   function schedule() { if (active && !raf) raf = requestAnimationFrame(draw); }
   function hide() {
@@ -66,7 +119,11 @@
     cursor.hidden = true;
     if (raf) cancelAnimationFrame(raf);
     raf = 0; lastFrame = 0; vx = vy = targetVX = targetVY = 0;
-    angle = REST_ANGLE; stretch = 1;
+    angle = tailAngle = REST_ANGLE;
+    length.value = squash.value = 1; bend.value = 0;
+    length.velocity = bend.velocity = squash.velocity = 0;
+    shape.setAttribute("d", REST_PATH);
+    svg.style.transform = "rotate(" + REST_ANGLE + "rad)";
   }
   function onMove(event) {
     if (!enabled.matches || event.pointerType !== "mouse" || dragging || document.hidden || document.fullscreenElement || document.pointerLockElement) { hide(); return; }
