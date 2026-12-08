@@ -115,7 +115,7 @@
         return;
       }
       if(key==="Escape"){event.preventDefault();close(true);return;}
-      if(key==="Tab"){close();return;}
+      if(key==="Tab"){close(true);return;}
       if(key==="ArrowDown"||key==="ArrowUp"||key==="Home"||key==="End"){
         event.preventDefault();
         focusOption(key==="Home"?0:key==="End"?options.length-1:index+(key==="ArrowDown"?1:-1));
