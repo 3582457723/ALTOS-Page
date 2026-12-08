@@ -5,7 +5,9 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="description" content="ブートローダーから独自開発するOS、ALTOSの公式サイト。エディション、開発構想、システム要件をご案内します。">
       <title>ALTOS 公式サイト</title>
-      <link rel="stylesheet" href="css/style.css">
+      <link rel="stylesheet" href="css/loading.css">
+<script src="script/loading.js"></script>
+<link rel="stylesheet" href="css/style.css">
       <link rel="stylesheet" href="css/style2.css">
       <link rel="stylesheet" href="css/editions.css">
       <link rel="stylesheet" href="css/responsive.css">
@@ -16,7 +18,11 @@
 <link rel="stylesheet" href="css/cursor.css">
 <script src="script/cursor.js" defer></script>
 </head>
-    <body class="altos-page corp-home" id="page-top"><a class="corp-skip" href="#main-content">本文へ移動</a>
+    <body class="altos-page corp-home" id="page-top">
+<div class="altos-loading-screen" id="altos-loading-screen" role="status" aria-live="polite" aria-label="ALTOSのページを読み込み中" hidden>
+  <div class="altos-loading-inner"><div class="altos-loading-wordmark" aria-hidden="true">ALTOS</div><p class="altos-loading-caption" aria-hidden="true">OPERATING SYSTEM</p><div class="altos-loading-track" aria-hidden="true"><span></span></div><p class="altos-loading-status">読み込み中…</p></div>
+</div>
+<a class="corp-skip" href="#main-content">本文へ移動</a>
       
       <header class="header-container">
   <div class="logo-wrapper"><a href="./" class="logo">ALTOS</a></div>
