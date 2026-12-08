@@ -72,6 +72,10 @@
     const key=raw.trim();
     if(own(translations,key)&&typeof translations[key]==="string"&&translations[key])return translations[key];
     if(own(words,key)&&dict[words[key]])return dict[words[key]];
+    const count=key.match(/^(\d+)件の質問$/);
+    if(count&&own(translations,"{n}件の質問"))return translations["{n}件の質問"].replace("{n}",count[1]);
+    const caption=key.match(/^(.*?)(と他OSの機能比較|と他OSの比較)$/);
+    if(caption&&own(translations,caption[2]))return caption[1]+translations[caption[2]];
     return null;
   }
   window.ALTOS_TRANSLATE=raw=>locale==="ja"?raw:lookup(String(raw))||raw;
