@@ -22,9 +22,10 @@
   cursor.appendChild(svg);
   body.appendChild(cursor);
 
-  // Native controls, editing, embedded content and dragging keep their normal cursors.
-  const nativeSelector = "input, textarea, select, option, iframe, embed, object, video, audio, [contenteditable]:not([contenteditable='false']), [draggable='true'], [data-native-cursor], [role='slider'], [role='textbox']";
-  const actionSelector = "a[href], button:not(:disabled), summary, [role='button'], [role='link'], label[for]";
+  // Keep native special-purpose cursors, but animate text editing and clickable controls.
+  const nativeSelector = "select, option, iframe, embed, object, video, audio, [draggable='true'], [data-native-cursor], [role='slider'], input[type='range'], input[type='color'], input[type='file'], input[type='date'], input[type='time'], input[type='month'], input[type='week'], input[type='datetime-local'], input[type='number']";
+  const textSelector = "textarea, input:not([type]), input[type='text'], input[type='search'], input[type='email'], input[type='password'], input[type='url'], input[type='tel'], [contenteditable]:not([contenteditable='false']), [role='textbox']";
+  const actionSelector = "a[href], button:not(:disabled), summary, [role='button'], [role='link'], label[for], input[type='checkbox'], input[type='radio'], input[type='button'], input[type='submit'], input[type='reset']";
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   const shortestArc = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
   const REST_ANGLE = -3 * Math.PI / 4;
@@ -130,6 +131,151 @@
     for (let i=knots.length-1;i>0;i--) d += cubic(knots[i],knots[i-1],1);
     return d + " Z";
   }
+  // Closed outlines share a perimeter correspondence, enabling real shape morphing
+  // rather than a crossfade between cursor icons. All coordinates are hotspot-relative.
+  const HAND = [[0,0],[-2,-.7],[-3,1],[-3,9],[-5.2,6.8],[-7.3,7.3],[-8,9.5],[-4.8,15],[-3.5,20],[5.5,20],[8.4,15],[8.4,6.5],[6.5,5.4],[4.7,6.3],[4.2,4.4],[2.5,3.5],[1.8,4.5],[1.8,1]];
+  const TEXT = [[0,-11],[-6,-11],[-6,-8],[-1.6,-8],[-1.6,8],[-6,8],[-6,11],[6,11],[6,8],[1.6,8],[1.6,-8],[6,-8],[6,-11]];
+  const SAMPLE_COUNT = 80;
+  const handMix = { value: 0, velocity: 0 }, textMix = { value: 0, velocity: 0 };
+  // Independent viscoelastic ends: the insertion hotspot at the center is fixed.
+  const textEnds = {
+    topX:{value:0,velocity:0}, topY:{value:0,velocity:0},
+    bottomX:{value:0,velocity:0}, bottomY:{value:0,velocity:0}
+  };
+  function updateTextEnds(speed, midLag, tailLag, dt) {
+    const turn = clamp(Math.max(Math.abs(midLag),Math.abs(tailLag))/(Math.PI/2),0,1);
+    const magnitude = 7.8 * (1-Math.exp(-speed/.72));
+    // The target displacement always points against travel. During a turn the
+    // upper end bends more, while the lower end remains comparatively restrained.
+    const dx = -Math.cos(heading)*magnitude, dy = -Math.sin(heading)*magnitude;
+    const upperGain=1+1.05*turn, lowerGain=1-.55*turn;
+    const targets = {
+      topX:clamp(dx*upperGain,-15,15),
+      topY:clamp(dy*upperGain*.40,-4.3,4.3),
+      bottomX:clamp(dx*lowerGain,-8,8),
+      bottomY:clamp(dy*lowerGain*.40,-3.2,3.2)
+    };
+    for(const [key,state] of Object.entries(textEnds)){
+      // Slower upper recovery and quicker lower recovery enhance the liquid turn.
+      const top=key.startsWith("top");
+      spring(state,targets[key],dt,top?120:205,top?14:25,
+        key.endsWith("X")?-16:-4.5,key.endsWith("X")?16:4.5);
+    }
+  }
+  function textEndsMoving() {
+    return Object.values(textEnds).some(s=>Math.abs(s.value)>.003||Math.abs(s.velocity)>.012);
+  }
+  function resetTextEnds() {
+    Object.values(textEnds).forEach(s=>{s.value=0;s.velocity=0;});
+  }
+  function textPoint(p,along,across) {
+    // Keep the I-beam upright at rest. The deformation grows quadratically
+    // away from the insertion point, and each horizontal cap follows its end.
+    const w=Math.pow(clamp(Math.abs(p[1])/8,0,1),2);
+    const bx=p[1]<0?textEnds.topX.value:textEnds.bottomX.value;
+    const by=p[1]<0?textEnds.topY.value:textEnds.bottomY.value;
+    const c=Math.cos(heading),s=Math.sin(heading);
+    const u=p[0]*c+p[1]*s,v=-p[0]*s+p[1]*c;
+    const a=u*(1+(along-1)*.27), b=v*(1+(across-1)*.32);
+    return [a*c-b*s+bx*w,a*s+b*c+by*w];
+  }
+  let mode = "arrow";
+  const mix = (a,b,t) => a+(b-a)*t;
+  const fmtPoint = p => p.map(n=>Number(n.toFixed(3))).join(" ");
+  function sampleOutline(points) {
+    const lengths = points.map((p,i)=>Math.hypot(points[(i+1)%points.length][0]-p[0],points[(i+1)%points.length][1]-p[1]));
+    const total = lengths.reduce((a,b)=>a+b,0);
+    let i=0, offset=0;
+    return Array.from({length:SAMPLE_COUNT},(_,k)=>{
+      const distance=k*total/SAMPLE_COUNT;
+      while(i<lengths.length-1 && offset+lengths[i]<distance){offset+=lengths[i++];}
+      const p=points[i], q=points[(i+1)%points.length], t=(distance-offset)/Math.max(.0001,lengths[i]);
+      return [mix(p[0],q[0],t),mix(p[1],q[1],t)];
+    });
+  }
+  const handOutline=sampleOutline(HAND), textOutline=sampleOutline(TEXT);
+  function sampleArrow(d) {
+    // The existing SVG path contains absolute M, L and C commands only.
+    const tokens=d.match(/[MLCZ]|-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[];
+    const points=[]; let i=0, p=[0,0];
+    const read=()=>[Number(tokens[i++]),Number(tokens[i++])];
+    while(i<tokens.length) {
+      const cmd=tokens[i++];
+      if(cmd==="M"||cmd==="L"){p=read();points.push(p);}
+      else if(cmd==="C"){
+        const a=read(),b=read(),q=read(),start=p;
+        for(let k=1;k<=6;k++){const t=k/6,u=1-t;points.push([u*u*u*start[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t*t*t*q[0],u*u*u*start[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t*t*t*q[1]]);}
+        p=q;
+      }else if(cmd==="Z")break;
+      else break;
+    }
+    return sampleOutline(points);
+  }
+  function alternatePoint(p, along, across, midLag, tailLag) {
+    // In the hand and I-beam, preserve their readable upright resting shapes.
+    // Velocity still stretches along the actual heading, and bends propagate
+    // across the contour using the same delayed middle and tail orientations.
+    const c=Math.cos(heading), s=Math.sin(heading);
+    const u=p[0]*c+p[1]*s, v=-p[0]*s+p[1]*c;
+    const t=clamp(Math.hypot(p[0],p[1])/20,0,1);
+    const lag=t<.5?midLag*smooth(t*2):mix(midLag,tailLag,smooth((t-.5)*2));
+    const bend=Math.sin(lag)*5.5*t*t;
+    const a=u*along, b=v*across+bend;
+    return [a*c-b*s,a*s+b*c];
+  }
+  function contourPath(points) {
+    let d="M "+fmtPoint(points[0]);
+    for(let i=1;i<points.length;i++){
+      const p=points[i],q=points[(i+1)%points.length];
+      d+=" Q "+fmtPoint(p)+" "+fmtPoint([(p[0]+q[0])/2,(p[1]+q[1])/2]);
+    }
+    return d+" L "+fmtPoint(points[0])+" Z";
+  }
+  function renderShape(midLag,tailLag,along,across) {
+    const total=Math.max(1,handMix.value+textMix.value);
+    const h=handMix.value/total,t=textMix.value/total,a=1-h-t;
+    if(h<.001 && t<.001){
+      shape.setAttribute("d",deformPath(midLag,tailLag));
+      svg.style.transform="rotate("+angle+"rad) scale("+along+","+across+")";
+      return;
+    }
+    // Interpolate actual contour coordinates in screen orientation.
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const arrow=a>.001?sampleArrow(deformPath(midLag,tailLag)):null;
+    const altAlong=1+(along-1)*.72,altAcross=1+(across-1)*.82;
+    const bulge=1+.09*(1-Math.max(a,h,t));
+    const points=Array.from({length:SAMPLE_COUNT},(_,i)=>{
+      let ax=0,ay=0;
+      if(arrow){const p=arrow[i];ax=p[0]*along*c-p[1]*across*s;ay=p[0]*along*s+p[1]*across*c;}
+      const hp=alternatePoint(handOutline[i],altAlong,altAcross,midLag,tailLag);
+      const tp=textPoint(textOutline[i],along,across);
+      return [(a*ax+h*hp[0]+t*tp[0])*bulge,(a*ay+h*hp[1]+t*tp[1])*bulge];
+    });
+    shape.setAttribute("d",contourPath(points));
+    svg.style.transform="none";
+  }
+  function isTextAt(target,px,py) {
+    if(target.closest(textSelector))return true;
+    if(!target.closest("p, h1, h2, h3, h4, h5, h6, li, td, th, span, strong, em, small, pre, code, dt, dd, div"))return false;
+    if(getComputedStyle(target).userSelect==="none")return false;
+    // Only text glyphs, not the empty space across an entire paragraph.
+    try{
+      const hit=document.caretPositionFromPoint?document.caretPositionFromPoint(px,py):null;
+      const range=!hit&&document.caretRangeFromPoint?document.caretRangeFromPoint(px,py):null;
+      const node=hit?hit.offsetNode:range?.startContainer;
+      const offset=hit?hit.offset:range?.startOffset;
+      if(!node||node.nodeType!==3||!node.parentElement||!target.contains(node)&&!node.parentElement.contains(target))return false;
+      const r=document.createRange();
+      r.setStart(node,Math.max(0,offset-1));r.setEnd(node,Math.min(node.length,offset+1));
+      return Array.from(r.getClientRects()).some(b=>px>=b.left&&px<=b.right&&py>=b.top&&py<=b.bottom);
+    }catch{return false;}
+  }
+  function setMode(target,px,py) {
+    const next=target.closest(actionSelector)?"hand":isTextAt(target,px,py)?"text":"arrow";
+    mode=next;overAction=next==="hand";
+    cursor.classList.toggle("is-link",overAction);
+    cursor.classList.toggle("is-text",next==="text");
+  }
   let active = false, pressed = false, overAction = false, dragging = false, raf = 0;
 
   function draw(now) {
@@ -163,17 +309,22 @@
     const wanted = 1 + Math.min(1.25, speed * .48 + Math.min(.28, curvature * .22));
     spring(length, wanted, dt, 150, 16, .86, 2.25);
     spring(squash, pressed ? .87 : 1, dt, 240, 24, .80, 1.04);
-    const hoverScale = overAction ? 1.08 : 1;
+    spring(handMix,mode==="hand"?1:0,dt,195,23,0,1);
+    spring(textMix,mode==="text"?1:0,dt,195,23,0,1);
+    if(mode==="text"||textMix.value>.001) updateTextEnds(speed,midLag,tailLag,dt);
+    else resetTextEnds();
+    const hoverScale = 1+.08*handMix.value;
     const along = length.value * squash.value * hoverScale;
     const across = Math.max(.62, 1 / Math.sqrt(length.value)) * squash.value * hoverScale;
     // Never delay translation or move the tip: all deformation is behind the true hotspot.
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-    shape.setAttribute("d", deformPath(midLag, tailLag));
-    svg.style.transform = "rotate(" + angle + "rad) scale(" + along + "," + across + ")";
+    renderShape(midLag,tailLag,along,across);
     if (idle < 420 || speed > .015 || Math.abs(length.value - 1) > .001 ||
         Math.abs(length.velocity) > .008 || Math.abs(squash.value - (pressed ? .87 : 1)) > .001 ||
         Math.abs(squash.velocity) > .008 || pendingTravel > .001 ||
         Math.abs(midLag) > .002 || Math.abs(tailLag) > .002 ||
+        Math.abs(handMix.value-(mode==="hand"?1:0))>.001 || Math.abs(handMix.velocity)>.008 ||
+        Math.abs(textMix.value-(mode==="text"?1:0))>.001 || Math.abs(textMix.velocity)>.008 || textEndsMoving() ||
         latest.at + TAIL_DELAY + TURN_BLEND - flowDistance > .001) {
       schedule();
     } else {
@@ -181,9 +332,11 @@
       squash.value = pressed ? .87 : 1; squash.velocity = 0;
       // Restore only the shape. Keep the final movement direction indefinitely.
       resetWave();
-      shape.setAttribute("d", REST_PATH);
-      const scale = squash.value * hoverScale;
-      svg.style.transform = "rotate(" + heading + "rad) scale(" + scale + "," + scale + ")";
+      handMix.value=mode==="hand"?1:0;textMix.value=mode==="text"?1:0;
+      handMix.velocity=textMix.velocity=0;
+      resetTextEnds();
+      const scale = squash.value * (1+.08*handMix.value);
+      renderShape(0,0,scale,scale);
       lastFrame = 0;
     }
   }
@@ -191,11 +344,13 @@
   function hide() {
     active = false; pressed = false;
     body.classList.remove("altos-cursor-active");
-    cursor.classList.remove("is-visible", "is-pressed", "is-link");
+    cursor.classList.remove("is-visible", "is-pressed", "is-link", "is-text");
     cursor.hidden = true;
     if (raf) cancelAnimationFrame(raf);
     raf = 0; lastFrame = 0; vx = vy = targetVX = targetVY = 0;
     resetWave();
+    mode="arrow";overAction=false;handMix.value=textMix.value=handMix.velocity=textMix.velocity=0;
+    resetTextEnds();
     length.value = squash.value = 1;
     length.velocity = squash.velocity = 0;
     shape.setAttribute("d", REST_PATH);
@@ -226,9 +381,8 @@
       }
       x = event.clientX; y = event.clientY; lastMove = now;
     }
-    overAction = !!target.closest(actionSelector);
+    setMode(target,event.clientX,event.clientY);
     pressed = (event.buttons & 1) !== 0;
-    cursor.classList.toggle("is-link", overAction);
     cursor.classList.toggle("is-pressed", pressed);
     // Update the hotspot immediately, even between animation frames.
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
@@ -238,6 +392,7 @@
   window.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse") { hide(); return; }
     if (!active || !(event.target instanceof Element) || event.target.closest(nativeSelector)) { hide(); return; }
+    setMode(event.target,event.clientX,event.clientY);
     pressed = event.button === 0;
     cursor.classList.toggle("is-pressed", pressed);
     schedule();
@@ -245,6 +400,13 @@
   window.addEventListener("pointerup", () => { pressed = false; cursor.classList.remove("is-pressed"); schedule(); }, { passive: true });
   document.addEventListener("pointerout", event => { if (!event.relatedTarget || (event.relatedTarget instanceof Element && event.relatedTarget.closest(nativeSelector))) hide(); }, { passive: true });
   document.addEventListener("pointerover", event => { if (event.target instanceof Element && event.target.closest(nativeSelector)) hide(); }, { passive: true });
+  // Scrolling can move a different control underneath a stationary pointer.
+  window.addEventListener("scroll", () => {
+    if(!active||!document.elementFromPoint)return;
+    const target=document.elementFromPoint(x,y);
+    if(!target||target.closest(nativeSelector)){hide();return;}
+    setMode(target,x,y);schedule();
+  }, {passive:true});
   window.addEventListener("pointercancel", hide, { passive: true });
   window.addEventListener("blur", () => { dragging = false; hide(); });
   window.addEventListener("pagehide", () => { dragging = false; hide(); });
