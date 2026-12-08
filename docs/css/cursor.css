@@ -14,6 +14,7 @@
 .altos-inertial-cursor path {
   fill: #f4f8ff; stroke: #162335; stroke-width: 1.35;
   stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  transition: fill 140ms ease-out;
 }
 .altos-inertial-cursor.is-link path { fill: #91caff; }
 .altos-inertial-cursor.is-pressed path { fill: #c2dcf6; }
