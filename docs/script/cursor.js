@@ -142,42 +142,62 @@
     topX:{value:0,velocity:0}, topY:{value:0,velocity:0},
     bottomX:{value:0,velocity:0}, bottomY:{value:0,velocity:0}
   };
+  // Continuous directional force and turn envelope avoid jumps on event boundaries.
+  let textForceX=0,textForceY=0,textTurn=0;
+  const follow=(a,b,dt,tau)=>a+(b-a)*(-Math.expm1(-dt/tau));
+  const softCap=(value,limit)=>limit*Math.tanh(value/limit);
+  const smoother=t=>{t=clamp(t,0,1);return t*t*t*(t*(6*t-15)+10);};
+  // Exact critically damped spring solution for a constant target over this frame.
+  // It remains stable at 60/120/144Hz without Euler integration overshoot.
+  function textSpring(state,target,dt,omega) {
+    const seconds=dt/1000, error=state.value-target;
+    const k=state.velocity+omega*error, decay=Math.exp(-omega*seconds);
+    state.value=target+(error+k*seconds)*decay;
+    state.velocity=(state.velocity-omega*k*seconds)*decay;
+    if(Math.abs(state.value-target)<.0005&&Math.abs(state.velocity)<.005){
+      state.value=target;state.velocity=0;
+    }
+  }
   function updateTextEnds(speed, midLag, tailLag, dt) {
-    const turn = clamp(Math.max(Math.abs(midLag),Math.abs(tailLag))/(Math.PI/2),0,1);
-    const magnitude = 7.8 * (1-Math.exp(-speed/.72));
-    // The target displacement always points against travel. During a turn the
-    // upper end bends more, while the lower end remains comparatively restrained.
-    const dx = -Math.cos(heading)*magnitude, dy = -Math.sin(heading)*magnitude;
-    const upperGain=1+1.05*turn, lowerGain=1-.55*turn;
-    const targets = {
-      topX:clamp(dx*upperGain,-15,15),
-      topY:clamp(dy*upperGain*.40,-4.3,4.3),
-      bottomX:clamp(dx*lowerGain,-8,8),
-      bottomY:clamp(dy*lowerGain*.40,-3.2,3.2)
+    const turn=smoother(Math.max(Math.abs(midLag),Math.abs(tailLag))/(Math.PI/2));
+    textTurn=follow(textTurn,turn,dt,turn>textTurn?38:155);
+    const magnitude=8.5*(-Math.expm1(-speed/.72));
+    // Follow a vector, not a discontinuous angle. A reversal flows through zero.
+    textForceX=follow(textForceX,-Math.cos(heading)*magnitude,dt,38);
+    textForceY=follow(textForceY,-Math.sin(heading)*magnitude,dt,38);
+    const upperGain=1+1.05*textTurn,lowerGain=1-.55*textTurn;
+    const targets={
+      topX:softCap(textForceX*upperGain,16),
+      topY:softCap(textForceY*upperGain*.44,4.8),
+      bottomX:softCap(textForceX*lowerGain,9),
+      bottomY:softCap(textForceY*lowerGain*.44,3.8)
     };
     for(const [key,state] of Object.entries(textEnds)){
-      // Slower upper recovery and quicker lower recovery enhance the liquid turn.
-      const top=key.startsWith("top");
-      spring(state,targets[key],dt,top?120:205,top?14:25,
-        key.endsWith("X")?-16:-4.5,key.endsWith("X")?16:4.5);
+      textSpring(state,targets[key],dt,key.startsWith("top")?15:23);
     }
   }
   function textEndsMoving() {
-    return Object.values(textEnds).some(s=>Math.abs(s.value)>.003||Math.abs(s.velocity)>.012);
+    return Math.hypot(textForceX,textForceY)>.001 || textTurn>.001 ||
+      Object.values(textEnds).some(s=>Math.abs(s.value)>.002||Math.abs(s.velocity)>.01);
   }
   function resetTextEnds() {
+    textForceX=textForceY=textTurn=0;
     Object.values(textEnds).forEach(s=>{s.value=0;s.velocity=0;});
   }
   function textPoint(p,along,across) {
-    // Keep the I-beam upright at rest. The deformation grows quadratically
-    // away from the insertion point, and each horizontal cap follows its end.
-    const w=Math.pow(clamp(Math.abs(p[1])/8,0,1),2);
+    // A C2-continuous bend has no kink at the center or the cap junctions.
+    // The actual text-selection hotspot remains precisely (0,0).
+    const w=smoother(Math.abs(p[1])/8);
     const bx=p[1]<0?textEnds.topX.value:textEnds.bottomX.value;
     const by=p[1]<0?textEnds.topY.value:textEnds.bottomY.value;
-    const c=Math.cos(heading),s=Math.sin(heading);
-    const u=p[0]*c+p[1]*s,v=-p[0]*s+p[1]*c;
-    const a=u*(1+(along-1)*.27), b=v*(1+(across-1)*.32);
-    return [a*c-b*s+bx*w,a*s+b*c+by*w];
+    // Continuous deformation tensor: no instantaneous rotation of the I-beam.
+    const norm=Math.hypot(textForceX,textForceY);
+    const amount=norm/(norm+2);
+    const nx=norm>.00001?textForceX/norm:0,ny=norm>.00001?textForceY/norm:0;
+    const stretch=(along-across)*.23*amount;
+    const base=1+(across-1)*.20;
+    const projection=p[0]*nx+p[1]*ny;
+    return [p[0]*base+stretch*projection*nx+bx*w,p[1]*base+stretch*projection*ny+by*w];
   }
   let mode = "arrow";
   const mix = (a,b,t) => a+(b-a)*t;
@@ -281,7 +301,7 @@
   function draw(now) {
     raf = 0;
     if (!active) return;
-    const dt = clamp(lastFrame && now - lastFrame < 100 ? now - lastFrame : 12, 1, 33);
+    const dt = clamp(lastFrame && now - lastFrame < 100 ? now - lastFrame : 12, .25, 50);
     lastFrame = now;
     const idle = Math.max(0, now - lastMove);
     // Momentum gradually dissipates instead of stopping in a single frame.
