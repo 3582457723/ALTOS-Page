@@ -423,11 +423,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
     /* メインアニメーション */
+    if(document.readyState==="loading")await new Promise(resolve=>document.addEventListener("DOMContentLoaded",resolve,{once:true}));
+    await window.ALTOS_TRANSLATIONS_READY;
+    const locale=window.ALTOS_ACTIVE_LOCALE||"ja";
+    async function typeLocalized(sentence){
+        const original=sentence.map(item=>item[0]).join("");
+        const translated=window.ALTOS_TRANSLATE?.(original)||original;
+        text.lang=translated===original?"ja":locale;text.dir="auto";
+        for(const char of Array.from(translated)){text.textContent+=char;await sleep(keyDelay());}
+        status.textContent=translated;status.lang=text.lang;
+    }
     await sleep(config.startDelay);
     text.textContent = "";
 
     for (let i = 0; i < sentences.length; i++) {
-        await typeSentence(sentences[i]);
+        if(locale==="ja")await typeSentence(sentences[i]);else await typeLocalized(sentences[i]);
 
         /* 最後の文章で完全停止 */
         if (i === sentences.length - 1) {
