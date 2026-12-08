@@ -137,6 +137,48 @@
   const TEXT = [[0,-11],[-6,-11],[-6,-8],[-1.6,-8],[-1.6,8],[-6,8],[-6,11],[6,11],[6,8],[1.6,8],[1.6,-8],[6,-8],[6,-11]];
   const SAMPLE_COUNT = 80;
   const handMix = { value: 0, velocity: 0 }, textMix = { value: 0, velocity: 0 };
+  // Independent viscoelastic ends: the insertion hotspot at the center is fixed.
+  const textEnds = {
+    topX:{value:0,velocity:0}, topY:{value:0,velocity:0},
+    bottomX:{value:0,velocity:0}, bottomY:{value:0,velocity:0}
+  };
+  function updateTextEnds(speed, midLag, tailLag, dt) {
+    const turn = clamp(Math.max(Math.abs(midLag),Math.abs(tailLag))/(Math.PI/2),0,1);
+    const magnitude = 7.8 * (1-Math.exp(-speed/.72));
+    // The target displacement always points against travel. During a turn the
+    // upper end bends more, while the lower end remains comparatively restrained.
+    const dx = -Math.cos(heading)*magnitude, dy = -Math.sin(heading)*magnitude;
+    const upperGain=1+1.05*turn, lowerGain=1-.55*turn;
+    const targets = {
+      topX:clamp(dx*upperGain,-15,15),
+      topY:clamp(dy*upperGain*.40,-4.3,4.3),
+      bottomX:clamp(dx*lowerGain,-8,8),
+      bottomY:clamp(dy*lowerGain*.40,-3.2,3.2)
+    };
+    for(const [key,state] of Object.entries(textEnds)){
+      // Slower upper recovery and quicker lower recovery enhance the liquid turn.
+      const top=key.startsWith("top");
+      spring(state,targets[key],dt,top?120:205,top?14:25,
+        key.endsWith("X")?-16:-4.5,key.endsWith("X")?16:4.5);
+    }
+  }
+  function textEndsMoving() {
+    return Object.values(textEnds).some(s=>Math.abs(s.value)>.003||Math.abs(s.velocity)>.012);
+  }
+  function resetTextEnds() {
+    Object.values(textEnds).forEach(s=>{s.value=0;s.velocity=0;});
+  }
+  function textPoint(p,along,across) {
+    // Keep the I-beam upright at rest. The deformation grows quadratically
+    // away from the insertion point, and each horizontal cap follows its end.
+    const w=Math.pow(clamp(Math.abs(p[1])/8,0,1),2);
+    const bx=p[1]<0?textEnds.topX.value:textEnds.bottomX.value;
+    const by=p[1]<0?textEnds.topY.value:textEnds.bottomY.value;
+    const c=Math.cos(heading),s=Math.sin(heading);
+    const u=p[0]*c+p[1]*s,v=-p[0]*s+p[1]*c;
+    const a=u*(1+(along-1)*.27), b=v*(1+(across-1)*.32);
+    return [a*c-b*s+bx*w,a*s+b*c+by*w];
+  }
   let mode = "arrow";
   const mix = (a,b,t) => a+(b-a)*t;
   const fmtPoint = p => p.map(n=>Number(n.toFixed(3))).join(" ");
@@ -206,7 +248,7 @@
       let ax=0,ay=0;
       if(arrow){const p=arrow[i];ax=p[0]*along*c-p[1]*across*s;ay=p[0]*along*s+p[1]*across*c;}
       const hp=alternatePoint(handOutline[i],altAlong,altAcross,midLag,tailLag);
-      const tp=alternatePoint(textOutline[i],altAlong,altAcross,midLag,tailLag);
+      const tp=textPoint(textOutline[i],along,across);
       return [(a*ax+h*hp[0]+t*tp[0])*bulge,(a*ay+h*hp[1]+t*tp[1])*bulge];
     });
     shape.setAttribute("d",contourPath(points));
@@ -269,6 +311,8 @@
     spring(squash, pressed ? .87 : 1, dt, 240, 24, .80, 1.04);
     spring(handMix,mode==="hand"?1:0,dt,195,23,0,1);
     spring(textMix,mode==="text"?1:0,dt,195,23,0,1);
+    if(mode==="text"||textMix.value>.001) updateTextEnds(speed,midLag,tailLag,dt);
+    else resetTextEnds();
     const hoverScale = 1+.08*handMix.value;
     const along = length.value * squash.value * hoverScale;
     const across = Math.max(.62, 1 / Math.sqrt(length.value)) * squash.value * hoverScale;
@@ -280,7 +324,7 @@
         Math.abs(squash.velocity) > .008 || pendingTravel > .001 ||
         Math.abs(midLag) > .002 || Math.abs(tailLag) > .002 ||
         Math.abs(handMix.value-(mode==="hand"?1:0))>.001 || Math.abs(handMix.velocity)>.008 ||
-        Math.abs(textMix.value-(mode==="text"?1:0))>.001 || Math.abs(textMix.velocity)>.008 ||
+        Math.abs(textMix.value-(mode==="text"?1:0))>.001 || Math.abs(textMix.velocity)>.008 || textEndsMoving() ||
         latest.at + TAIL_DELAY + TURN_BLEND - flowDistance > .001) {
       schedule();
     } else {
@@ -290,6 +334,7 @@
       resetWave();
       handMix.value=mode==="hand"?1:0;textMix.value=mode==="text"?1:0;
       handMix.velocity=textMix.velocity=0;
+      resetTextEnds();
       const scale = squash.value * (1+.08*handMix.value);
       renderShape(0,0,scale,scale);
       lastFrame = 0;
@@ -305,6 +350,7 @@
     raf = 0; lastFrame = 0; vx = vy = targetVX = targetVY = 0;
     resetWave();
     mode="arrow";overAction=false;handMix.value=textMix.value=handMix.velocity=textMix.velocity=0;
+    resetTextEnds();
     length.value = squash.value = 1;
     length.velocity = squash.velocity = 0;
     shape.setAttribute("d", REST_PATH);
