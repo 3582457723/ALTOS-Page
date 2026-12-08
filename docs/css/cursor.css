@@ -1,0 +1,29 @@
+/* ALTOS inertial pointer — decorative only; the real event coordinates are unchanged. */
+.altos-inertial-cursor {
+  position: fixed; inset: 0 auto auto 0; width: 0; height: 0;
+  z-index: 2147483647; pointer-events: none !important;
+  visibility: hidden; user-select: none; contain: layout style;
+}
+.altos-inertial-cursor[hidden] { display: none !important; }
+.altos-inertial-cursor.is-visible { visibility: visible; }
+.altos-inertial-cursor svg {
+  position: absolute; left: -28px; top: -12px; width: 36px; height: 24px;
+  overflow: visible; transform-origin: 28px 12px;
+  pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+}
+.altos-inertial-cursor path {
+  fill: #f4f8ff; stroke: #162335; stroke-width: 1.35;
+  stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.altos-inertial-cursor.is-link path { fill: #91caff; }
+.altos-inertial-cursor.is-pressed path { fill: #c2dcf6; }
+@media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.altos-cursor-active, body.altos-cursor-active * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .altos-inertial-cursor { display: none !important; }
+}
+@media (forced-colors: active) {
+  .altos-inertial-cursor { display: none !important; }
+  body.altos-cursor-active, body.altos-cursor-active * { cursor: revert !important; }
+}
