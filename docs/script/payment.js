@@ -29,7 +29,7 @@
     }
     btn.addEventListener("click",async()=>{
       if(!ready||busy)return;
-      busy=true;btn.disabled=true;
+      busy=true;btn.disabled=true;let navigating=false;
       try{
         const edition=document.querySelector('input[name="edition"]:checked')?.value;
         const support=$("purchase-support").checked;
@@ -42,11 +42,11 @@
         const data=await request("/checkout",{edition,support,order});
         const url=new URL(data.url);
         if(data.order!==order||url.origin!=="https://checkout.stripe.com"||url.username||url.password)throw new Error("invalid_checkout");
-        location.assign(url.href);
+        location.assign(url.href);navigating=true;
       }catch(e){
         if(["order_closed","order_expired"].includes(e.message))note("注文の状態を確認してください。下の注文確認リンクから確認できます。","Check your order using the status link below.");
         else note("決済を開始できませんでした。同じ選択で再試行してください。","Could not start checkout. Retry with the same selection.");
-      }finally{busy=false;btn.disabled=!ready;}
+      }finally{if(!navigating){busy=false;btn.disabled=!ready;}}
     });
     window.addEventListener("pageshow",()=>{busy=false;restoreLink();configure();});
     configure();
@@ -54,7 +54,7 @@
   if(result){
     const title=$("payment-result-title"),details=$("payment-details"),refresh=$("payment-refresh");
     const show=(ja,english,detailJa="",detailEn="")=>{title.textContent=t(ja,english);details.textContent=t(detailJa,detailEn);};
-    let order;try{order=sessionStorage.getItem(currentKey);}catch{}
+    let order;try{const returned=location.hash.slice(1);order=returned||sessionStorage.getItem(currentKey);if(returned&&!Array.from({length:sessionStorage.length},(_,i)=>sessionStorage.key(i)).some(k=>k&&(k===currentKey||k.startsWith("altos-payment-order-v1:"))&&sessionStorage.getItem(k)===returned))order=null;}catch{}
     if(!api||!order){show("注文情報を確認できません","Order information unavailable","決済を開始したブラウザのタブで確認してください。","Use the original checkout tab.");return;}
     let running=false,attempts=0;
     async function check(){
