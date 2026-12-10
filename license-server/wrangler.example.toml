@@ -1,0 +1,21 @@
+name = "altos-license-test"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+SITE_BASE = "https://3582457723.github.io/ALTOS-Page/"
+ALS_ENABLED = "false"
+ALS_MODE = "test"
+ALS_LIVE_APPROVED = "false"
+ALS_KEY_ID = "test-v1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "altos-pay-test"
+database_id = "REPLACE_WITH_SAME_PAYMENT_DATABASE_ID"
+
+[[ratelimits]]
+name = "ALS_LIMIT"
+namespace_id = "42613"
+simple = { limit = 30, period = 60 }
