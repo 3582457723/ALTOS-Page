@@ -58,16 +58,16 @@ async function status(req,env){
   if(!x||Object.keys(x).join(",")!=="token"||typeof x.token!=="string"||!uuid.test(x.token))fail(400,"invalid_token");
   const row=await find(env,await hash(x.token));if(!row)fail(404,"order_not_found");return orderView(row);
 }
-// Hosted Checkout Studio — a separate test-only route; bank orders remain unchanged.
+// Hosted Checkout Studio — a separate live-only route; bank orders remain unchanged.
 async function stripeCheckout(req,env){
-  if(env.STRIPE_CHECKOUT_ENABLED!=="true"||!/^sk_test_/.test(env.STRIPE_SECRET_KEY||""))fail(503,"stripe_not_enabled");
+  if(env.STRIPE_CHECKOUT_ENABLED!=="true"||env.STRIPE_LIVE_APPROVED!=="true"||!/^sk_live_/.test(env.STRIPE_SECRET_KEY||""))fail(503,"stripe_not_enabled");
   const data=await body(req);
   if(!data||Object.keys(data).join(",")!=="token"||typeof data.token!=="string"||!uuid.test(data.token))fail(400,"invalid_token");
 
   // SAMPLE_ONLY: replace the price and return destinations before enabling Checkout.
   const mode="payment";
   const domain=(env.DOMAIN||"http://localhost:3000").replace(/\/+$/,"");
-  const price="price_...";
+  const price=env.STRIPE_PRICE_ID||"price_...";
   const successUrl=domain+"/success?session_id={CHECKOUT_SESSION_ID}";
   const cancelUrl=domain;
   if(!/^price_[A-Za-z0-9]+$/.test(price)||!env.DOMAIN)fail(503,"stripe_setup_required");
@@ -101,7 +101,7 @@ async function stripeCheckout(req,env){
   }catch{fail(502,"stripe_unavailable");}
   if(!res.ok)fail(502,"stripe_checkout_failed");
   const session=await res.json();
-  let url;try{url=new URL(session.url);if(session.livemode!==false||session.status!=="open"||typeof session.id!=="string"||!session.id.startsWith("cs_test_")||url.origin!=="https://checkout.stripe.com"||url.username||url.password)throw Error();}catch{fail(502,"stripe_invalid_session");}
+  let url;try{url=new URL(session.url);if(session.livemode!==true||session.status!=="open"||typeof session.id!=="string"||!session.id.startsWith("cs_live_")||url.origin!=="https://checkout.stripe.com"||url.username||url.password)throw Error();}catch{fail(502,"stripe_invalid_session");}
   // Cross-origin browser clients navigate to this URL explicitly after the POST.
   return {session_id:session.id,url:url.href};
 }
