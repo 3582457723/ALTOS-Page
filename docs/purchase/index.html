@@ -51,7 +51,7 @@
   <p class="purchase-kicker">ALTOS STORE</p>
   <h1 id="purchase-title">あなたのALTOSを選ぶ。</h1>
   <p class="purchase-lead">エディションを選択して、購入予定金額をご確認ください。</p>
-  <aside class="purchase-availability"><strong>販売開始前</strong><p>ALTOS Payの有効化前は決済できません。テストモードでは実際の振込を行わないでください。</p></aside>
+  <aside class="purchase-availability"><strong id="purchase-availability-title">販売開始前</strong><p>ALTOS Payの有効化前は決済できません。テストモードでは実際の振込を行わないでください。</p></aside>
   <div class="purchase-layout">
     <div class="purchase-config">
       <fieldset class="purchase-step"><legend><span class="purchase-number">01</span><span>エディションを選択</span></legend>
@@ -72,8 +72,8 @@
     <aside class="purchase-summary" aria-labelledby="purchase-summary-title">
       <p class="purchase-kicker">ORDER SUMMARY</p><h2 id="purchase-summary-title">購入内容</h2>
       <dl><div><dt id="purchase-product">ALTOS Standard</dt><dd id="purchase-base">¥1,000</dd></div><div><dt>追加購入サポート</dt><dd id="purchase-extra">¥0</dd></div><div><dt>サポート期間（年）</dt><dd id="purchase-years">25</dd></div></dl>
-      <div class="purchase-total"><span>予定合計金額</span><output id="purchase-total" aria-live="polite" aria-atomic="true">¥1,000</output><small>JPY</small></div>
-      <p class="purchase-muted">税の取扱いは未確定です。表示価格は予定価格であり、請求額ではありません。</p>
+      <div class="purchase-total"><span id="purchase-total-label">予定合計金額</span><output> id="purchase-total" aria-live="polite" aria-atomic="true">¥1,000</output><small>JPY</small></div>
+      <p class="purchase-muted" id="purchase-price-note">税の取扱いは未確定です。表示価格は予定価格であり、請求額ではありません。</p>
       <button class="purchase-primary" type="button" id="purchase-pay" disabled>ALTOS Pay 準備中</button>
       <button class="purchase-secondary" type="button" id="purchase-save" disabled>購入予定メモを保存</button>
       <p class="purchase-muted">メモは端末に保存されます。注文は送信されず、料金も発生しません。</p>
