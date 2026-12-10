@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="ALTOSの購入準備。エディションと追加サポートを選択し、予定金額を確認できます。">
   <title>購入 | ALTOS 公式サイト</title>
   <script src="../script/locales.js"></script>
@@ -20,6 +21,8 @@
 <script src="../script/i18n.js" defer></script>
 <link rel="stylesheet" href="../css/purchase.css">
 <script src="../script/purchase.js" defer></script>
+<script src="../script/payment-config.js" defer></script>
+<script src="../script/payment.js" defer></script>
 </head>
 <body class="altos-page" id="page-top" data-altos-page="purchase">
 <div class="altos-loading-screen" id="altos-loading-screen" role="status" aria-live="polite" aria-label="ALTOSのページを読み込み中" hidden>
@@ -47,7 +50,7 @@
   <p class="purchase-kicker">ALTOS STORE</p>
   <h1 id="purchase-title">あなたのALTOSを選ぶ。</h1>
   <p class="purchase-lead">エディションを選択して、購入予定金額をご確認ください。</p>
-  <aside class="purchase-availability"><strong>販売開始前</strong><p>現在は購入準備ページです。実際の注文・決済・ライセンス発行はまだ利用できません。</p></aside>
+  <aside class="purchase-availability"><strong>販売開始前</strong><p>現在は販売開始前です。テスト決済が有効な場合のみ、実際の請求を伴わない決済を試せます。商品提供・ライセンス発行はありません。</p></aside>
   <div class="purchase-layout">
     <div class="purchase-config">
       <fieldset class="purchase-step"><legend><span class="purchase-number">01</span><span>エディションを選択</span></legend>
@@ -70,7 +73,9 @@
       <dl><div><dt id="purchase-product">ALTOS Standard</dt><dd id="purchase-base">¥1,000</dd></div><div><dt>追加購入サポート</dt><dd id="purchase-extra">¥0</dd></div><div><dt>サポート期間（年）</dt><dd id="purchase-years">25</dd></div></dl>
       <div class="purchase-total"><span>予定合計金額</span><output id="purchase-total" aria-live="polite" aria-atomic="true">¥1,000</output><small>JPY</small></div>
       <p class="purchase-muted">税の取扱いは未確定です。表示価格は予定価格であり、請求額ではありません。</p>
-      <button class="purchase-primary" type="button" disabled>決済は準備中</button>
+      <button class="purchase-primary" type="button" id="purchase-pay" disabled>テスト決済は準備中</button>
+      <p class="purchase-muted" id="purchase-pay-status" role="status">テスト環境の接続が必要です。</p>
+      <p><a id="purchase-status-link" href="result/" hidden>注文状況を確認</a></p>
       <button class="purchase-secondary" type="button" id="purchase-save" disabled>購入予定メモを保存</button>
       <p class="purchase-muted">メモは端末に保存されます。注文は送信されず、料金も発生しません。</p>
       <noscript><p>金額の自動計算とメモの保存にはJavaScriptが必要です。</p></noscript>
