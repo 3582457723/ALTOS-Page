@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Stripe決済状況 | ALTOS Store</title>
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/corporate.css"><link rel="stylesheet" href="../../css/purchase.css">
+<script src="../../script/payment-config.js" defer></script><script src="../../script/stripe-checkout.js" defer></script>
+</head>
+<body class="altos-page"><main id="stripe-result" class="purchase-page">
+<section class="purchase-summary" style="position:static;max-width:650px;margin:0 auto" aria-live="polite">
+<p class="purchase-kicker">ALTOS STORE / STRIPE CHECKOUT</p>
+<h1 id="stripe-result-title">決済状況を確認しています</h1>
+<p id="stripe-result-detail">画面への移動だけでは支払いは確定しません。</p>
+<p id="stripe-result-product"></p>
+<button type="button" id="stripe-result-refresh" class="purchase-primary" disabled>決済状況を再確認</button>
+<button type="button" id="stripe-result-resume" class="purchase-primary" hidden>同じ決済を再開</button>
+<button type="button" id="stripe-result-new" class="purchase-secondary" hidden>期限切れ注文を置き換える</button>
+<p><a id="stripe-result-back" href="../">購入ページに戻る</a></p>
+</section></main></body></html>
