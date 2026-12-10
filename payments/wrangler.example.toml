@@ -1,0 +1,26 @@
+name = "altos-pay-test"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+SITE_BASE = "https://3582457723.github.io/ALTOS-Page/"
+PAYMENT_ENABLED = "false"
+PAYMENT_MODE = "test"
+LIVE_APPROVED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "altos-pay-test"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "ORDER_LIMIT"
+namespace_id = "42611"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "STATUS_LIMIT"
+namespace_id = "42612"
+simple = { limit = 60, period = 60 }
