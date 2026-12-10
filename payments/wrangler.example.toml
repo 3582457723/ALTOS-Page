@@ -1,0 +1,24 @@
+name = "altos-checkout-test"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+SITE_BASE = "https://3582457723.github.io/ALTOS-Page/"
+CHECKOUT_ENABLED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "altos-orders-test"
+database_id = "REPLACE_WITH_TEST_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "CHECKOUT_LIMIT"
+namespace_id = "42601"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "STATUS_LIMIT"
+namespace_id = "42602"
+simple = { limit = 60, period = 60 }
