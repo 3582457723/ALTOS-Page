@@ -22,10 +22,11 @@ export function config(env){
   if(env.PAYMENT_ENABLED!=="true"||!["test","bank"].includes(mode))return {enabled:false,mode:"test"};
   if(mode==="test")return {enabled:true,mode};
   if(env.LIVE_APPROVED!=="true")return {enabled:false,mode};
+  let terms;try{terms=new URL(env.TERMS_URL);if(terms.origin!==origin(env)||terms.username||terms.password||terms.protocol!=="https:")throw Error();}catch{return {enabled:false,mode};}
   let bank;try{bank=JSON.parse(env.BANK_DETAILS_JSON);}catch{return {enabled:false,mode};}
   const keys=["bank","branch","type","number","holder"];
   if(!bank||typeof bank!=="object"||!keys.every(k=>typeof bank[k]==="string"&&bank[k].trim()&&bank[k].length<=120)||!/^\d{7}$/.test(bank.number))return {enabled:false,mode};
-  return {enabled:true,mode,bank:Object.fromEntries(keys.map(k=>[k,bank[k]]))};
+  return {enabled:true,mode,termsUrl:terms.href,bank:Object.fromEntries(keys.map(k=>[k,bank[k]]))};
 }
 async function hash(token){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,"0")).join("");}
 function code(){return "ALT"+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();}
@@ -68,7 +69,7 @@ export default {async fetch(req,env){
     const path=new URL(req.url).pathname;
     if(!["/config","/orders","/status"].includes(path))fail(404,"not_found");
     if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":cors,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin","Cache-Control":"no-store"}});
-    if(req.method==="GET"&&path==="/config"){const {enabled,mode}=config(env);return json({enabled,mode},200,cors);}
+    if(req.method==="GET"&&path==="/config"){const {enabled,mode,termsUrl}=config(env);return json({enabled,mode,termsUrl},200,cors);}
     if(req.method!=="POST"||path==="/config")fail(405,"method_not_allowed");
     const limiter=path==="/orders"?env.ORDER_LIMIT:env.STATUS_LIMIT;
     if(!(await limiter.limit({key:req.headers.get("CF-Connecting-IP")||"unknown"})).success)fail(429,"rate_limited");
