@@ -1,0 +1,28 @@
+name: ALTOS payment tests
+on:
+  pull_request:
+    paths:
+      - 'payments/**'
+      - 'docs/script/payment*.js'
+      - 'docs/purchase/**'
+      - '.github/workflows/payment-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'payments/**'
+      - 'docs/script/payment*.js'
+      - 'docs/purchase/**'
+      - '.github/workflows/payment-tests.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check docs/script/payment.js && node --check docs/script/payment-config.js && node --check payments/src/worker.mjs
+      - run: node --test payments/test/*.test.mjs
