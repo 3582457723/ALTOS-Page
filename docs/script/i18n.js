@@ -165,9 +165,9 @@
   }
   const scriptBase=document.currentScript?new URL("../",document.currentScript.src):null;
   const page=document.body.dataset.altosPage;
-  const headings={download:"download",editions:"editions",enterprise:"enterprise",functions:"features",faq:"faq","whats-new":"news"};
+  const headings={purchase:"purchase",download:"download",editions:"editions",enterprise:"enterprise",functions:"features",faq:"faq","whats-new":"news"};
     const words={
-      "Home":"home","ホーム":"home","Functions":"features","ALTOS Functions":"features",
+      "購入":"purchase","Home":"home","ホーム":"home","Functions":"features","ALTOS Functions":"features",
       "機能一覧・比較":"features","機能紹介・比較":"features","機能・比較":"features",
       "機能と比較":"features","機能を知る":"features","機能の詳細・比較を見る":"features",
       "What's new":"news","新着情報":"news","お知らせ":"news",
