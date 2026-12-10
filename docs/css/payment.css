@@ -1,0 +1,9 @@
+#altos-payment-panel{margin-top:26px;max-width:800px;scroll-margin-top:80px}
+#altos-payment-panel[hidden]{display:none}
+#altos-payment-panel dl{display:grid;gap:12px}
+#altos-payment-panel dl div{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-bottom:1px solid var(--corp-line);padding:8px 0}
+#altos-payment-panel dd{margin:0;overflow-wrap:anywhere;font-weight:700}
+#altos-payment-panel label{display:flex;gap:10px;align-items:center;line-height:1.7}
+#payment-bank{overflow-wrap:anywhere}
+#payment-notice{min-height:1.5em}
+.purchase-primary:not(:disabled):hover{background:#2b4b70}
