@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="../css/payment.css">
 <script src="../script/payment-config.js" defer></script>
 <script src="../script/payment.js" defer></script>
+<script src="../script/stripe-checkout.js" defer></script>
 </head>
 <body class="altos-page" id="page-top" data-altos-page="purchase">
 <div class="altos-loading-screen" id="altos-loading-screen" role="status" aria-live="polite" aria-label="ALTOSのページを読み込み中" hidden>
@@ -74,6 +75,14 @@
       <dl><div><dt id="purchase-product">ALTOS Standard</dt><dd id="purchase-base">¥1,000</dd></div><div><dt>追加購入サポート</dt><dd id="purchase-extra">¥0</dd></div><div><dt>サポート期間（年）</dt><dd id="purchase-years">25</dd></div></dl>
       <div class="purchase-total"><span id="purchase-total-label">予定合計金額</span><output id="purchase-total" aria-live="polite" aria-atomic="true">¥1,000</output><small>JPY</small></div>
       <p class="purchase-muted" id="purchase-price-note">税の取扱いは未確定です。表示価格は予定価格であり、請求額ではありません。</p>
+      <section class="purchase-step" aria-labelledby="stripe-title" style="margin-bottom:14px">
+        <h3 id="stripe-title">カード決済（Stripe）</h3>
+        <p class="purchase-muted">カード決済の税・割引適用後の金額はStripeの決済画面に表示されます。追加サポートは現在カード決済では購入できません。</p>
+        <p><a id="stripe-terms" hidden>販売条件・返品・問い合わせ先 / Sales terms</a></p>
+        <label><input type="checkbox" id="stripe-agree" disabled> 販売条件と購入内容を確認しました。</label>
+        <button class="purchase-primary" type="button" id="stripe-pay" disabled>Stripe Checkoutへ進む</button>
+        <p class="purchase-muted" id="stripe-note" role="status">カード決済は準備中です。</p>
+      </section>
       <button class="purchase-primary" type="button" id="purchase-pay" disabled>ALTOS Pay 準備中</button>
       <button class="purchase-secondary" type="button" id="purchase-save" disabled>購入予定メモを保存</button>
       <p class="purchase-muted">メモは端末に保存されます。注文は送信されず、料金も発生しません。</p>

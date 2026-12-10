@@ -8,6 +8,11 @@ SITE_BASE = "https://3582457723.github.io/ALTOS-Page/"
 PAYMENT_ENABLED = "false"
 PAYMENT_MODE = "test"
 LIVE_APPROVED = "false"
+# Stripe Checkout uses live keys only; keep disabled until fulfillment is complete.
+DOMAIN = "https://3582457723.github.io/ALTOS-Page/"
+TERMS_URL = ""
+STRIPE_CHECKOUT_ENABLED = "false"
+STRIPE_LIVE_APPROVED = "false"
 
 [[d1_databases]]
 binding = "DB"

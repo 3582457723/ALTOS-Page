@@ -58,6 +58,82 @@ async function status(req,env){
   if(!x||Object.keys(x).join(",")!=="token"||typeof x.token!=="string"||!uuid.test(x.token))fail(400,"invalid_token");
   const row=await find(env,await hash(x.token));if(!row)fail(404,"order_not_found");return orderView(row);
 }
+// Hosted Checkout Studio — separate live-only route and ledger.
+export const stripePrices=Object.freeze({
+  standard:"price_1Ul1bS3mT3MBVeYdx5LJPYlG",
+  pro:"price_1Ul1e33mT3MBVeYdJYMhn5y8",
+  screator:"price_1Ul1jT3mT3MBVeYdJNSTmV6d"
+});
+function stripeReady(env){
+  if(env.STRIPE_CHECKOUT_ENABLED!=="true"||env.STRIPE_LIVE_APPROVED!=="true"||!/^sk_live_/.test(env.STRIPE_SECRET_KEY||""))return false;
+  try{
+    const site=new URL(env.DOMAIN),terms=new URL(env.TERMS_URL);
+    return site.protocol==="https:"&&site.origin===origin(env)&&!site.username&&!site.password&&!site.search&&!site.hash&&terms.origin===site.origin&&!terms.username&&!terms.password;
+  }catch{return false;}
+}
+export function stripeSelection(x){
+  const s=selection(x);
+  if(s.support)fail(400,"stripe_support_unavailable");
+  return {...s,price:stripePrices[s.edition]};
+}
+const stripeFind=(env,digest)=>env.DB.prepare("SELECT * FROM stripe_checkouts WHERE token_hash=?").bind(digest).first();
+async function stripeRequest(env,path,params,key){
+  const headers={Authorization:"Bearer "+env.STRIPE_SECRET_KEY};
+  if(params){headers["Content-Type"]="application/x-www-form-urlencoded";headers["Idempotency-Key"]=key;}
+  let res;
+  try{res=await fetch("https://api.stripe.com/v1/"+path,{method:params?"POST":"GET",headers,body:params,signal:AbortSignal.timeout(15000)});}catch{fail(502,"stripe_unavailable");}
+  if(!res.ok)fail(502,"stripe_checkout_failed");
+  return res.json();
+}
+function sessionValid(s,row){
+  return s?.livemode===true&&typeof s.id==="string"&&s.id.startsWith("cs_live_")&&s.mode==="payment"&&s.client_reference_id===row.token_hash&&s.metadata?.edition===row.edition&&(!row.session_id||s.id===row.session_id);
+}
+function sessionResponse(session,row){
+  if(!sessionValid(session,row))fail(502,"stripe_invalid_session");
+  const result={edition:row.edition,status:session.status,payment_status:session.payment_status,session_id:session.id};
+  if(session.status==="open"){
+    let url;try{url=new URL(session.url);if(url.origin!=="https://checkout.stripe.com"||url.username||url.password)throw Error();}catch{fail(502,"stripe_invalid_session");}
+    result.url=url.href;
+  }else if(!["complete","expired"].includes(session.status))fail(502,"stripe_invalid_session");
+  return result;
+}
+async function stripeCheckout(req,env){
+  if(!stripeReady(env))fail(503,"stripe_not_enabled");
+  const s=stripeSelection(await body(req)),digest=await hash(s.token);
+  let row=await stripeFind(env,digest);
+  if(!row){
+    const domain=new URL(env.DOMAIN);domain.pathname=domain.pathname.replace(/\/?$/,"/");
+    const params=new URLSearchParams({
+      ui_mode:"hosted_page",mode:"payment",billing_address_collection:"auto",
+      "phone_number_collection[enabled]":"false","automatic_tax[enabled]":"true",
+      allow_promotion_codes:"true",submit_type:"pay",
+      "saved_payment_method_options[payment_method_save]":"enabled",
+      integration_identifier:"hosted_web_0001",origin_context:"web",customer_creation:"always",
+      success_url:new URL("purchase/stripe-result/",domain).href+"?return=success&session_id={CHECKOUT_SESSION_ID}#"+s.edition,
+      cancel_url:new URL("purchase/stripe-result/",domain).href+"?return=cancel#"+s.edition,
+      "line_items[0][price]":s.price,"line_items[0][quantity]":"1",
+      client_reference_id:digest,"metadata[edition]":s.edition
+    });
+    await env.DB.prepare("INSERT OR IGNORE INTO stripe_checkouts(token_hash,edition,price_id,request_params,created_at) VALUES(?,?,?,?,?)").bind(digest,s.edition,s.price,params.toString(),Date.now()).run();
+    row=await stripeFind(env,digest);
+  }
+  if(!row||row.edition!==s.edition||row.price_id!==s.price)fail(409,"stripe_order_conflict");
+  if(!row.session_id&&Date.now()-row.created_at>=23*3600000)fail(409,"stripe_reconciliation_required");
+  const session=row.session_id?await stripeRequest(env,"checkout/sessions/"+encodeURIComponent(row.session_id)):
+    await stripeRequest(env,"checkout/sessions",row.request_params,"altos-studio-"+digest);
+  const result=sessionResponse(session,row);
+  await env.DB.prepare("UPDATE stripe_checkouts SET session_id=? WHERE token_hash=? AND (session_id IS NULL OR session_id=?)").bind(session.id,digest,session.id).run();
+  return result;
+}
+async function stripeStatus(req,env){
+  if(!/^sk_live_/.test(env.STRIPE_SECRET_KEY||""))fail(503,"stripe_not_enabled");
+  const x=await body(req);
+  if(!x||Object.keys(x).join(",")!=="token"||typeof x.token!=="string"||!uuid.test(x.token))fail(400,"invalid_token");
+  const row=await stripeFind(env,await hash(x.token));
+  if(!row)fail(404,"order_not_found");
+  if(!row.session_id)return {edition:row.edition,status:"unknown",payment_status:"unknown"};
+  return sessionResponse(await stripeRequest(env,"checkout/sessions/"+encodeURIComponent(row.session_id)),row);
+}
 function json(x,status=200,cors){
   const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Vary":"Origin"};
   if(cors)headers["Access-Control-Allow-Origin"]=cors;
@@ -67,12 +143,14 @@ export default {async fetch(req,env){
   let cors;try{
     const expected=origin(env);if(req.headers.get("origin")!==expected)fail(403,"origin_denied");cors=expected;
     const path=new URL(req.url).pathname;
-    if(!["/config","/orders","/status"].includes(path))fail(404,"not_found");
+    if(!["/config","/orders","/status","/api/create-checkout-session","/api/stripe-status"].includes(path))fail(404,"not_found");
     if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":cors,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin","Cache-Control":"no-store"}});
-    if(req.method==="GET"&&path==="/config"){const {enabled,mode,termsUrl}=config(env);return json({enabled,mode,termsUrl},200,cors);}
+    if(req.method==="GET"&&path==="/config"){const {enabled,mode,termsUrl}=config(env);return json({enabled,mode,termsUrl,stripeEnabled:stripeReady(env),stripeTermsUrl:stripeReady(env)?env.TERMS_URL:undefined},200,cors);}
     if(req.method!=="POST"||path==="/config")fail(405,"method_not_allowed");
-    const limiter=path==="/orders"?env.ORDER_LIMIT:env.STATUS_LIMIT;
+    const limiter=(path==="/orders"||path==="/api/create-checkout-session")?env.ORDER_LIMIT:env.STATUS_LIMIT;
     if(!(await limiter.limit({key:req.headers.get("CF-Connecting-IP")||"unknown"})).success)fail(429,"rate_limited");
+    if(path==="/api/create-checkout-session")return json(await stripeCheckout(req,env),200,cors);
+    if(path==="/api/stripe-status")return json(await stripeStatus(req,env),200,cors);
     return json(await (path==="/orders"?create(req,env):status(req,env)),200,cors);
   }catch(e){return e instanceof ErrorHTTP?json({error:e.message},e.status,cors):json({error:"internal_error"},500,cors);}
 }};

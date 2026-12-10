@@ -1,10 +1,10 @@
 name: ALTOS Pay tests
 on:
   pull_request:
-    paths: ['payments/**','docs/script/payment*.js','docs/css/payment.css','docs/purchase/**','.github/workflows/payment-tests.yml']
+    paths: ['payments/**','docs/script/payment*.js','docs/script/stripe-checkout.js','docs/css/payment.css','docs/purchase/**','.github/workflows/payment-tests.yml']
   push:
     branches: [main]
-    paths: ['payments/**','docs/script/payment*.js','docs/css/payment.css','docs/purchase/**','.github/workflows/payment-tests.yml']
+    paths: ['payments/**','docs/script/payment*.js','docs/script/stripe-checkout.js','docs/css/payment.css','docs/purchase/**','.github/workflows/payment-tests.yml']
 permissions:
   contents: read
 jobs:
@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --check docs/script/payment.js && node --check docs/script/payment-config.js && node --check payments/src/worker.mjs
+      - run: node --check docs/script/stripe-checkout.js && node --check docs/script/payment.js && node --check docs/script/payment-config.js && node --check payments/src/worker.mjs
       - run: node --test payments/test/*.test.mjs
