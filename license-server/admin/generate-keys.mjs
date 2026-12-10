@@ -1,0 +1,11 @@
+import {generateKeyPairSync,randomBytes} from "node:crypto";
+import {writeFileSync,mkdirSync} from "node:fs";
+const dir=process.argv[2];
+if(!dir)throw Error("Pass a new directory OUTSIDE the repository");
+mkdirSync(dir,{mode:0o700});
+const {privateKey,publicKey}=generateKeyPairSync("ec",{namedCurve:"prime256v1"});
+const write=(name,data)=>writeFileSync(dir+"/"+name,data,{mode:0o600,flag:"wx"});
+write("derivation-secret.txt",randomBytes(32).toString("hex"));
+write("signing-private.jwk",JSON.stringify(privateKey.export({format:"jwk"})));
+write("signing-public.jwk",JSON.stringify(publicKey.export({format:"jwk"})));
+console.log("Created keys in the requested directory. Restrict filesystem permissions and back up securely.");
