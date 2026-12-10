@@ -56,6 +56,7 @@
     const show=(ja,english,detailJa="",detailEn="")=>{title.textContent=t(ja,english);details.textContent=t(detailJa,detailEn);};
     let order;try{const returned=location.hash.slice(1);order=returned||sessionStorage.getItem(currentKey);if(returned&&!Array.from({length:sessionStorage.length},(_,i)=>sessionStorage.key(i)).some(k=>k&&(k===currentKey||k.startsWith("altos-payment-order-v1:"))&&sessionStorage.getItem(k)===returned))order=null;}catch{}
     if(!api||!order){show("注文情報を確認できません","Order information unavailable","決済を開始したブラウザのタブで確認してください。","Use the original checkout tab.");return;}
+    try{sessionStorage.setItem(currentKey,order);}catch{}
     let running=false,attempts=0;
     async function check(){
       if(running)return;running=true;refresh.disabled=true;
@@ -65,6 +66,7 @@
         const product={standard:"ALTOS Standard",pro:"ALTOS Pro",screator:"ALTOS SCreator"}[data.edition];
         $("payment-summary").textContent=product+" / ¥"+data.amount.toLocaleString("en-US")+" JPY / "+(data.support?30:25)+t("年"," years");
         $("payment-order").textContent=order;
+        const back=new URL("../",location.href);back.searchParams.set("edition",data.edition);if(data.support)back.searchParams.set("support","1");$("payment-back").href=back.href;
         if(data.status==="paid"||data.status==="expired"){
           const key=slot(data.edition,data.support);
           if(sessionStorage.getItem(key)===order)sessionStorage.removeItem(key);
