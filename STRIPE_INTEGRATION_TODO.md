@@ -1,6 +1,6 @@
 # Stripe Checkout — 本番環境の設定・残作業
 
-対象: ALTOS Development / Stripe live mode。テスト環境への接続は行わない。既存の独自銀行振込は別系統として維持する。現状は公開課金を無効化した状態。
+対象: ALTOS Development / Stripe live mode。テスト環境への接続は行わない。新規決済はStripeのみ。旧銀行振込は新規受付停止、過去の注文照会のみ維持。現状は公開課金を無効化した状態。
 
 ## 登録済み商品・Configured prices
 
@@ -12,7 +12,7 @@
 | Pro | prod_VmaptgDkQhsyEj | price_1Ul1e33mT3MBVeYdJYMhn5y8 | 1500 | exclusive |
 | SCreator | prod_VmavB78C7eNBQi | price_1Ul1jT3mT3MBVeYdJNSTmV6d | 1650 | exclusive |
 
-サーバーの許可リストに固定済み。クライアントからPrice ID、金額、数量は受け取らない。追加5年サポートはStripe未登録のため、選択時はカード決済ボタンを無効にし、APIでも拒否する。Enterpriseは個別契約。
+サーバーの許可リストに固定済み。クライアントからPrice ID、金額、数量は受け取らない。追加5年サポートはStripe未登録。登録後に STRIPE_SUPPORT_PRICE_ID を設定すると同じCheckoutに500円の追加明細を含める。未設定時はボタンとAPIで拒否する。Stripe APIで本番・有効・JPY・買い切り・500円を検証する。Enterpriseは個別契約。
 Stripe Tax Settingsはactive、既定tax_behaviorはinferred_by_currency。Standardの明示設定は未指定、ProとSCreatorは税別。既存商品・税設定を変更せず、Checkoutで最終金額を確認する。販売開始前に税込/税別表示と税登録、割引条件を確認すること。
 
 ## Configured Parameters
@@ -43,6 +43,7 @@ Stripe Tax Settingsはactive、既定tax_behaviorはinferred_by_currency。Stand
 | DOMAIN | https://3582457723.github.io/ALTOS-Page/ | 実際のHTTPS公式サイトベース |
 | SITE_BASE | 同上 | 公式サイトOrigin |
 | TERMS_URL | 空 | 実在する販売条件・返金・問い合わせページの同一Origin HTTPS URL |
+| STRIPE_SUPPORT_PRICE_ID | 空 | 登録した本番の追加5年サポートのPrice ID（任意） |
 | STRIPE_SECRET_KEY | 未登録 | 本番用 sk_live_ 秘密鍵（Worker secret） |
 | ALTOS_PAYMENT_API | 空 | デプロイしたWorkerのHTTPS Origin |
 | STRIPE_CHECKOUT_ENABLED | false | すべての公開要件充足後にtrue |
@@ -53,7 +54,7 @@ success_urlとcancel_urlはDOMAIN配下の purchase/stripe-result/ に接続済�
 ## Setup and next steps
 
 1. Stripe本番アカウントの販売主体、本人確認、入金先、決済有効化、税登録、税込/税別価格を確認。
-2. [既存Worker設定](payments/wrangler.example.toml) を実際の本番Worker・D1に合わせる。payments内で npx wrangler d1 migrations apply DB --remote を実行し、0002_stripe_checkouts.sqlを適用。npx wrangler secret put STRIPE_SECRET_KEY で本番秘密鍵を登録。既存の銀行振込テーブルと分離して保持する。
+2. [既存Worker設定](payments/wrangler.example.toml) を実際の本番Worker・D1に合わせる。payments内で npx wrangler d1 migrations apply DB --remote を実行し、0002_stripe_checkouts.sqlおよび0003_stripe_support.sqlを適用。npx wrangler secret put STRIPE_SECRET_KEY で本番秘密鍵を登録。旧銀行振込テーブルを削除せず分離して保持する。
 3. [docs/script/payment-config.js](docs/script/payment-config.js) の公開Worker Originを設定し、DOMAIN、SITE_BASE、TERMS_URLを正しいURLへ設定。
 4. 本番公開前に署名検証付きWebhook、永続的な入金・返金・非同期決済記録、注文照合、ライセンス発行、問い合わせ対応を実装する。Webhook署名鍵は STRIPE_WEBHOOK_SECRET として登録。Stripeの最新状態・支払い金額・通貨・商品を照合すること。100%割引時の no_payment_required なども明示的に扱うこと。現在の結果画面はStripeの支払い状態を表示するだけで、商品提供は行わない。
 5. 実際の決済は発生させず、モックによるテストとブラウザ検証を行う。注文照会トークンを紛失した場合の復旧、別タブや別端末からの重複購入、23時間経過した未確定リクエストの照合、アカウント認証、運用監視を追加。単一ブラウザの同じトークンでは同じセッションを再使用する。異なるトークンの重複注文まで防止するものではない。
@@ -64,7 +65,7 @@ success_urlとcancel_urlはDOMAIN配下の purchase/stripe-result/ に接続済�
 購入ページでエディションを選び、販売条件を確認してカード決済ボタンを押す。
 POST /api/create-checkout-session に {"token":"UUID v4","edition":"standard","support":false} を送る。
 サーバーがPrice IDを選択し、D1に照会トークンのSHA-256、商品、生成パラメータ、セッションIDを保存する。Stripeの冪等キーで同じリクエストを再試行し、保存済みSessionを再利用する。
-購入者はStripe Checkoutに移動する。復帰先の /purchase/stripe-result/ では POST /api/stripe-status にトークンを渡し、保存済みの本番SessionをStripeから取得して状態を表示する。完了画面への遷移のみで支払い済みとしない。期限切れ時のみ新しいトークンで購入可能。既存銀行注文の入金状態は変更しない。
+購入者はStripe Checkoutに移動する。復帰先の /purchase/stripe-result/ では POST /api/stripe-status にトークンを渡し、保存済みの本番SessionをStripeから取得して状態を表示する。完了画面への遷移のみで支払い済みとしない。期限切れ時のみ新しいトークンで購入可能。旧銀行注文の入金状態は変更しない。POST /orders は旧設定に関係なく410を返し、新規の銀行振込はできない。過去の注文は /purchase/legacy/ で照会可能。振込先は表示しない。Enterpriseは契約相談後にStripe請求書等を使用する方針だが、請求書連携は未実装。
 
 ## Files
 
