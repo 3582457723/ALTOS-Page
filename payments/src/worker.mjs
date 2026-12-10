@@ -1,7 +1,6 @@
-// ALTOS Pay: independent order ledger; no external payment gateway.
+// Stripe-only sales; legacy bank order lookup remains read-only.
 const catalog=Object.freeze({standard:1000,pro:1500,screator:1650});
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const day=86400000;
 class ErrorHTTP extends Error{constructor(status,code){super(code);this.status=status;}}
 const fail=(s,c)=>{throw new ErrorHTTP(s,c);};
 export function selection(x){
@@ -17,46 +16,17 @@ async function body(req){
   catch(e){if(e instanceof ErrorHTTP)throw e;fail(400,"invalid_body");}finally{reader.releaseLock();}
 }
 function origin(env){try{const u=new URL(env.SITE_BASE);if(u.protocol!=="https:"||u.username||u.password)throw Error();return u.origin;}catch{fail(503,"not_configured");}}
-export function config(env){
-  const mode=env.PAYMENT_MODE;
-  if(env.PAYMENT_ENABLED!=="true"||!["test","bank"].includes(mode))return {enabled:false,mode:"test"};
-  if(mode==="test")return {enabled:true,mode};
-  if(env.LIVE_APPROVED!=="true")return {enabled:false,mode};
-  let terms;try{terms=new URL(env.TERMS_URL);if(terms.origin!==origin(env)||terms.username||terms.password||terms.protocol!=="https:")throw Error();}catch{return {enabled:false,mode};}
-  let bank;try{bank=JSON.parse(env.BANK_DETAILS_JSON);}catch{return {enabled:false,mode};}
-  const keys=["bank","branch","type","number","holder"];
-  if(!bank||typeof bank!=="object"||!keys.every(k=>typeof bank[k]==="string"&&bank[k].trim()&&bank[k].length<=120)||!/^\d{7}$/.test(bank.number))return {enabled:false,mode};
-  return {enabled:true,mode,termsUrl:terms.href,bank:Object.fromEntries(keys.map(k=>[k,bank[k]]))};
-}
+export function config(){return {enabled:false,mode:"stripe"};}
 async function hash(token){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,"0")).join("");}
-function code(){return "ALT"+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();}
 const find=(env,digest)=>env.DB.prepare("SELECT * FROM orders WHERE token_hash=?").bind(digest).first();
 export function view(row,now=Date.now()){
   const status=row.status==="pending"&&now>=row.expires_at?"expired":row.status;
   return {reference:row.reference,edition:row.edition,support:!!row.support,amount:row.amount,currency:"JPY",mode:row.mode,status,expiresAt:row.expires_at,paidAt:row.paid_at??null};
 }
-async function create(req,env){
-  const c=config(env);if(!c.enabled)fail(503,"not_enabled");
-  const s=selection(await body(req)),digest=await hash(s.token);
-  let row=await find(env,digest);
-  if(!row){
-    const now=Date.now();
-    // Bank details are snapshotted for an existing order; never change its destination silently.
-    for(let i=0;i<3&&!row;i++){
-      await env.DB.prepare("INSERT OR IGNORE INTO orders(token_hash,reference,edition,support,amount,mode,bank_json,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?)")
-        .bind(digest,code(),s.edition,s.support,s.amount,c.mode,c.bank?JSON.stringify(c.bank):null,now,now+3*day).run();
-      row=await find(env,digest);
-    }
-  }
-  if(!row)fail(503,"order_unavailable");
-  if(row.edition!==s.edition||row.support!==s.support||row.mode!==c.mode)fail(409,"order_conflict");
-  return orderView(row);
-}
-function orderView(row){const v=view(row);if(v.status==="pending"&&row.mode==="bank")v.bank=JSON.parse(row.bank_json);return v;}
 async function status(req,env){
   const x=await body(req);
   if(!x||Object.keys(x).join(",")!=="token"||typeof x.token!=="string"||!uuid.test(x.token))fail(400,"invalid_token");
-  const row=await find(env,await hash(x.token));if(!row)fail(404,"order_not_found");return orderView(row);
+  const row=await find(env,await hash(x.token));if(!row)fail(404,"order_not_found");return view(row);
 }
 // Hosted Checkout Studio — separate live-only route and ledger.
 export const stripePrices=Object.freeze({
@@ -71,9 +41,10 @@ function stripeReady(env){
     return site.protocol==="https:"&&site.origin===origin(env)&&!site.username&&!site.password&&!site.search&&!site.hash&&terms.origin===site.origin&&!terms.username&&!terms.password;
   }catch{return false;}
 }
-export function stripeSelection(x){
+function supportConfigured(env){return /^price_[A-Za-z0-9]+$/.test(env.STRIPE_SUPPORT_PRICE_ID||"")&&!Object.values(stripePrices).includes(env.STRIPE_SUPPORT_PRICE_ID);}
+export function stripeSelection(x,env={}){
   const s=selection(x);
-  if(s.support)fail(400,"stripe_support_unavailable");
+  if(s.support&&!supportConfigured(env))fail(400,"stripe_support_unavailable");
   return {...s,price:stripePrices[s.edition]};
 }
 const stripeFind=(env,digest)=>env.DB.prepare("SELECT * FROM stripe_checkouts WHERE token_hash=?").bind(digest).first();
@@ -86,11 +57,11 @@ async function stripeRequest(env,path,params,key){
   return res.json();
 }
 function sessionValid(s,row){
-  return s?.livemode===true&&typeof s.id==="string"&&s.id.startsWith("cs_live_")&&s.mode==="payment"&&s.client_reference_id===row.token_hash&&s.metadata?.edition===row.edition&&(!row.session_id||s.id===row.session_id);
+  return s?.livemode===true&&typeof s.id==="string"&&s.id.startsWith("cs_live_")&&s.mode==="payment"&&s.client_reference_id===row.token_hash&&s.metadata?.edition===row.edition&&String(s.metadata?.support??"0")===String(row.support??0)&&(!row.session_id||s.id===row.session_id);
 }
 function sessionResponse(session,row){
   if(!sessionValid(session,row))fail(502,"stripe_invalid_session");
-  const result={edition:row.edition,status:session.status,payment_status:session.payment_status,session_id:session.id};
+  const result={edition:row.edition,support:!!row.support,status:session.status,payment_status:session.payment_status,session_id:session.id};
   if(session.status==="open"){
     let url;try{url=new URL(session.url);if(url.origin!=="https://checkout.stripe.com"||url.username||url.password)throw Error();}catch{fail(502,"stripe_invalid_session");}
     result.url=url.href;
@@ -99,9 +70,16 @@ function sessionResponse(session,row){
 }
 async function stripeCheckout(req,env){
   if(!stripeReady(env))fail(503,"stripe_not_enabled");
-  const s=stripeSelection(await body(req)),digest=await hash(s.token);
+  const raw=await body(req),s=selection(raw),digest=await hash(s.token);
+  s.price=stripePrices[s.edition];
   let row=await stripeFind(env,digest);
   if(!row){
+    stripeSelection(raw,env);
+    if(s.support){
+      const price=await stripeRequest(env,"prices/"+encodeURIComponent(env.STRIPE_SUPPORT_PRICE_ID));
+      if(price.id!==env.STRIPE_SUPPORT_PRICE_ID||price.livemode!==true||price.active!==true||price.currency!=="jpy"||price.type!=="one_time"||price.unit_amount!==500)fail(503,"stripe_support_invalid");
+    }
+    const fragment=s.edition+(s.support?"-support":"");
     const domain=new URL(env.DOMAIN);domain.pathname=domain.pathname.replace(/\/?$/,"/");
     const params=new URLSearchParams({
       ui_mode:"hosted_page",mode:"payment",billing_address_collection:"auto",
@@ -109,15 +87,16 @@ async function stripeCheckout(req,env){
       allow_promotion_codes:"true",submit_type:"pay",
       "saved_payment_method_options[payment_method_save]":"enabled",
       integration_identifier:"hosted_web_0001",origin_context:"web",customer_creation:"always",
-      success_url:new URL("purchase/stripe-result/",domain).href+"?return=success&session_id={CHECKOUT_SESSION_ID}#"+s.edition,
-      cancel_url:new URL("purchase/stripe-result/",domain).href+"?return=cancel#"+s.edition,
+      success_url:new URL("purchase/stripe-result/",domain).href+"?return=success&session_id={CHECKOUT_SESSION_ID}#"+fragment,
+      cancel_url:new URL("purchase/stripe-result/",domain).href+"?return=cancel#"+fragment,
       "line_items[0][price]":s.price,"line_items[0][quantity]":"1",
-      client_reference_id:digest,"metadata[edition]":s.edition
+      client_reference_id:digest,"metadata[edition]":s.edition,"metadata[support]":String(s.support)
     });
-    await env.DB.prepare("INSERT OR IGNORE INTO stripe_checkouts(token_hash,edition,price_id,request_params,created_at) VALUES(?,?,?,?,?)").bind(digest,s.edition,s.price,params.toString(),Date.now()).run();
+    if(s.support){params.set("line_items[1][price]",env.STRIPE_SUPPORT_PRICE_ID);params.set("line_items[1][quantity]","1");}
+    await env.DB.prepare("INSERT OR IGNORE INTO stripe_checkouts(token_hash,edition,price_id,request_params,created_at,support) VALUES(?,?,?,?,?,?)").bind(digest,s.edition,s.price,params.toString(),Date.now(),s.support).run();
     row=await stripeFind(env,digest);
   }
-  if(!row||row.edition!==s.edition||row.price_id!==s.price)fail(409,"stripe_order_conflict");
+  if(!row||row.edition!==s.edition||row.price_id!==s.price||Number(row.support)!==s.support)fail(409,"stripe_order_conflict");
   if(!row.session_id&&Date.now()-row.created_at>=23*3600000)fail(409,"stripe_reconciliation_required");
   const session=row.session_id?await stripeRequest(env,"checkout/sessions/"+encodeURIComponent(row.session_id)):
     await stripeRequest(env,"checkout/sessions",row.request_params,"altos-studio-"+digest);
@@ -131,7 +110,7 @@ async function stripeStatus(req,env){
   if(!x||Object.keys(x).join(",")!=="token"||typeof x.token!=="string"||!uuid.test(x.token))fail(400,"invalid_token");
   const row=await stripeFind(env,await hash(x.token));
   if(!row)fail(404,"order_not_found");
-  if(!row.session_id)return {edition:row.edition,status:"unknown",payment_status:"unknown"};
+  if(!row.session_id)return {edition:row.edition,support:!!row.support,status:"unknown",payment_status:"unknown"};
   return sessionResponse(await stripeRequest(env,"checkout/sessions/"+encodeURIComponent(row.session_id)),row);
 }
 function json(x,status=200,cors){
@@ -145,12 +124,13 @@ export default {async fetch(req,env){
     const path=new URL(req.url).pathname;
     if(!["/config","/orders","/status","/api/create-checkout-session","/api/stripe-status"].includes(path))fail(404,"not_found");
     if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":cors,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin","Cache-Control":"no-store"}});
-    if(req.method==="GET"&&path==="/config"){const {enabled,mode,termsUrl}=config(env);return json({enabled,mode,termsUrl,stripeEnabled:stripeReady(env),stripeTermsUrl:stripeReady(env)?env.TERMS_URL:undefined},200,cors);}
+    if(req.method==="GET"&&path==="/config"){const {enabled,mode,termsUrl}=config(env);return json({enabled,mode,termsUrl,stripeEnabled:stripeReady(env),stripeSupportEnabled:supportConfigured(env),stripeTermsUrl:stripeReady(env)?env.TERMS_URL:undefined},200,cors);}
     if(req.method!=="POST"||path==="/config")fail(405,"method_not_allowed");
-    const limiter=(path==="/orders"||path==="/api/create-checkout-session")?env.ORDER_LIMIT:env.STATUS_LIMIT;
+    if(path==="/orders")fail(410,"legacy_orders_closed");
+    const limiter=path==="/api/create-checkout-session"?env.ORDER_LIMIT:env.STATUS_LIMIT;
     if(!(await limiter.limit({key:req.headers.get("CF-Connecting-IP")||"unknown"})).success)fail(429,"rate_limited");
     if(path==="/api/create-checkout-session")return json(await stripeCheckout(req,env),200,cors);
     if(path==="/api/stripe-status")return json(await stripeStatus(req,env),200,cors);
-    return json(await (path==="/orders"?create(req,env):status(req,env)),200,cors);
+    return json(await status(req,env),200,cors);
   }catch(e){return e instanceof ErrorHTTP?json({error:e.message},e.status,cors):json({error:"internal_error"},500,cors);}
 }};
