@@ -1,4 +1,4 @@
-/* ALTOS core UI locale dictionary; detailed content remains in Japanese. */
+/* ALTOS core UI locale dictionary; detailed content remains in Japanese until translated. */
 window.ALTOS_LOCALES = {
   "ja": {
     "name": "日本語",
@@ -15,7 +15,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ようこそ、ALTOSへ",
     "original": "独自開発のOS",
     "support": "長期サポート",
-    "requirements": "システム要件"
+    "requirements": "システム要件",
+    "purchase": "購入"
   },
   "en": {
     "name": "English",
@@ -32,7 +33,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Welcome to ALTOS",
     "original": "Independent OS development",
     "support": "Long-term support",
-    "requirements": "System requirements"
+    "requirements": "System requirements",
+    "purchase": "Purchase"
   },
   "zh-Hans": {
     "name": "简体中文",
@@ -49,7 +51,8 @@ window.ALTOS_LOCALES = {
     "welcome": "欢迎来到 ALTOS",
     "original": "自主研发的操作系统",
     "support": "长期支持",
-    "requirements": "系统要求"
+    "requirements": "系统要求",
+    "purchase": "购买"
   },
   "zh-Hant": {
     "name": "繁體中文",
@@ -66,7 +69,8 @@ window.ALTOS_LOCALES = {
     "welcome": "歡迎來到 ALTOS",
     "original": "自主開發的作業系統",
     "support": "長期支援",
-    "requirements": "系統需求"
+    "requirements": "系統需求",
+    "purchase": "購買"
   },
   "ko": {
     "name": "한국어",
@@ -83,7 +87,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS에 오신 것을 환영합니다",
     "original": "독자 개발 운영 체제",
     "support": "장기 지원",
-    "requirements": "시스템 요구 사항"
+    "requirements": "시스템 요구 사항",
+    "purchase": "구매"
   },
   "fr": {
     "name": "Français",
@@ -100,7 +105,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Bienvenue sur ALTOS",
     "original": "Système développé indépendamment",
     "support": "Assistance à long terme",
-    "requirements": "Configuration requise"
+    "requirements": "Configuration requise",
+    "purchase": "Acheter"
   },
   "de": {
     "name": "Deutsch",
@@ -117,7 +123,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Willkommen bei ALTOS",
     "original": "Eigenständig entwickeltes Betriebssystem",
     "support": "Langzeit-Support",
-    "requirements": "Systemanforderungen"
+    "requirements": "Systemanforderungen",
+    "purchase": "Kaufen"
   },
   "es": {
     "name": "Español",
@@ -134,7 +141,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Bienvenido a ALTOS",
     "original": "Sistema operativo de desarrollo propio",
     "support": "Soporte a largo plazo",
-    "requirements": "Requisitos del sistema"
+    "requirements": "Requisitos del sistema",
+    "purchase": "Comprar"
   },
   "pt": {
     "name": "Português",
@@ -151,7 +159,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Bem-vindo ao ALTOS",
     "original": "Sistema operativo de desenvolvimento independente",
     "support": "Suporte a longo prazo",
-    "requirements": "Requisitos do sistema"
+    "requirements": "Requisitos do sistema",
+    "purchase": "Comprar"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -168,7 +177,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Bem-vindo ao ALTOS",
     "original": "Sistema operacional de desenvolvimento independente",
     "support": "Suporte de longo prazo",
-    "requirements": "Requisitos do sistema"
+    "requirements": "Requisitos do sistema",
+    "purchase": "Comprar"
   },
   "it": {
     "name": "Italiano",
@@ -185,7 +195,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Benvenuto in ALTOS",
     "original": "Sistema operativo sviluppato in autonomia",
     "support": "Supporto a lungo termine",
-    "requirements": "Requisiti di sistema"
+    "requirements": "Requisiti di sistema",
+    "purchase": "Acquista"
   },
   "nl": {
     "name": "Nederlands",
@@ -202,7 +213,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Welkom bij ALTOS",
     "original": "Zelfstandig ontwikkeld besturingssysteem",
     "support": "Langdurige ondersteuning",
-    "requirements": "Systeemvereisten"
+    "requirements": "Systeemvereisten",
+    "purchase": "Kopen"
   },
   "ru": {
     "name": "Русский",
@@ -219,7 +231,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Добро пожаловать в ALTOS",
     "original": "Самостоятельно разработанная ОС",
     "support": "Долгосрочная поддержка",
-    "requirements": "Системные требования"
+    "requirements": "Системные требования",
+    "purchase": "Купить"
   },
   "uk": {
     "name": "Українська",
@@ -236,7 +249,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Ласкаво просимо до ALTOS",
     "original": "Самостійно розроблена ОС",
     "support": "Довгострокова підтримка",
-    "requirements": "Системні вимоги"
+    "requirements": "Системні вимоги",
+    "purchase": "Придбати"
   },
   "pl": {
     "name": "Polski",
@@ -253,7 +267,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Witamy w ALTOS",
     "original": "Niezależnie opracowany system operacyjny",
     "support": "Długoterminowe wsparcie",
-    "requirements": "Wymagania systemowe"
+    "requirements": "Wymagania systemowe",
+    "purchase": "Kup"
   },
   "cs": {
     "name": "Čeština",
@@ -270,7 +285,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Vítejte v ALTOS",
     "original": "Nezávisle vyvinutý operační systém",
     "support": "Dlouhodobá podpora",
-    "requirements": "Systémové požadavky"
+    "requirements": "Systémové požadavky",
+    "purchase": "Koupit"
   },
   "sk": {
     "name": "Slovenčina",
@@ -287,7 +303,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Vitajte v ALTOS",
     "original": "Nezávisle vyvinutý operačný systém",
     "support": "Dlhodobá podpora",
-    "requirements": "Systémové požiadavky"
+    "requirements": "Systémové požiadavky",
+    "purchase": "Kúpiť"
   },
   "hu": {
     "name": "Magyar",
@@ -304,7 +321,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Üdvözöljük az ALTOS-ban",
     "original": "Önállóan fejlesztett operációs rendszer",
     "support": "Hosszú távú támogatás",
-    "requirements": "Rendszerkövetelmények"
+    "requirements": "Rendszerkövetelmények",
+    "purchase": "Vásárlás"
   },
   "ro": {
     "name": "Română",
@@ -321,7 +339,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Bun venit la ALTOS",
     "original": "Sistem de operare dezvoltat independent",
     "support": "Asistență pe termen lung",
-    "requirements": "Cerințe de sistem"
+    "requirements": "Cerințe de sistem",
+    "purchase": "Cumpără"
   },
   "bg": {
     "name": "Български",
@@ -338,7 +357,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Добре дошли в ALTOS",
     "original": "Независимо разработена операционна система",
     "support": "Дългосрочна поддръжка",
-    "requirements": "Системни изисквания"
+    "requirements": "Системни изисквания",
+    "purchase": "Покупка"
   },
   "sr": {
     "name": "Српски",
@@ -355,7 +375,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Добро дошли у ALTOS",
     "original": "Самостално развијен оперативни систем",
     "support": "Дугорочна подршка",
-    "requirements": "Системски захтеви"
+    "requirements": "Системски захтеви",
+    "purchase": "Куповина"
   },
   "hr": {
     "name": "Hrvatski",
@@ -372,7 +393,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Dobro došli u ALTOS",
     "original": "Neovisno razvijen operacijski sustav",
     "support": "Dugoročna podrška",
-    "requirements": "Sistemski zahtjevi"
+    "requirements": "Sistemski zahtjevi",
+    "purchase": "Kupnja"
   },
   "sl": {
     "name": "Slovenščina",
@@ -389,7 +411,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Dobrodošli v ALTOS",
     "original": "Neodvisno razvit operacijski sistem",
     "support": "Dolgoročna podpora",
-    "requirements": "Sistemske zahteve"
+    "requirements": "Sistemske zahteve",
+    "purchase": "Nakup"
   },
   "el": {
     "name": "Ελληνικά",
@@ -406,7 +429,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Καλώς ήρθατε στο ALTOS",
     "original": "Ανεξάρτητα ανεπτυγμένο λειτουργικό σύστημα",
     "support": "Μακροχρόνια υποστήριξη",
-    "requirements": "Απαιτήσεις συστήματος"
+    "requirements": "Απαιτήσεις συστήματος",
+    "purchase": "Αγορά"
   },
   "tr": {
     "name": "Türkçe",
@@ -423,7 +447,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS'a hoş geldiniz",
     "original": "Bağımsız geliştirilen işletim sistemi",
     "support": "Uzun vadeli destek",
-    "requirements": "Sistem gereksinimleri"
+    "requirements": "Sistem gereksinimleri",
+    "purchase": "Satın al"
   },
   "ar": {
     "name": "العربية",
@@ -440,7 +465,8 @@ window.ALTOS_LOCALES = {
     "welcome": "مرحبًا بك في ALTOS",
     "original": "نظام تشغيل مطوّر بشكل مستقل",
     "support": "دعم طويل الأمد",
-    "requirements": "متطلبات النظام"
+    "requirements": "متطلبات النظام",
+    "purchase": "شراء"
   },
   "he": {
     "name": "עברית",
@@ -457,7 +483,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ברוכים הבאים ל-ALTOS",
     "original": "מערכת הפעלה בפיתוח עצמאי",
     "support": "תמיכה לטווח ארוך",
-    "requirements": "דרישות מערכת"
+    "requirements": "דרישות מערכת",
+    "purchase": "רכישה"
   },
   "fa": {
     "name": "فارسی",
@@ -474,7 +501,8 @@ window.ALTOS_LOCALES = {
     "welcome": "به ALTOS خوش آمدید",
     "original": "سیستم‌عامل مستقل",
     "support": "پشتیبانی بلندمدت",
-    "requirements": "نیازمندی‌های سیستم"
+    "requirements": "نیازمندی‌های سیستم",
+    "purchase": "خرید"
   },
   "hi": {
     "name": "हिन्दी",
@@ -491,7 +519,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS में आपका स्वागत है",
     "original": "स्वतंत्र रूप से विकसित ऑपरेटिंग सिस्टम",
     "support": "दीर्घकालिक सहायता",
-    "requirements": "सिस्टम की आवश्यकताएँ"
+    "requirements": "सिस्टम की आवश्यकताएँ",
+    "purchase": "खरीदें"
   },
   "bn": {
     "name": "বাংলা",
@@ -508,7 +537,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS-এ স্বাগতম",
     "original": "স্বাধীনভাবে তৈরি অপারেটিং সিস্টেম",
     "support": "দীর্ঘমেয়াদি সহায়তা",
-    "requirements": "সিস্টেমের প্রয়োজনীয়তা"
+    "requirements": "সিস্টেমের প্রয়োজনীয়তা",
+    "purchase": "কিনুন"
   },
   "ur": {
     "name": "اردو",
@@ -525,7 +555,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS میں خوش آمدید",
     "original": "آزادانہ طور پر تیار کردہ آپریٹنگ سسٹم",
     "support": "طویل مدتی معاونت",
-    "requirements": "سسٹم کے تقاضے"
+    "requirements": "سسٹم کے تقاضے",
+    "purchase": "خریدیں"
   },
   "ta": {
     "name": "தமிழ்",
@@ -542,7 +573,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS-க்கு வரவேற்கிறோம்",
     "original": "சுயமாக உருவாக்கப்பட்ட இயங்குதளம்",
     "support": "நீண்டகால ஆதரவு",
-    "requirements": "கணினித் தேவைகள்"
+    "requirements": "கணினித் தேவைகள்",
+    "purchase": "வாங்குதல்"
   },
   "te": {
     "name": "తెలుగు",
@@ -559,7 +591,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOSకు స్వాగతం",
     "original": "స్వతంత్రంగా అభివృద్ధి చేసిన ఆపరేటింగ్ సిస్టమ్",
     "support": "దీర్ఘకాలిక మద్దతు",
-    "requirements": "సిస్టమ్ అవసరాలు"
+    "requirements": "సిస్టమ్ అవసరాలు",
+    "purchase": "కొనుగోలు"
   },
   "mr": {
     "name": "मराठी",
@@ -576,7 +609,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS मध्ये आपले स्वागत आहे",
     "original": "स्वतंत्रपणे विकसित केलेली ऑपरेटिंग सिस्टम",
     "support": "दीर्घकालीन समर्थन",
-    "requirements": "सिस्टम आवश्यकता"
+    "requirements": "सिस्टम आवश्यकता",
+    "purchase": "खरेदी"
   },
   "gu": {
     "name": "ગુજરાતી",
@@ -593,7 +627,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOSમાં આપનું સ્વાગત છે",
     "original": "સ્વતંત્ર રીતે વિકસાવેલી ઓપરેટિંગ સિસ્ટમ",
     "support": "લાંબા ગાળાનો સપોર્ટ",
-    "requirements": "સિસ્ટમ આવશ્યકતાઓ"
+    "requirements": "સિસ્ટમ આવશ્યકતાઓ",
+    "purchase": "ખરીદી"
   },
   "pa": {
     "name": "ਪੰਜਾਬੀ",
@@ -610,7 +645,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ",
     "original": "ਸੁਤੰਤਰ ਤੌਰ ਤੇ ਵਿਕਸਿਤ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ",
     "support": "ਲੰਬੇ ਸਮੇਂ ਦੀ ਸਹਾਇਤਾ",
-    "requirements": "ਸਿਸਟਮ ਦੀਆਂ ਲੋੜਾਂ"
+    "requirements": "ਸਿਸਟਮ ਦੀਆਂ ਲੋੜਾਂ",
+    "purchase": "ਖਰੀਦ"
   },
   "ne": {
     "name": "नेपाली",
@@ -627,7 +663,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS मा स्वागत छ",
     "original": "स्वतन्त्र रूपमा विकसित अपरेटिङ सिस्टम",
     "support": "दीर्घकालीन सहयोग",
-    "requirements": "प्रणाली आवश्यकताहरू"
+    "requirements": "प्रणाली आवश्यकताहरू",
+    "purchase": "खरिद"
   },
   "si": {
     "name": "සිංහල",
@@ -644,7 +681,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS වෙත සාදරයෙන් පිළිගනිමු",
     "original": "ස්වාධීනව සංවර්ධනය කළ මෙහෙයුම් පද්ධතිය",
     "support": "දිගුකාලීන සහාය",
-    "requirements": "පද්ධති අවශ්‍යතා"
+    "requirements": "පද්ධති අවශ්‍යතා",
+    "purchase": "මිලදී ගැනීම"
   },
   "th": {
     "name": "ไทย",
@@ -661,7 +699,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ยินดีต้อนรับสู่ ALTOS",
     "original": "ระบบปฏิบัติการที่พัฒนาขึ้นเอง",
     "support": "การสนับสนุนระยะยาว",
-    "requirements": "ความต้องการของระบบ"
+    "requirements": "ความต้องการของระบบ",
+    "purchase": "ซื้อ"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -678,7 +717,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Chào mừng đến với ALTOS",
     "original": "Hệ điều hành được phát triển độc lập",
     "support": "Hỗ trợ dài hạn",
-    "requirements": "Yêu cầu hệ thống"
+    "requirements": "Yêu cầu hệ thống",
+    "purchase": "Mua"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -695,7 +735,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Selamat datang di ALTOS",
     "original": "Sistem operasi yang dikembangkan secara mandiri",
     "support": "Dukungan jangka panjang",
-    "requirements": "Persyaratan sistem"
+    "requirements": "Persyaratan sistem",
+    "purchase": "Beli"
   },
   "ms": {
     "name": "Bahasa Melayu",
@@ -712,7 +753,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Selamat datang ke ALTOS",
     "original": "Sistem pengendalian yang dibangunkan secara bebas",
     "support": "Sokongan jangka panjang",
-    "requirements": "Keperluan sistem"
+    "requirements": "Keperluan sistem",
+    "purchase": "Beli"
   },
   "fil": {
     "name": "Filipino",
@@ -729,7 +771,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Maligayang pagdating sa ALTOS",
     "original": "Operating system na binuo nang malaya",
     "support": "Pangmatagalang suporta",
-    "requirements": "Mga kinakailangan ng system"
+    "requirements": "Mga kinakailangan ng system",
+    "purchase": "Bumili"
   },
   "km": {
     "name": "ខ្មែរ",
@@ -746,7 +789,8 @@ window.ALTOS_LOCALES = {
     "welcome": "សូមស្វាគមន៍មកកាន់ ALTOS",
     "original": "ប្រព័ន្ធប្រតិបត្តិការដែលអភិវឌ្ឍដោយឯករាជ្យ",
     "support": "ការគាំទ្ររយៈពេលវែង",
-    "requirements": "តម្រូវការប្រព័ន្ធ"
+    "requirements": "តម្រូវការប្រព័ន្ធ",
+    "purchase": "ទិញ"
   },
   "lo": {
     "name": "ລາວ",
@@ -763,7 +807,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ຍິນດີຕ້ອນຮັບສູ່ ALTOS",
     "original": "ລະບົບປະຕິບັດການທີ່ພັດທະນາເອງ",
     "support": "ການຮອງຮັບໄລຍະຍາວ",
-    "requirements": "ຄວາມຕ້ອງການລະບົບ"
+    "requirements": "ຄວາມຕ້ອງການລະບົບ",
+    "purchase": "ຊື້"
   },
   "my": {
     "name": "မြန်မာ",
@@ -780,7 +825,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS မှ ကြိုဆိုပါသည်",
     "original": "သီးခြားဖန်တီးထားသော လည်ပတ်မှုစနစ်",
     "support": "ရေရှည်ပံ့ပိုးမှု",
-    "requirements": "စနစ်လိုအပ်ချက်များ"
+    "requirements": "စနစ်လိုအပ်ချက်များ",
+    "purchase": "ဝယ်ယူရန်"
   },
   "sw": {
     "name": "Kiswahili",
@@ -797,7 +843,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Karibu ALTOS",
     "original": "Mfumo endeshi uliotengenezwa kwa kujitegemea",
     "support": "Usaidizi wa muda mrefu",
-    "requirements": "Mahitaji ya mfumo"
+    "requirements": "Mahitaji ya mfumo",
+    "purchase": "Nunua"
   },
   "am": {
     "name": "አማርኛ",
@@ -814,7 +861,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ወደ ALTOS እንኳን ደህና መጡ",
     "original": "በገለልተኛነት የተገነባ ስርዓተ ክወና",
     "support": "የረጅም ጊዜ ድጋፍ",
-    "requirements": "የስርዓት መስፈርቶች"
+    "requirements": "የስርዓት መስፈርቶች",
+    "purchase": "ግዢ"
   },
   "af": {
     "name": "Afrikaans",
@@ -831,7 +879,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Welkom by ALTOS",
     "original": "Onafhanklik ontwikkelde bedryfstelsel",
     "support": "Langtermynondersteuning",
-    "requirements": "Stelselvereistes"
+    "requirements": "Stelselvereistes",
+    "purchase": "Koop"
   },
   "da": {
     "name": "Dansk",
@@ -848,7 +897,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Velkommen til ALTOS",
     "original": "Selvstændigt udviklet operativsystem",
     "support": "Langtidssupport",
-    "requirements": "Systemkrav"
+    "requirements": "Systemkrav",
+    "purchase": "Køb"
   },
   "sv": {
     "name": "Svenska",
@@ -865,7 +915,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Välkommen till ALTOS",
     "original": "Självständigt utvecklat operativsystem",
     "support": "Långtidssupport",
-    "requirements": "Systemkrav"
+    "requirements": "Systemkrav",
+    "purchase": "Köp"
   },
   "nb": {
     "name": "Norsk bokmål",
@@ -882,7 +933,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Velkommen til ALTOS",
     "original": "Selvstendig utviklet operativsystem",
     "support": "Langtidsstøtte",
-    "requirements": "Systemkrav"
+    "requirements": "Systemkrav",
+    "purchase": "Kjøp"
   },
   "fi": {
     "name": "Suomi",
@@ -899,7 +951,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Tervetuloa ALTOSiin",
     "original": "Itsenäisesti kehitetty käyttöjärjestelmä",
     "support": "Pitkäaikainen tuki",
-    "requirements": "Järjestelmävaatimukset"
+    "requirements": "Järjestelmävaatimukset",
+    "purchase": "Osta"
   },
   "et": {
     "name": "Eesti",
@@ -916,7 +969,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Tere tulemast ALTOSesse",
     "original": "Iseseisvalt arendatud operatsioonisüsteem",
     "support": "Pikaajaline tugi",
-    "requirements": "Süsteeminõuded"
+    "requirements": "Süsteeminõuded",
+    "purchase": "Osta"
   },
   "lv": {
     "name": "Latviešu",
@@ -933,7 +987,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Laipni lūdzam ALTOS",
     "original": "Neatkarīgi izstrādāta operētājsistēma",
     "support": "Ilgtermiņa atbalsts",
-    "requirements": "Sistēmas prasības"
+    "requirements": "Sistēmas prasības",
+    "purchase": "Pirkt"
   },
   "lt": {
     "name": "Lietuvių",
@@ -950,7 +1005,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Sveiki atvykę į ALTOS",
     "original": "Savarankiškai sukurta operacinė sistema",
     "support": "Ilgalaikis palaikymas",
-    "requirements": "Sistemos reikalavimai"
+    "requirements": "Sistemos reikalavimai",
+    "purchase": "Pirkti"
   },
   "is": {
     "name": "Íslenska",
@@ -967,7 +1023,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Velkomin í ALTOS",
     "original": "Sjálfstætt þróað stýrikerfi",
     "support": "Langtímastuðningur",
-    "requirements": "Kerfiskröfur"
+    "requirements": "Kerfiskröfur",
+    "purchase": "Kaupa"
   },
   "ca": {
     "name": "Català",
@@ -984,7 +1041,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Benvinguts a ALTOS",
     "original": "Sistema operatiu desenvolupat independentment",
     "support": "Suport a llarg termini",
-    "requirements": "Requisits del sistema"
+    "requirements": "Requisits del sistema",
+    "purchase": "Compra"
   },
   "eu": {
     "name": "Euskara",
@@ -1001,7 +1059,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Ongi etorri ALTOSera",
     "original": "Modu independentean garatutako sistema eragilea",
     "support": "Epe luzeko laguntza",
-    "requirements": "Sistemaren eskakizunak"
+    "requirements": "Sistemaren eskakizunak",
+    "purchase": "Erosi"
   },
   "gl": {
     "name": "Galego",
@@ -1018,7 +1077,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Benvido a ALTOS",
     "original": "Sistema operativo desenvolvido de forma independente",
     "support": "Soporte a longo prazo",
-    "requirements": "Requisitos do sistema"
+    "requirements": "Requisitos do sistema",
+    "purchase": "Comprar"
   },
   "ka": {
     "name": "ქართული",
@@ -1035,7 +1095,8 @@ window.ALTOS_LOCALES = {
     "welcome": "კეთილი იყოს თქვენი მობრძანება ALTOS-ში",
     "original": "დამოუკიდებლად შემუშავებული ოპერაციული სისტემა",
     "support": "გრძელვადიანი მხარდაჭერა",
-    "requirements": "სისტემის მოთხოვნები"
+    "requirements": "სისტემის მოთხოვნები",
+    "purchase": "შეძენა"
   },
   "hy": {
     "name": "Հայերեն",
@@ -1052,7 +1113,8 @@ window.ALTOS_LOCALES = {
     "welcome": "Բարի գալուստ ALTOS",
     "original": "Անկախ մշակված օպերացիոն համակարգ",
     "support": "Երկարաժամկետ աջակցություն",
-    "requirements": "Համակարգի պահանջներ"
+    "requirements": "Համակարգի պահանջներ",
+    "purchase": "Գնել"
   },
   "az": {
     "name": "Azərbaycanca",
@@ -1069,7 +1131,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS-a xoş gəlmisiniz",
     "original": "Müstəqil hazırlanmış əməliyyat sistemi",
     "support": "Uzunmüddətli dəstək",
-    "requirements": "Sistem tələbləri"
+    "requirements": "Sistem tələbləri",
+    "purchase": "Satın al"
   },
   "kk": {
     "name": "Қазақша",
@@ -1086,7 +1149,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS жүйесіне қош келдіңіз",
     "original": "Тәуелсіз әзірленген операциялық жүйе",
     "support": "Ұзақ мерзімді қолдау",
-    "requirements": "Жүйелік талаптар"
+    "requirements": "Жүйелік талаптар",
+    "purchase": "Сатып алу"
   },
   "uz": {
     "name": "O‘zbekcha",
@@ -1103,7 +1167,8 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOSga xush kelibsiz",
     "original": "Mustaqil ishlab chiqilgan operatsion tizim",
     "support": "Uzoq muddatli qo‘llab-quvvatlash",
-    "requirements": "Tizim talablari"
+    "requirements": "Tizim talablari",
+    "purchase": "Sotib olish"
   },
   "mn": {
     "name": "Монгол",
@@ -1120,6 +1185,7 @@ window.ALTOS_LOCALES = {
     "welcome": "ALTOS-д тавтай морил",
     "original": "Бие даан хөгжүүлсэн үйлдлийн систем",
     "support": "Урт хугацааны дэмжлэг",
-    "requirements": "Системийн шаардлага"
+    "requirements": "Системийн шаардлага",
+    "purchase": "Худалдан авах"
   }
 };
