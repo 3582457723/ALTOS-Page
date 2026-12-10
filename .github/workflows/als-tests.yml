@@ -1,0 +1,23 @@
+name: ALTOS License Server tests
+on:
+  push:
+    paths:
+      - 'license-server/**'
+      - 'payments/migrations/**'
+      - '.github/workflows/als-tests.yml'
+  pull_request:
+    paths:
+      - 'license-server/**'
+      - 'payments/migrations/**'
+      - '.github/workflows/als-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test license-server/test/*.test.mjs
