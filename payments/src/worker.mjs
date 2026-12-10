@@ -38,7 +38,7 @@ async function stripe(env,path,form,key){
   return res.json();
 }
 export function checkoutForm(s,base){
-  const p=new URLSearchParams({mode:"payment",success_url:new URL("purchase/result/?return=success",base).href,cancel_url:new URL("purchase/result/?return=cancel",base).href,client_reference_id:s.id,"metadata[order_id]":s.id,"metadata[edition]":s.edition,"metadata[extended_support]":String(s.support),"allowed_payment_method_types[0]":"card","adaptive_pricing[enabled]":"false","automatic_tax[enabled]":"false"});
+  const p=new URLSearchParams({mode:"payment",success_url:new URL("purchase/result/?return=success#"+s.id,base).href,cancel_url:new URL("purchase/result/?return=cancel#"+s.id,base).href,client_reference_id:s.id,"metadata[order_id]":s.id,"metadata[edition]":s.edition,"metadata[extended_support]":String(s.support),"allowed_payment_method_types[0]":"card","adaptive_pricing[enabled]":"false","automatic_tax[enabled]":"false"});
   const item=(i,name,amount)=>{p.set("line_items["+i+"][price_data][currency]","jpy");p.set("line_items["+i+"][price_data][unit_amount]",String(amount));p.set("line_items["+i+"][price_data][product_data][name]",name);p.set("line_items["+i+"][quantity]","1");};
   item(0,s.name,s.base);if(s.support)item(1,"ALTOS Extended Support (5 years)",500);return p;
 }
