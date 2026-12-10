@@ -8,6 +8,7 @@ const lang=()=>document.documentElement.lang.toLowerCase().startsWith("en");
 const t=(ja,en)=>lang()?en:ja;
 const set=(el,value)=>{el.textContent=value;};
 let api,mode,selected,token,busy=false,active=false;
+const newOrder=$("payment-new");let terminal=false;
 try{const u=new URL(window.ALTOS_PAYMENT_API);if(u.protocol==="https:"&&!u.username&&!u.password&&u.pathname==="/"&&!u.search&&!u.hash)api=u.origin;}catch{}
 if(!api)return;
 async function request(path,data){
@@ -40,12 +41,12 @@ function render(data){
  if(data.status==="paid"&&mode==="bank")set(notice,t("入金を確認しました。ライセンス発行は別途対応です。","Payment confirmed. License issuance is separate."));
  else if(data.status==="expired"&&mode==="bank")set(notice,t("この注文には振り込まないでください。既に振込済みなら販売者へお問い合わせください。","Do not transfer to this expired order. Contact the seller if already transferred."));
  else set(notice,"");
- if(data.status!=="pending"){try{if(localStorage.getItem(slot(selected))===token)localStorage.removeItem(slot(selected));}catch{}}
+ terminal=["paid","expired","cancelled"].includes(data.status);newOrder.hidden=!terminal;
  create.disabled=true;refresh.disabled=false;
 }
 async function open(){
  if(active||busy)return;active=true;panel.hidden=false;panel.scrollIntoView({block:"nearest"});
- selected=choice();token=null;terms.checked=false;bank.replaceChildren();
+ selected=choice();token=null;terminal=false;newOrder.hidden=true;terms.checked=false;bank.replaceChildren();
  set(reference,"—");set(deadline,"—");set(status,t("注文未作成","Not yet created"));
  set(amount,names[selected.edition]+" / ¥"+(prices[selected.edition]+(selected.support?500:0)).toLocaleString());
  set($("payment-mode"),mode==="test"?"TEST MODE / 振込禁止":"BANK TRANSFER / 銀行振込");
@@ -68,7 +69,8 @@ refresh.addEventListener("click",async()=>{
  catch(e){if(e.message==="order_not_found"){try{localStorage.removeItem(slot(selected));}catch{}token=null;create.disabled=!terms.checked;}set(notice,t("注文を確認できません。もう一度お試しください。","Unable to check order. Please retry."));}
  finally{busy=false;refresh.disabled=!token;}
 });
+newOrder.addEventListener("click",()=>{if(busy||!terminal)return;if(!window.confirm(t("以前の注文のブラウザ照会情報を置き換えます。注文番号を控えてください。","This replaces the previous order lookup in this browser. Save its reference first.")))return;try{localStorage.removeItem(slot(selected));}catch{return;}active=false;open();});
 close.addEventListener("click",()=>{if(busy)return;active=false;panel.hidden=true;});
 button.addEventListener("click",open);
-(async()=>{try{const c=await request("/config");if(c.enabled&&["test","bank"].includes(c.mode)){mode=c.mode;button.disabled=false;set(button,mode==="test"?t("ALTOS Pay テスト注文","ALTOS Pay test order"):t("ALTOS Pay 銀行振込","ALTOS Pay bank transfer"));}}catch{set(button,t("決済サービスに接続できません","Payment service unavailable"));}})();
+(async()=>{try{const c=await request("/config");if(c.enabled&&["test","bank"].includes(c.mode)){mode=c.mode;if(mode==="bank"){const u=new URL(c.termsUrl);if(u.origin!==location.origin||u.protocol!=="https:")return;const link=$("payment-terms");link.href=u.href;link.hidden=false;}button.disabled=false;set(button,mode==="test"?t("ALTOS Pay テスト注文","ALTOS Pay test order"):t("ALTOS Pay 銀行振込","ALTOS Pay bank transfer"));}}catch{set(button,t("決済サービスに接続できません","Payment service unavailable"));}})();
 })();
