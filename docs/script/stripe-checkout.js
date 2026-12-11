@@ -61,8 +61,14 @@ if(result){
   try{
    const data=await request("/api/stripe-status",{token});
    if(data.edition!==edition||!!data.support!==support)throw Error("invalid_edition");latest=data;
-   if(data.status==="complete"&&data.payment_status==="paid")show("Stripeで支払いを確認","Stripe reports payment received","商品提供・ライセンス発行は別途確認が必要です。","Fulfillment and license issuance still require confirmation.");
-   else if(data.status==="complete")show("決済処理中","Payment processing","支払いはまだ確定していません。","Payment is not confirmed yet.");
+   const verified=data.verified_state;
+   if(verified==="refunded")show("全額返金済み","Refunded","Stripeから取得した返金記録を確認しました。","Verified refund recorded.");
+   else if(verified==="partially_refunded")show("一部返金済み","Partially refunded","返金額：¥"+Number(data.amount_refunded).toLocaleString(),"Refund recorded: JPY "+Number(data.amount_refunded).toLocaleString());
+   else if(verified==="refund_pending")show("返金処理中","Refund pending","返金はまだ確定していません。","Refund is not confirmed yet.");
+   else if(verified==="paid"&&data.status==="complete"&&data.payment_status==="paid")show("支払い確認済み","Payment verified","決済額：¥"+Number(data.amount_total).toLocaleString()+"。ライセンス発行は別途確認が必要です。","Verified total: JPY "+Number(data.amount_total).toLocaleString()+". License issuance is not yet connected.");
+   else if(verified==="free"&&data.status==="complete"&&data.payment_status==="no_payment_required")show("注文確認済み（支払い不要）","Order verified (no payment required)","ライセンス発行は別途確認が必要です。","License issuance is not yet connected.");
+   else if(verified==="failed"&&data.payment_status==="unpaid")show("決済失敗","Payment failed","販売者にお問い合わせください。","Contact the seller.");
+   else if(data.status==="complete")show("決済確認中","Verifying payment","Stripe通知と注文記録の照合完了をお待ちください。再購入しないでください。","Awaiting reconciliation. Do not purchase again.");
    else if(data.status==="expired"){show("決済期限切れ","Checkout expired","この決済は再開できません。","This checkout cannot be resumed.");newOrder.hidden=false;}
    else if(data.status==="open"){show("決済未完了","Checkout incomplete","同じ決済を再開できます。","You can resume the same checkout.");resume.hidden=false;}
    else show("注文確認中","Order not confirmed","購入ページから同じ注文で再試行してください。","Retry the same order from the purchase page.");
