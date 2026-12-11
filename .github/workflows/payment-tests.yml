@@ -12,7 +12,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch exact source revision (SHA-1 / SHA-256)
+        shell: bash
+        env:
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "::error::Unexpected commit ID length"; exit 1 ;;
+          esac
+          if [[ ! "$GITHUB_SHA" =~ ^[0-9a-f]+$ ]]; then
+            echo "::error::Invalid commit ID"
+            exit 1
+          fi
+          git --version
+          git init --object-format="$format" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          echo "Repository object format: $(git rev-parse --show-object-format)"
+          auth="$(printf 'x-access-token:%s' "$REPO_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          export GIT_TERMINAL_PROMPT=0
+          unset REPO_TOKEN auth
+          if ! git -c protocol.version=2 fetch --no-tags --depth=1 origin "$GITHUB_SHA"; then
+            echo "Direct SHA fetch failed; trying event ref"
+            git -c protocol.version=2 fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          fi
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          actual="$(git rev-parse FETCH_HEAD)"
+          if [[ "$actual" != "$GITHUB_SHA" ]]; then
+            echo "::error::Fetched commit differs from workflow revision. Start a new workflow."
+            exit 1
+          fi
+          git checkout --detach "$actual"
+          git log -1 --format='%h %s'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
