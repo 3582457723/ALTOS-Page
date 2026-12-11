@@ -78,3 +78,6 @@ POST /api/create-checkout-session に {"token":"UUID v4","edition":"standard","s
 - [.github/workflows/payment-tests.yml](.github/workflows/payment-tests.yml)
 
 参考: [Stripe support](https://support.stripe.com) / [Stripe MCP](https://docs.stripe.com/mcp) / [Checkout API](https://docs.stripe.com/api/checkout/sessions/create) / [Fulfillment](https://docs.stripe.com/checkout/fulfillment)
+
+## ALS 0.10.0 update
+Webhook signature verification, private ALS bridge, automatic issuance and explicit customer claim are implemented in code; configuration, deployment and real end-to-end verification are not complete. Follow [payments/STRIPE_FULFILLMENT.md](payments/STRIPE_FULFILLMENT.md). The previous remaining-work list is historical where these features are concerned. Keep checkout disabled until all release requirements are satisfied.

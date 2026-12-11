@@ -48,7 +48,7 @@ if(button){
 }
 if(result){
  const title=$("stripe-result-title"),detail=$("stripe-result-detail"),refresh=$("stripe-result-refresh"),resume=$("stripe-result-resume"),newOrder=$("stripe-result-new"),back=$("stripe-result-back");
- const edition=location.hash.slice(1);
+ const edition=location.hash.slice(1),claim=$("stripe-license-claim"),credentials=$("stripe-license-credentials"),claimNote=$("stripe-license-note");
  // The redirect query is not proof of payment. Never authorize by session_id in the URL.
  try{history.replaceState(history.state,"",location.pathname+location.hash);}catch{}
  let token,busy=false,latest=null;
@@ -57,11 +57,11 @@ if(result){
  function show(ja,en,a,b){title.textContent=t(ja,en);detail.textContent=t(a,b);}
  async function check(){
   if(!api||!token||busy)return;
-  busy=true;refresh.disabled=true;resume.hidden=true;newOrder.hidden=true;
+  busy=true;refresh.disabled=true;resume.hidden=true;newOrder.hidden=true;claim.hidden=true;credentials.hidden=true;credentials.textContent="";claimNote.textContent="";
   try{
    const data=await request("/api/stripe-status",{token});
    if(data.edition!==edition)throw Error("invalid_edition");latest=data;
-   if(data.status==="complete"&&data.payment_status==="paid")show("Stripeで支払いを確認","Stripe reports payment received","商品提供・ライセンス発行は別途確認が必要です。","Fulfillment and license issuance still require confirmation.");
+   if(data.status==="complete"&&data.payment_status==="paid"){show("Stripeで支払いを確認","Stripe reports payment received","ライセンスを受け取るボタンから発行状況を確認できます。","Use the claim button to retrieve your license.");claim.hidden=false;}
    else if(data.status==="complete")show("決済処理中","Payment processing","支払いはまだ確定していません。","Payment is not confirmed yet.");
    else if(data.status==="expired"){show("決済期限切れ","Checkout expired","この決済は再開できません。","This checkout cannot be resumed.");newOrder.hidden=false;}
    else if(data.status==="open"){show("決済未完了","Checkout incomplete","同じ決済を再開できます。","You can resume the same checkout.");resume.hidden=false;}
@@ -69,6 +69,18 @@ if(result){
   }catch{show("決済状況を確認できません","Unable to verify payment","支払い済みの場合は再購入せず、販売者へお問い合わせください。","If you already paid, do not buy again; contact the seller.");}
   finally{busy=false;refresh.disabled=false;}
  }
+ claim.addEventListener("click",async()=>{
+  if(busy||!token||latest?.payment_status!=="paid"||latest?.status!=="complete")return;
+  busy=true;claim.disabled=true;refresh.disabled=true;credentials.hidden=true;credentials.textContent="";claimNote.textContent="";
+  try{
+   const data=await request("/api/stripe-license",{token});
+   if(data.issued!==true||data.edition.toLowerCase()!==edition||typeof data.license_key!=="string"||typeof data.activation_secret!=="string")throw Error("invalid_license");
+   credentials.textContent="License key: "+data.license_key+"\nActivation secret: "+data.activation_secret;
+   credentials.hidden=false;claimNote.textContent=t("2つの情報を安全に保存してください。第三者へ共有しないでください。","Keep both credentials securely. Do not share them.");
+  }catch{claimNote.textContent=t("ライセンスを受け取れません。再購入せず、再確認するか販売者にお問い合わせください。","License unavailable. Retry or contact the seller; do not purchase again.");}
+  finally{busy=false;claim.disabled=false;refresh.disabled=false;}
+ });
+ window.addEventListener("pagehide",()=>{credentials.textContent="";credentials.hidden=true;});
  refresh.addEventListener("click",check);
  resume.addEventListener("click",()=>{if(!busy&&latest?.status==="open"){try{navigate(latest,edition);}catch{check();}}});
  newOrder.addEventListener("click",()=>{if(latest?.status!=="expired"||busy)return;try{if(localStorage.getItem(key(edition))===token)localStorage.removeItem(key(edition));location.assign(back.href);}catch{}});

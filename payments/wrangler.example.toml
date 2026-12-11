@@ -13,6 +13,12 @@ DOMAIN = "https://3582457723.github.io/ALTOS-Page/"
 TERMS_URL = ""
 STRIPE_CHECKOUT_ENABLED = "false"
 STRIPE_LIVE_APPROVED = "false"
+STRIPE_FULFILLMENT_ENABLED = "false"
+
+# Uncomment only after private ALS core is deployed in the same account.
+# [[services]]
+# binding = "ALS_CORE"
+# service = "altos-license-core"
 
 [[d1_databases]]
 binding = "DB"

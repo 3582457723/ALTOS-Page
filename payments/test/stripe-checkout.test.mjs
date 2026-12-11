@@ -8,7 +8,7 @@ const origin="https://example.com",limiter={limit:async()=>({success:true})};
 function fixture(){
  const db=new DatabaseSync(":memory:");db.exec(readFileSync(new URL("../migrations/0002_stripe_checkouts.sql",import.meta.url),"utf8"));
  const DB={prepare(sql){return {bind(...args){return {first:async()=>db.prepare(sql).get(...args),run:async()=>db.prepare(sql).run(...args)};}};}};
- return {db,env:{DB,SITE_BASE:origin+"/ALTOS-Page/",DOMAIN:origin+"/ALTOS-Page/",TERMS_URL:origin+"/terms/",STRIPE_SECRET_KEY:"sk_live_mock_not_real",STRIPE_CHECKOUT_ENABLED:"true",STRIPE_LIVE_APPROVED:"true",ORDER_LIMIT:limiter,STATUS_LIMIT:limiter}};
+ return {db,env:{DB,SITE_BASE:origin+"/ALTOS-Page/",DOMAIN:origin+"/ALTOS-Page/",TERMS_URL:origin+"/terms/",STRIPE_SECRET_KEY:"sk_live_mock_not_real",STRIPE_CHECKOUT_ENABLED:"true",STRIPE_LIVE_APPROVED:"true",STRIPE_FULFILLMENT_ENABLED:"true",STRIPE_WEBHOOK_SECRET:"whsec_mock_signature",ALS_PAYMENT_BRIDGE_KEY:"ab".repeat(32),ALS_CORE:{fetch:async()=>{throw Error("not expected")}},ORDER_LIMIT:limiter,STATUS_LIMIT:limiter}};
 }
 const request=(env,path,data)=>worker.fetch(new Request("https://pay.example"+path,{method:data===undefined?"GET":"POST",headers:{origin,"content-type":"application/json"},body:data===undefined?undefined:JSON.stringify(data)}),env);
 const input={token,edition:"standard",support:false};
