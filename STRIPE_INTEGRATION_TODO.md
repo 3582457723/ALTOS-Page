@@ -32,6 +32,7 @@ Stripe Tax Settingsはactive、既定tax_behaviorはinferred_by_currency。Stand
 | integration_identifier | hosted_web_0001 |
 | origin_context | web |
 | customer_creation | always |
+| adaptive_pricing.enabled | false（JPY照合のため） |
 | payment_method_collection | omitted (one-time payment) |
 
 元のCheckout Studio設定を維持。SDKなし・APIバージョン固定なし。有効APIバージョンとの互換性を公開前に確認する。
@@ -45,6 +46,7 @@ Stripe Tax Settingsはactive、既定tax_behaviorはinferred_by_currency。Stand
 | TERMS_URL | 空 | 実在する販売条件・返金・問い合わせページの同一Origin HTTPS URL |
 | STRIPE_SUPPORT_PRICE_ID | 空 | 登録した本番の追加5年サポートのPrice ID（任意） |
 | STRIPE_SECRET_KEY | 未登録 | 本番用 sk_live_ 秘密鍵（Worker secret） |
+| STRIPE_WEBHOOK_SECRET | 未登録 | 本番Webhookの署名鍵 whsec_（Worker secret） |
 | ALTOS_PAYMENT_API | 空 | デプロイしたWorkerのHTTPS Origin |
 | STRIPE_CHECKOUT_ENABLED | false | すべての公開要件充足後にtrue |
 | STRIPE_LIVE_APPROVED | false | 同上 |
@@ -54,11 +56,15 @@ success_urlとcancel_urlはDOMAIN配下の purchase/stripe-result/ に接続済�
 ## Setup and next steps
 
 1. Stripe本番アカウントの販売主体、本人確認、入金先、決済有効化、税登録、税込/税別価格を確認。
-2. [既存Worker設定](payments/wrangler.example.toml) を実際の本番Worker・D1に合わせる。payments内で npx wrangler d1 migrations apply DB --remote を実行し、0002_stripe_checkouts.sqlおよび0003_stripe_support.sqlを適用。npx wrangler secret put STRIPE_SECRET_KEY で本番秘密鍵を登録。旧銀行振込テーブルを削除せず分離して保持する。
+2. [既存Worker設定](payments/wrangler.example.toml) を実際の本番Worker・D1に合わせる。payments内で npx wrangler d1 migrations apply DB --remote を実行し、0002、0003、0004のStripeマイグレーションを適用。npx wrangler secret put STRIPE_SECRET_KEY で本番秘密鍵を登録。旧銀行振込テーブルを削除せず分離して保持する。
 3. [docs/script/payment-config.js](docs/script/payment-config.js) の公開Worker Originを設定し、DOMAIN、SITE_BASE、TERMS_URLを正しいURLへ設定。
-4. 本番公開前に署名検証付きWebhook、永続的な入金・返金・非同期決済記録、注文照合、ライセンス発行、問い合わせ対応を実装する。Webhook署名鍵は STRIPE_WEBHOOK_SECRET として登録。Stripeの最新状態・支払い金額・通貨・商品を照合すること。100%割引時の no_payment_required なども明示的に扱うこと。現在の結果画面はStripeの支払い状態を表示するだけで、商品提供は行わない。
+4. 本番WebhookをWorkerの /api/stripe-webhook に登録し、署名鍵を npx wrangler secret put STRIPE_WEBHOOK_SECRET で設定。署名検証、最新Session/PaymentIntent/商品明細/返金の照合、イベントID重複防止、DBの原子的更新、0円決済の記録を実装済み。ライセンス発行、返金実行、チャージバック対応、問い合わせ・管理者用照合画面は未実装。結果画面は照合済み状態を表示し、商品提供は行わない。
 5. 実際の決済は発生させず、モックによるテストとブラウザ検証を行う。注文照会トークンを紛失した場合の復旧、別タブや別端末からの重複購入、23時間経過した未確定リクエストの照合、アカウント認証、運用監視を追加。単一ブラウザの同じトークンでは同じセッションを再使用する。異なるトークンの重複注文まで防止するものではない。
 6. 上記が完了してからのみSTRIPE_CHECKOUT_ENABLEDとSTRIPE_LIVE_APPROVEDをtrueにしてデプロイ。テストキー・テストセッションは拒否する。現時点では実課金を受け付けない。
+
+## Webhook setup (live only)
+
+Stripe Workbenchで本番のイベント送信先を作成し、WorkerのHTTPS URL + /api/stripe-webhook を指定。スナップショットイベントを選び、checkout.session.completed、checkout.session.async_payment_succeeded、checkout.session.async_payment_failed、checkout.session.expired、charge.refunded、refund.created、refund.updated、refund.failed を購読する。署名鍵の登録前は新規Checkoutを有効にできない。生バイトHMAC-SHA256と300秒の時刻許容を使用する。通知時にはStripe APIの現在のオブジェクトを取得し、JPY、商品Price、数量、合計額、PaymentIntent、返金を照合。新規CheckoutのAdaptive Pricingを無効にしJPYで統一する。既存の非JPYセッション、不一致、100件超の返金、並行更新競合は自動確定せず再試行・手動照合。Webhookイベント台帳は顧客の氏名・住所・カード情報や生イベントを保存しない。返金の実行や権利取消は自動化していない。チャージバックは今後実装する。署名鍵・API鍵は公開しない。
 
 ## Flow
 
@@ -71,6 +77,7 @@ POST /api/create-checkout-session に {"token":"UUID v4","edition":"standard","s
 
 - [payments/src/worker.mjs](payments/src/worker.mjs)
 - [payments/migrations/0002_stripe_checkouts.sql](payments/migrations/0002_stripe_checkouts.sql)
+- [payments/migrations/0004_stripe_webhook.sql](payments/migrations/0004_stripe_webhook.sql)
 - [payments/test/stripe-checkout.test.mjs](payments/test/stripe-checkout.test.mjs)
 - [payments/wrangler.example.toml](payments/wrangler.example.toml)
 - [docs/purchase/index.html](docs/purchase/index.html)
