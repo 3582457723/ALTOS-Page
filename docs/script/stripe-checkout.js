@@ -23,7 +23,7 @@ if(button){
  const edition=()=>document.querySelector('input[name="edition"]:checked')?.value;
  function render(){
   button.disabled=!enabled||busy||support.checked||!agree.checked||!valid(edition());
-  if(support.checked)note.textContent=t("追加サポートはStripe未登録です。選択を外すか銀行振込を利用してください。","Extended support is not available through Stripe. Deselect it or use bank transfer.");
+  if(support.checked)note.textContent=t("追加サポートは販売準備中です。選択を外してください。","Extended support is not yet available. Deselect it to continue.");
   else if(!busy)note.textContent=enabled?t("税・割引適用後の最終金額はStripeで確認してください。","Check the final amount including taxes and discounts on Stripe."):t("カード決済は準備中です。","Card checkout is not yet available.");
  }
  support.addEventListener("change",render);agree.addEventListener("change",render);
@@ -61,7 +61,10 @@ if(result){
   try{
    const data=await request("/api/stripe-status",{token});
    if(data.edition!==edition)throw Error("invalid_edition");latest=data;
-   if(data.status==="complete"&&data.payment_status==="paid"){show("Stripeで支払いを確認","Stripe reports payment received","ライセンスを受け取るボタンから発行状況を確認できます。","Use the claim button to retrieve your license.");claim.hidden=false;}
+   if(data.verified_state==="refunded")show("全額返金済み","Refunded","返金記録を確認しました。","Verified refund recorded.");
+   else if(data.verified_state==="partially_refunded"||data.verified_state==="refund_pending")show("返金・確認中","Refund review","販売者にお問い合わせください。","Contact the seller.");
+   else if(data.verified_state==="free")show("0円注文確認済み","Zero-total order verified","ライセンス発行は手動確認が必要です。","Manual license review required.");
+   else if(data.verified_state==="paid"&&data.status==="complete"&&data.payment_status==="paid"){show("Stripeで支払いを確認","Stripe reports payment received","ライセンスを受け取るボタンから発行状況を確認できます。","Use the claim button to retrieve your license.");claim.hidden=false;}
    else if(data.status==="complete")show("決済処理中","Payment processing","支払いはまだ確定していません。","Payment is not confirmed yet.");
    else if(data.status==="expired"){show("決済期限切れ","Checkout expired","この決済は再開できません。","This checkout cannot be resumed.");newOrder.hidden=false;}
    else if(data.status==="open"){show("決済未完了","Checkout incomplete","同じ決済を再開できます。","You can resume the same checkout.");resume.hidden=false;}
@@ -70,7 +73,7 @@ if(result){
   finally{busy=false;refresh.disabled=false;}
  }
  claim.addEventListener("click",async()=>{
-  if(busy||!token||latest?.payment_status!=="paid"||latest?.status!=="complete")return;
+  if(busy||!token||latest?.verified_state!=="paid"||latest?.payment_status!=="paid"||latest?.status!=="complete")return;
   busy=true;claim.disabled=true;refresh.disabled=true;credentials.hidden=true;credentials.textContent="";claimNote.textContent="";
   try{
    const data=await request("/api/stripe-license",{token});
