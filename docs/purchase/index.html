@@ -21,9 +21,7 @@
 <script src="../script/i18n.js" defer></script>
 <link rel="stylesheet" href="../css/purchase.css">
 <script src="../script/purchase.js" defer></script>
-<link rel="stylesheet" href="../css/payment.css">
 <script src="../script/payment-config.js" defer></script>
-<script src="../script/payment.js" defer></script>
 <script src="../script/stripe-checkout.js" defer></script>
 </head>
 <body class="altos-page" id="page-top" data-altos-page="purchase">
@@ -52,7 +50,7 @@
   <p class="purchase-kicker">ALTOS STORE</p>
   <h1 id="purchase-title">あなたのALTOSを選ぶ。</h1>
   <p class="purchase-lead">エディションを選択して、購入予定金額をご確認ください。</p>
-  <aside class="purchase-availability"><strong id="purchase-availability-title">販売開始前</strong><p>ALTOS Payの有効化前は決済できません。テストモードでは実際の振込を行わないでください。</p></aside>
+  <aside class="purchase-availability"><strong id="purchase-availability-title">販売開始前</strong><p>新規のお支払いはStripe Checkoutに統一します。販売開始までは決済できません。</p></aside>
   <div class="purchase-layout">
     <div class="purchase-config">
       <fieldset class="purchase-step"><legend><span class="purchase-number">01</span><span>エディションを選択</span></legend>
@@ -76,33 +74,19 @@
       <div class="purchase-total"><span id="purchase-total-label">予定合計金額</span><output id="purchase-total" aria-live="polite" aria-atomic="true">¥1,000</output><small>JPY</small></div>
       <p class="purchase-muted" id="purchase-price-note">税の取扱いは未確定です。表示価格は予定価格であり、請求額ではありません。</p>
       <section class="purchase-step" aria-labelledby="stripe-title" style="margin-bottom:14px">
-        <h3 id="stripe-title">カード決済（Stripe）</h3>
-        <p class="purchase-muted">カード決済の税・割引適用後の金額はStripeの決済画面に表示されます。追加サポートは現在カード決済では購入できません。</p>
+        <h3 id="stripe-title">お支払い（Stripe）</h3>
+        <p class="purchase-muted">税・割引適用後の金額と利用できる支払い方法はStripeの決済画面に表示されます。</p>
         <p><a id="stripe-terms" hidden>販売条件・返品・問い合わせ先 / Sales terms</a></p>
         <label><input type="checkbox" id="stripe-agree" disabled> 販売条件と購入内容を確認しました。</label>
         <button class="purchase-primary" type="button" id="stripe-pay" disabled>Stripe Checkoutへ進む</button>
-        <p class="purchase-muted" id="stripe-note" role="status">カード決済は準備中です。</p>
+        <p class="purchase-muted" id="stripe-note" role="status">Stripe決済は準備中です。</p>
       </section>
-      <button class="purchase-primary" type="button" id="purchase-pay" disabled>ALTOS Pay 準備中</button>
+      <p class="purchase-muted"><a href="legacy/">旧決済の注文照会</a></p>
       <button class="purchase-secondary" type="button" id="purchase-save" disabled>購入予定メモを保存</button>
       <p class="purchase-muted">メモは端末に保存されます。注文は送信されず、料金も発生しません。</p>
       <noscript><p>金額の自動計算とメモの保存にはJavaScriptが必要です。</p></noscript>
     </aside>
   </div>
-  <section id="altos-payment-panel" class="purchase-step" hidden aria-labelledby="payment-title">
-    <p class="purchase-kicker">ALTOS PAY / INDEPENDENT PAYMENT SYSTEM</p>
-    <h2 id="payment-title">注文・決済</h2>
-    <p id="payment-mode"></p>
-    <dl><div><dt>注文番号</dt><dd id="payment-reference">—</dd></div><div><dt>注文金額</dt><dd id="payment-amount">—</dd></div><div><dt>振込期限</dt><dd id="payment-deadline">—</dd></div><div><dt>注文状況</dt><dd id="payment-state">—</dd></div></dl>
-    <div id="payment-bank"></div>
-    <p id="payment-notice" role="status"></p>
-    <p><a id="payment-terms" hidden>販売条件・返品・問い合わせ先 / Sales terms</a></p>
-    <label><input type="checkbox" id="payment-agree"><span id="payment-agreement">注文内容を確認しました。</span></label>
-    <button class="purchase-primary" type="button" id="payment-create" disabled>注文を作成</button>
-    <button class="purchase-secondary" type="button" id="payment-refresh" disabled>入金状況を再確認</button>
-    <button class="purchase-secondary" type="button" id="payment-new" hidden>別の注文を作成</button>
-    <button class="purchase-secondary" type="button" id="payment-close">閉じる</button>
-  </section>
   <aside class="purchase-enterprise"><div><p class="purchase-kicker">ALTOS ENTERPRISE</p><h2>法人・教育機関・専用機器向け</h2><p>Enterpriseは個別契約・料金相談となります。</p></div><a class="edition-button" href="../enterprise/#consultation">導入・契約相談</a></aside>
 </section>
 </main>
